@@ -1,0 +1,113 @@
+---
+import { config, getAllBookableServices } from "../lib/config";
+
+const services = getAllBookableServices().map((service) => ({
+  id: service.bookingServiceId,
+  name: service.name,
+  durations: service.prices
+    .filter((row) => row.durationMinutes)
+    .map((row) => ({
+      minutes: row.durationMinutes,
+      label: row.label,
+      price: row.price,
+    })),
+}));
+
+const therapists = config.team.map((member) => ({
+  slug: member.slug,
+  name: `${member.name}, ${member.credentials}`,
+}));
+
+const hours = config.business.hours;
+---
+
+<dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="booking-title">{config.booking.modalTitle}</h2>
+      <p class="muted" style="margin:0;">One tap from any Book Now button. No interstitial page.</p>
+    </div>
+    <button class="icon-btn" type="button" data-book-close aria-label="Close booking">✕</button>
+  </div>
+  <div class="dialog-body">
+    <p class="callout" style="margin-top:0;">{config.booking.demoDisclaimer}</p>
+
+    <div data-step="service">
+      <h3>1. Choose a service</h3>
+      <div class="choice-grid" data-service-list></div>
+    </div>
+
+    <div data-step="duration" hidden>
+      <h3>2. Choose a duration</h3>
+      <div class="choice-grid" data-duration-list></div>
+    </div>
+
+    <div data-step="details" hidden>
+      <h3>3. Pick a time and your details</h3>
+      <div class="field">
+        <label for="book-therapist">Therapist preference</label>
+        <select id="book-therapist">
+          <option value="any">No preference</option>
+          {therapists.map((therapist) => <option value={therapist.slug}>{therapist.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-date">Date</label>
+        <input id="book-date" type="date" />
+      </div>
+      <div class="field">
+        <label for="book-time">Time</label>
+        <select id="book-time"></select>
+      </div>
+      <div class="field">
+        <label for="book-name">Name</label>
+        <input id="book-name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="book-phone">Mobile</label>
+        <input id="book-phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for="book-email">Email</label>
+        <input id="book-email" type="email" autocomplete="email" />
+      </div>
+      <p class="muted">
+        {config.policies.cancellationSummary} Price and duration are shown before you confirm.
+      </p>
+    </div>
+
+    <div data-step="done" hidden>
+      <h3>Mockup request saved on this screen</h3>
+      <p data-summary></p>
+      <p>
+        Call or text <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a> to
+        confirm a real appointment.
+      </p>
+    </div>
+
+    <details class="card" style="margin-top:16px;">
+      <summary id="vagaro-heading">Vagaro embed container</summary>
+      <p>{config.booking.embedNote}</p>
+      <div
+        id="vagaro-embed"
+        data-vagaro-embed
+        style="min-height:88px;border:1px dashed var(--border);border-radius:12px;padding:12px;"
+      >
+        <p style="margin:0 0 10px;">Live Vagaro calendar for {config.business.name}</p>
+        <a class="btn btn-secondary" href={config.booking.providerUrl} target="_blank" rel="noopener noreferrer">
+          Open Vagaro booking
+        </a>
+      </div>
+    </details>
+  </div>
+  <div class="dialog-foot" style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--border);">
+    <button class="btn btn-secondary" type="button" data-book-back hidden>Back</button>
+    <button class="btn btn-primary" type="button" data-book-next>Continue</button>
+  </div>
+</dialog>
+
+<script type="application/json" id="booking-data" set:html={JSON.stringify({ services, hours })} />
+<script>
+  import { initBookingModal } from "../scripts/booking";
+  initBookingModal();
+</script>

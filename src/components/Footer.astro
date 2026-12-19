@@ -1,0 +1,44 @@
+---
+import { config, getAllBookableServices, napLine } from "../lib/config";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>{config.business.name}</h2>
+      <p>{napLine()}</p>
+      {config.business.address.landmark && <p>{config.business.address.landmark}</p>}
+      <p>
+        Call or Text:{" "}
+        <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
+      </p>
+      <p>
+        <a href={`mailto:${config.business.email}`}>{config.business.email}</a>
+      </p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <ul>
+        {config.business.hours.map((slot) => <li>{slot.label}</li>)}
+      </ul>
+      <p>{config.business.hoursNote}</p>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul>
+        {
+          getAllBookableServices().map((service) => (
+            <li>
+              <a href={service.path}>{service.name}</a>
+            </li>
+          ))
+        }
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/team/">Team</a></li>
+        <li><a href="/policies/">Policies</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

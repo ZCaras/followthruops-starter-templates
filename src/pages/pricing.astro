@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PricingTable from "../components/PricingTable.astro";
+import { config, getAllBookableServices } from "../lib/config";
+
+const services = getAllBookableServices();
+---
+
+<BaseLayout
+  title="Pricing in Rapid City, SD | BodyPoint Clinical Massage"
+  description="Published massage and Rapid NFR prices in Rapid City, SD. 60-minute massage $90, 90-minute massage $135, Rapid NFR from $40."
+  path="/pricing/"
+  schema={{
+    path: "/pricing/",
+    title: "Pricing in Rapid City, SD | BodyPoint Clinical Massage",
+    description: "Published BodyPoint prices.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Pricing", path: "/pricing/" },
+    ],
+    includeAllServices: true,
+  }}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Pricing in Rapid City, SD</h1>
+      <p class="lede">
+        These are the published BodyPoint rates. Massage is offered at 60 and 90 minutes. Rapid NFR is offered at 15, 30, and 60 minutes. Birth Doula Package pricing is confirmed by phone or text.
+      </p>
+      {
+        services.map((service) => (
+          <section style="margin-top:32px;">
+            <h2>
+              <a href={service.path}>{service.name}</a>
+            </h2>
+            <PricingTable
+              caption={`${service.name} pricing`}
+              rows={service.prices}
+              bookServiceId={service.bookingServiceId}
+            />
+          </section>
+        ))
+      }
+      <p class="callout" style="margin-top:28px;">
+        {config.policies.cancellationSummary}{" "}
+        <a href="/policies/">Read cancellation, no-show, and late-arrival policies</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

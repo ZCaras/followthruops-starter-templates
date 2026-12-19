@@ -1,0 +1,25 @@
+---
+interface Props {
+  risks: string[];
+  contraindications: string[];
+}
+const { risks, contraindications } = Astro.props;
+---
+
+<section>
+  <h2>Risks, side effects & contraindications</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Risks and side effects</h3>
+      <ul>
+        {risks.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Contraindications</h3>
+      <ul>
+        {contraindications.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

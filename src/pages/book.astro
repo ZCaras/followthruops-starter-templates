@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { config, napLine } from "../lib/config";
+---
+
+<BaseLayout
+  title="Book an Appointment | BodyPoint Clinical Massage"
+  description="Book clinical massage or Rapid NFR in Rapid City, SD. Open the on-site scheduler or call 605-702-6424."
+  path="/book/"
+  schema={{
+    path: "/book/",
+    title: "Book an Appointment | BodyPoint Clinical Massage",
+    description: "Book BodyPoint Clinical Massage.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Book", path: "/book/" },
+    ],
+  }}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Book clinical massage in Rapid City, SD</h1>
+      <p class="lede">
+        Booking opens in an on-site modal. There is no extra interstitial step between Book Now and the scheduler.
+      </p>
+      <div class="card">
+        <p><strong>{config.business.name}</strong></p>
+        <p>{napLine()}</p>
+        <p>Call or Text: {config.business.phoneDisplay}</p>
+        <p>{config.policies.cancellationSummary}</p>
+        <button class="btn btn-primary" type="button" data-book>Book Now</button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

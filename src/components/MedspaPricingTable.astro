@@ -1,0 +1,33 @@
+---
+import { formatPrice } from "../lib/config";
+import type { PriceRow } from "../lib/types";
+
+interface Props {
+  rows: PriceRow[];
+  caption: string;
+}
+const { rows, caption } = Astro.props;
+---
+
+<table class="price-table">
+  <caption>{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Treatment option</th>
+      <th scope="col">Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <td>
+            <strong>{row.label}</strong>
+            {row.priceNote && <div>{row.priceNote}</div>}
+          </td>
+          <td>{formatPrice(row.price)}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

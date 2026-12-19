@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { config, getTeamMember } from "../../lib/config";
+
+export function getStaticPaths() {
+  return config.team.map((member) => ({ params: { slug: member.slug } }));
+}
+
+const member = getTeamMember(Astro.params.slug!);
+if (!member) throw new Error("Unknown team member");
+---
+
+<BaseLayout
+  title={member.title}
+  description={member.description}
+  path={`/team/${member.slug}/`}
+  schema={{
+    path: `/team/${member.slug}/`,
+    title: member.title,
+    description: member.description,
+    personSlug: member.slug,
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Team", path: "/team/" },
+      { name: member.name, path: `/team/${member.slug}/` },
+    ],
+  }}
+>
+  <article class="section">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/">Home</a></li>
+          <li><a href="/team/">Team</a></li>
+          <li aria-current="page">{member.name}</li>
+        </ol>
+      </nav>
+      <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+      <h1>{member.h1}</h1>
+      <p class="capsule">{member.capsule}</p>
+      <p class="badge">{member.credentials} · {member.jobTitle}</p>
+      {member.bio.map((paragraph) => <p>{paragraph}</p>)}
+      <h2>Specialties</h2>
+      <ul>
+        {member.specialties.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-book>Book Now</button>
+        <a class="btn btn-secondary" href="/team/">All therapists</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

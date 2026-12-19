@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { config } from "../../lib/config";
+---
+
+<BaseLayout
+  title="Licensed Massage Therapists in Rapid City, SD | BodyPoint"
+  description="Meet Amberley Hardwick, LMT, CD and Margie Reginelli, LMT at BodyPoint Clinical Massage in Rapid City, SD."
+  path="/team/"
+  schema={{
+    path: "/team/",
+    title: "Licensed Massage Therapists in Rapid City, SD | BodyPoint",
+    description: "BodyPoint therapists.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Team", path: "/team/" },
+    ],
+    includeAllPeople: true,
+  }}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Licensed massage therapists in Rapid City, SD</h1>
+      <p class="lede">Each therapist has a dedicated bio page with published credentials.</p>
+      <div class="grid-2" style="margin-top:24px;">
+        {
+          config.team.map((member) => (
+            <article class="card">
+              <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+              <h2>
+                <a href={`/team/${member.slug}/`}>
+                  {member.name}, {member.credentials}
+                </a>
+              </h2>
+              <p>{member.jobTitle}</p>
+              <p>{member.specialties.join(" · ")}</p>
+              <a class="btn btn-secondary" href={`/team/${member.slug}/`}>Read bio</a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
