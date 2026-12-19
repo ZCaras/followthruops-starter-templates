@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string;
+  credentials: string;
+  licenseState: string;
+  licenseNumber: string;
+  npi: string;
+  lastReviewed: string;
+}
+
+const { name, credentials, licenseState, licenseNumber, npi, lastReviewed } = Astro.props;
+---
+
+<p class="badge" role="note">
+  Medically Reviewed by {name}, {credentials} · {licenseState} License #{licenseNumber} · NPI #{npi} · Last Reviewed: {lastReviewed}
+</p>

@@ -1,0 +1,70 @@
+---
+import { formatPrice } from "../lib/config";
+import type { PriceRow } from "../lib/types";
+
+interface Props {
+  rows: PriceRow[];
+  caption: string;
+  bookServiceId?: string;
+}
+
+const { rows, caption, bookServiceId } = Astro.props;
+---
+
+<div class="table-scroll">
+<table class="price-table">
+  <caption class="sr-only">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Option</th>
+      <th scope="col">Price</th>
+      <th scope="col">Book</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <td>
+            <strong>{row.label}</strong>
+            {row.priceNote && <div>{row.priceNote}</div>}
+            {row.packageLabel && row.packagePrice && (
+              <div>
+                {row.packageLabel}: {formatPrice(row.packagePrice)}
+                {row.packageSessions && row.price
+                  ? ` · save $${row.price * row.packageSessions - row.packagePrice} vs ${row.packageSessions} single sessions`
+                  : ""}
+              </div>
+            )}
+          </td>
+          <td>{formatPrice(row.price)}</td>
+          <td>
+            <button
+              class="btn btn-primary"
+              type="button"
+              data-book
+              data-service={bookServiceId}
+              data-duration={row.durationMinutes ?? ""}
+            >
+              Book
+            </button>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+</div>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

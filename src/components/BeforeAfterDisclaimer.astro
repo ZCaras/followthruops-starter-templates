@@ -1,0 +1,13 @@
+---
+interface Props {
+  timeframe?: string;
+}
+const { timeframe = "Timeframe labeled on each pair" } = Astro.props;
+---
+
+<aside class="callout">
+  <h2>Before-and-after gallery notice</h2>
+  <p>
+    Photos are published only with written HIPAA marketing authorization on file. Images are unretouched and shot under consistent lighting, angle, and distance. {timeframe}. Individual results may vary, and typical results should be discussed during consultation. Gallery images are not used as schema claims.
+  </p>
+</aside>

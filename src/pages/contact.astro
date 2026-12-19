@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { config, napLine } from "../lib/config";
+---
+
+<BaseLayout
+  title="Contact BodyPoint Clinical Massage | Rapid City, SD"
+  description="Call or text BodyPoint Clinical Massage at 605-702-6424. 2525 W Main St, #211, Rapid City, SD 57702."
+  path="/contact/"
+  schema={{
+    path: "/contact/",
+    title: "Contact BodyPoint Clinical Massage | Rapid City, SD",
+    description: "Contact BodyPoint Clinical Massage.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Contact", path: "/contact/" },
+    ],
+  }}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Contact BodyPoint Clinical Massage in Rapid City, SD</h1>
+      <div class="card">
+        <p><strong>{config.business.name}</strong></p>
+        <p>{napLine()}</p>
+        {config.business.address.landmark && <p>{config.business.address.landmark}</p>}
+        <p>
+          Call or Text: <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
+        </p>
+        <p>Email: <a href={`mailto:${config.business.email}`}>{config.business.email}</a></p>
+        <p>{config.business.hours.map((slot) => slot.label).join(" · ")}</p>
+        <p>{config.business.hoursNote}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-book>Book Now</button>
+          <a class="btn btn-secondary" href={`https://maps.google.com/?q=${encodeURIComponent(napLine())}`}>
+            Open map link
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

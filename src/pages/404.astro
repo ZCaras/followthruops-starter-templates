@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found | BodyPoint Clinical Massage"
+  description="The requested page was not found."
+  path="/404/"
+  noindex={true}
+  schema={{
+    path: "/404/",
+    title: "Page not found",
+    description: "Page not found",
+  }}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p>Return to the <a href="/">BodyPoint homepage</a> or <a href="/pricing/">see prices</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

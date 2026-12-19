@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MedicalReviewBadge from "../../components/MedicalReviewBadge.astro";
+import GoodFaithExam from "../../components/GoodFaithExam.astro";
+import RisksCallout from "../../components/RisksCallout.astro";
+import BeforeAfterDisclaimer from "../../components/BeforeAfterDisclaimer.astro";
+import MedspaPricingTable from "../../components/MedspaPricingTable.astro";
+import FaqList from "../../components/FaqList.astro";
+import { medspaExampleConfig } from "../../../medspa.example.config";
+
+const example = medspaExampleConfig;
+const treatment = example.services[0];
+const director = example.medicalDirector!;
+---
+
+<BaseLayout
+  title="Med Spa Example Preset | FollowThruOps Template"
+  description="Noindex preview of reusable med spa components and the warm-clinical preset."
+  path="/examples/medspa/"
+  noindex={true}
+  schema={{
+    path: "/examples/medspa/",
+    title: "Med Spa Example Preset",
+    description: "Example only.",
+    faqs: treatment.faqs,
+  }}
+>
+  <article class="section">
+    <div class="wrap">
+      <p class="kicker">Example preset · not a live clinic</p>
+      <h1>{treatment.h1}</h1>
+      <p class="capsule">{treatment.capsule}</p>
+      <MedicalReviewBadge
+        name={director.name}
+        credentials={director.credentials}
+        licenseState={director.licenseState}
+        licenseNumber={director.licenseNumber}
+        npi={director.npi}
+        lastReviewed={director.lastReviewed}
+      />
+      <h2>Per-unit and flat-rate pricing</h2>
+      <MedspaPricingTable caption="Example treatment pricing" rows={treatment.prices} />
+      <GoodFaithExam text={treatment.medspa!.goodFaithExam} />
+      <RisksCallout risks={treatment.medspa!.risks} contraindications={treatment.medspa!.contraindications} />
+      <BeforeAfterDisclaimer timeframe="Example timeframe: 2 weeks after treatment" />
+      <FaqList faqs={treatment.faqs} />
+      <p>
+        This page demonstrates the med spa components. The active BodyPoint demo stays on the massage preset in
+        <code>client.config.ts</code>. See <code>medspa.example.config.ts</code> and the README to swap verticals.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
