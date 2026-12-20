@@ -4,13 +4,13 @@ import { config, formatPrice } from "../../lib/config";
 ---
 
 <BaseLayout
-  title="Massage Services in Rapid City, SD | BodyPoint Clinical Massage"
-  description="Therapeutic, prenatal, and postpartum massage plus Rapid NFR in Rapid City, SD. See published durations and prices."
+  title={`Massage services | ${config.business.name}`}
+  description="Massage services with durations listed. Prices appear when the studio publishes them."
   path="/services/"
   schema={{
     path: "/services/",
-    title: "Massage Services in Rapid City, SD | BodyPoint Clinical Massage",
-    description: "Massage and Rapid NFR services in Rapid City, SD.",
+    title: `Massage services | ${config.business.name}`,
+    description: "Massage services and durations.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Services", path: "/services/" },
@@ -26,21 +26,30 @@ import { config, formatPrice } from "../../lib/config";
           <li aria-current="page">Services</li>
         </ol>
       </nav>
-      <h1>Massage and Rapid NFR services in Rapid City, SD</h1>
+      <h1>Massage services</h1>
       <p class="lede">
-        Each service has its own page with published prices, FAQs, and a one-tap Book Now button.
+        Each service has its own page with durations, FAQs, and a one-tap booking button.
       </p>
-      <div class="grid-2" style="margin-top:24px;">
+      <div class="menu-list">
         {
           config.services.map((service) => (
-            <article class="card">
-              <h2>
-                <a href={service.path}>{service.name}</a>
-              </h2>
-              <p>{service.summary}</p>
-              <p>
-                From {formatPrice(Math.min(...service.prices.map((row) => row.price ?? 0)))}
-              </p>
+            <article class="menu-row">
+              <div>
+                {service.category && <p class="label">{service.category}</p>}
+                <h2>
+                  <a href={service.path}>{service.name}</a>
+                </h2>
+                <p>{service.summary}</p>
+              </div>
+              <ul class="menu-meta">
+                {service.prices.map((row) => (
+                  <li>
+                    {row.durationMinutes ? `${row.durationMinutes} min` : row.label}
+                    {" · "}
+                    {formatPrice(row.price)}
+                  </li>
+                ))}
+              </ul>
               <a class="btn btn-secondary" href={service.path}>View details</a>
             </article>
           ))

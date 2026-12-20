@@ -1,38 +1,36 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqList from "../components/FaqList.astro";
-import PricingTable from "../components/PricingTable.astro";
-import { config, formatPrice, getAllBookableServices } from "../lib/config";
+import { config, formatPrice, getAllBookableServices, hasPublishedNap, hasReviews, napLine } from "../lib/config";
 
 const services = getAllBookableServices();
+const nap = napLine();
 ---
 
 <BaseLayout
-  title="Clinical Massage & Rapid NFR in Rapid City, SD | BodyPoint"
-  description="Clinical massage and Rapid Neurofascial Reset in Rapid City, SD. 4.9 stars from 119 Google reviews. Call or text 605-702-6424."
+  title={`${config.hero.h1} ${config.hero.h1Italic ?? ""} | ${config.business.name}`}
+  description={config.hero.subhead}
   path="/"
   preloadHero={true}
   schema={{
     path: "/",
-    title: "Clinical Massage & Rapid NFR in Rapid City, SD | BodyPoint",
+    title: `${config.business.name} | Massage studio`,
     description: config.business.description,
     faqs: config.homepageFaqs,
     includeAllServices: true,
-    includeAllPeople: true,
+    includeAllPeople: config.team.length > 0,
   }}
 >
   <section class="hero">
     <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">Rapid City, SD · Clocktower Plaza</p>
-        <h1>{config.hero.h1}</h1>
+      <div class="hero-copy">
+        <h1>
+          {config.hero.h1}{" "}
+          {config.hero.h1Italic && <em>{config.hero.h1Italic}</em>}
+        </h1>
         <p class="lede">{config.hero.subhead}</p>
-        <ul class="chips">
-          {config.proofChips.map((chip) => <li class="chip">{chip}</li>)}
-        </ul>
         <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-book>Book Now</button>
-          <a class="btn btn-secondary" href="#pricing">See Prices</a>
+          <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
         </div>
       </div>
       <div class="hero-media">
@@ -48,131 +46,186 @@ const services = getAllBookableServices();
     </div>
   </section>
 
+  {
+    config.proofChips.length > 0 && (
+      <section class="section-tight">
+        <div class="wrap proof-strip">
+          <p class="label">From the studio</p>
+          {config.proofChips.map((chip) => <p>{chip}</p>)}
+        </div>
+      </section>
+    )
+  }
+
   <section class="section" id="pricing">
     <div class="wrap">
-      <p class="kicker">Transparent pricing</p>
-      <h2>Service and pricing menu</h2>
-      <p class="lede">Published rates only. Massage sessions are 60 or 90 minutes. Rapid NFR is 15, 30, or 60 minutes.</p>
-      <div class="grid-2" style="margin-top:24px;">
+      <p class="label">Service menu</p>
+      <h2>Sessions, durations, and published rates</h2>
+      <p class="lede">Durations are listed for each service. Prices appear when the studio publishes them.</p>
+      <div class="menu-list">
         {
           services.map((service) => (
-            <article class="card service-card">
-              <h3>
-                <a href={service.path}>{service.name}</a>
-              </h3>
-              <p>{service.summary}</p>
-              <ul>
+            <article class="menu-row">
+              <div>
+                {service.category && <p class="label">{service.category}</p>}
+                <h3>
+                  <a href={service.path}>{service.name}</a>
+                </h3>
+                <p>{service.summary}</p>
+              </div>
+              <ul class="menu-meta">
                 {service.prices.map((row) => (
                   <li>
-                    {row.label}: <strong>{formatPrice(row.price)}</strong>
-                    {row.packagePrice ? ` · 6-pack ${formatPrice(row.packagePrice)}` : ""}
+                    {row.durationMinutes ? `${row.durationMinutes} min` : row.label}
+                    {" · "}
+                    {formatPrice(row.price)}
                   </li>
                 ))}
               </ul>
-              <div class="hero-actions">
-                <a class="btn btn-secondary" href={service.path}>
-                  View {service.shortName}
-                </a>
-                <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
-                  Book
-                </button>
-              </div>
+              <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+                Book
+              </button>
             </article>
           ))
         }
       </div>
-      <div style="margin-top:28px;">
-        <PricingTable
-          caption="BodyPoint published prices"
-          rows={config.services.flatMap((service) =>
-            service.prices.map((row) => ({
-              ...row,
-              label: `${service.shortName}: ${row.label}`,
-            })),
+    </div>
+  </section>
+
+  {
+    config.approach && (
+      <section class="section" id="approach" style="padding-top:0;">
+        <div class="wrap split">
+          <div>
+            <p class="label">{config.approach.kicker}</p>
+            <h2>{config.approach.title}</h2>
+            {config.approach.body.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          {config.approach.image && (
+            <div class="hero-media">
+              <img
+                src={config.approach.image}
+                alt={config.approach.imageAlt ?? ""}
+                width={config.approach.imageWidth ?? 1400}
+                height={config.approach.imageHeight ?? 1050}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           )}
-        />
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0;">
-    <div class="wrap grid-2">
-      <div>
-        <p class="kicker">Clinical focus</p>
-        <h2>Rapid NFR is not a relaxation massage</h2>
-        <p>
-          Rapid Neurofascial Reset is a movement-based technique that addresses the nervous system’s role in pain, tension, and restrictions in muscles, tendons, ligaments, and fascia. There is no undressing, oil, or lotion. Clients wear loose stretchy clothing.
-        </p>
-        <p>
-          Therapeutic massage is customized table work that may blend deep tissue, myofascial release, Swedish relaxation, and trigger point therapy. Rapid NFR uses examination, precise pressure, and specific client movements, and the movement phase is often uncomfortable.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-secondary" href="/services/rapid-nfr/">Read Rapid NFR details</a>
-          <button class="btn btn-primary" type="button" data-book data-service="rapid-nfr">Book Rapid NFR</button>
         </div>
-      </div>
-      <div class="hero-media">
-        <img
-          src="/images/nfr-movement.webp"
-          alt="Practitioner guiding a fully clothed client through a standing arm movement"
-          width="1400"
-          height="788"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      </section>
+    )
+  }
+
+  {
+    hasReviews() && (
+      <section class="section" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Reviews</p>
+          <h2>What clients have shared</h2>
+          {config.reviews.ratingValue && config.reviews.reviewCount && (
+            <p>
+              {config.reviews.ratingValue} from {config.reviews.reviewCount} {config.reviews.sourceLabel}
+            </p>
+          )}
+          <div class="grid-2">
+            {(config.reviews.quotes ?? []).map((item) => (
+              <blockquote class="card">
+                <p>{item.quote}</p>
+                <footer>{item.attribution}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    config.team.length > 0 && (
+      <section class="section" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Therapists</p>
+          <h2>Meet the team</h2>
+          <div class="grid-2">
+            {config.team.map((member) => (
+              <article class="card">
+                <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+                <h3>
+                  <a href={`/team/${member.slug}/`}>
+                    {member.name}, {member.credentials}
+                  </a>
+                </h3>
+                <p>{member.jobTitle}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    config.membership && (
+      <section class="section" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Membership</p>
+          <h2>{config.membership.title}</h2>
+          <p>{config.membership.summary}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="visit" style="padding-top:0;">
+    <div class="wrap">
+      <p class="label">Visit</p>
+      <h2>Location and hours</h2>
+      {
+        hasPublishedNap() || config.business.hours.length ? (
+          <div class="card">
+            {hasPublishedNap() && <p>{nap}</p>}
+            {config.business.phoneDisplay && (
+              <p>
+                <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
+              </p>
+            )}
+            {config.business.hours.map((slot) => <p>{slot.label}</p>)}
+            {config.business.hoursNote && <p>{config.business.hoursNote}</p>}
+          </div>
+        ) : (
+          <p class="slot-note">
+            Studio address, phone, and hours appear here when the client publishes verified details.
+          </p>
+        )
+      }
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  {
+    config.homepageCapsule && (
+      <section class="section-tight">
+        <div class="wrap">
+          <p class="capsule">{config.homepageCapsule}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="faq" style="padding-top:24px;">
     <div class="wrap">
-      <p class="kicker">Therapists and credentials</p>
-      <h2>Licensed massage therapists</h2>
-      <div class="grid-2" style="margin-top:20px;">
-        {
-          config.team.map((member) => (
-            <article class="card">
-              <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
-              <h3>
-                <a href={`/team/${member.slug}/`}>
-                  {member.name}, {member.credentials}
-                </a>
-              </h3>
-              <p>{member.jobTitle}</p>
-              <p>{member.specialties.join(" · ")}</p>
-              <a class="btn btn-secondary" href={`/team/${member.slug}/`}>
-                View bio
-              </a>
-            </article>
-          ))
-        }
-      </div>
+      <FaqList faqs={config.homepageFaqs} />
     </div>
   </section>
 
-  <section class="section" style="padding-top:0;">
+  <section class="section final-cta" style="padding-top:0;">
     <div class="wrap">
-      <p class="kicker">Verified rating and studio policies</p>
-      <h2>{config.reviews.ratingValue} stars from {config.reviews.reviewCount} Google reviews</h2>
-      <div class="card" style="margin:16px 0 24px;">
-        <p>
-          <strong>{config.reviews.ratingValue}★ · {config.reviews.reviewCount} {config.reviews.sourceLabel}</strong>
-        </p>
-        <p>{config.reviews.note}</p>
-        <p>
-          No third-party review widget is loaded on this page. The rating is shown as a static, verified summary.
-        </p>
-      </div>
-      <div class="callout">
-        <h3>24-hour cancellation policy</h3>
-        <p>{config.policies.cancellationSummary}</p>
-        <p>
-          Without 24-hour notice, 50% of the scheduled service is billed. No-shows are charged 100%.
-          <a href="/policies/"> Read the full policies</a>.
-        </p>
-      </div>
-      <div style="margin-top:28px;">
-        <FaqList faqs={config.homepageFaqs} />
+      <p class="label">Book</p>
+      <h2>Ready when you are</h2>
+      <p class="lede">Open the on-site scheduler in one tap. There is no extra page in between.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
       </div>
     </div>
   </section>

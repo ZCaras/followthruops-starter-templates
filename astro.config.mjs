@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://bodypointmassage.com",
+  site: "https://followthruops-starter-templates.vercel.app",
   trailingSlash: "always",
   output: "static",
   vite: {

@@ -5,19 +5,21 @@ const origin = process.env.QA_ORIGIN || "http://127.0.0.1:4321";
 const routes = [
   "/",
   "/services/",
-  "/services/therapeutic-massage/",
+  "/services/deep-tissue-massage/",
+  "/services/swedish-massage/",
   "/services/prenatal-massage/",
-  "/services/postpartum-massage/",
-  "/services/rapid-nfr/",
-  "/doula-services/",
+  "/services/sports-massage/",
   "/pricing/",
   "/team/",
-  "/team/amberley-hardwick/",
-  "/team/margie-reginelli/",
   "/policies/",
   "/contact/",
   "/book/",
   "/privacy/",
+  "/examples/medspa/",
+  "/examples/medspa/treatments/botox/",
+  "/examples/medspa/treatments/dermal-fillers/",
+  "/examples/medspa/treatments/hydrafacial/",
+  "/examples/medspa/treatments/laser/",
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",
@@ -46,6 +48,9 @@ async function main() {
     if (text.includes("MassageTherapist")) fail(`${path} contains invalid MassageTherapist type`);
     if (!text.includes('rel="canonical"')) fail(`${path} missing canonical`);
     if (!text.includes("application/ld+json")) fail(`${path} missing JSON-LD`);
+    if (text.includes("BodyPoint") || text.includes("605-702-6424") || text.includes("Example City")) {
+      fail(`${path} still contains retired demo branding or placeholder city copy`);
+    }
   }
 
   const robots = await fetchText("/robots.txt");
@@ -57,12 +62,26 @@ async function main() {
   if (sitemap.text.includes("/examples/")) fail("sitemap includes noindex example route");
   if (sitemap.text.includes("/store") || sitemap.text.includes("/cart")) fail("sitemap includes template URLs");
 
-  const service = await fetchText("/services/therapeutic-massage/");
+  const home = await fetchText("/");
+  if (!home.text.includes("DaySpa")) fail("homepage missing DaySpa schema");
+  if (!home.text.includes("LocalBusiness")) fail("homepage missing LocalBusiness schema");
+  if (!home.text.includes("FAQPage")) fail("homepage missing FAQ schema");
+  if (home.text.includes('loading="lazy"') && home.text.indexOf('fetchpriority="high"') === -1) {
+    fail("homepage hero image handling looks wrong");
+  }
+
+  const medspa = await fetchText("/examples/medspa/");
+  if (!medspa.text.includes("MedicalBusiness")) fail("med spa demo missing MedicalBusiness schema");
+  if (medspa.text.includes("4.9") || medspa.text.includes("119 Google")) {
+    fail("med spa demo cites massage studio proof");
+  }
+
+  const service = await fetchText("/services/deep-tissue-massage/");
   const capsule = service.text.match(/<p class="capsule">([\s\S]*?)<\/p>/);
   if (!capsule) fail("service page missing answer capsule");
   else {
     const words = capsule[1].replace(/<[^>]+>/g, "").trim().split(/\s+/).length;
-    if (words < 50 || words > 80) fail(`therapeutic capsule is ${words} words`);
+    if (words < 50 || words > 80) fail(`deep tissue capsule is ${words} words`);
   }
 
   if (!process.exitCode) console.log("QA PASS");

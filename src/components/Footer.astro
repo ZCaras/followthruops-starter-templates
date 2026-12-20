@@ -1,43 +1,69 @@
 ---
-import { config, getAllBookableServices, napLine } from "../lib/config";
+import { config, getAllBookableServices, hasPublishedNap, napLine } from "../lib/config";
+import type { ClientConfig } from "../lib/types";
+
+interface Props {
+  site?: ClientConfig;
+}
+
+const site = Astro.props.site ?? config;
+const nap = napLine(site);
 ---
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <h2>{config.business.name}</h2>
-      <p>{napLine()}</p>
-      {config.business.address.landmark && <p>{config.business.address.landmark}</p>}
-      <p>
-        Call or Text:{" "}
-        <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
-      </p>
-      <p>
-        <a href={`mailto:${config.business.email}`}>{config.business.email}</a>
-      </p>
+      <h2>{site.business.name}</h2>
+      {
+        hasPublishedNap(site) ? (
+          <>
+            <p>{nap}</p>
+            {site.business.address.landmark && <p>{site.business.address.landmark}</p>}
+            <p>
+              Call or Text:{" "}
+              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
+            </p>
+            {site.business.email && (
+              <p>
+                <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
+              </p>
+            )}
+          </>
+        ) : (
+          <p>Address, phone, and email appear here when the client publishes verified contact details.</p>
+        )
+      }
     </div>
     <div>
       <h3>Hours</h3>
-      <ul>
-        {config.business.hours.map((slot) => <li>{slot.label}</li>)}
-      </ul>
-      <p>{config.business.hoursNote}</p>
+      {
+        site.business.hours.length ? (
+          <>
+            <ul>
+              {site.business.hours.map((slot) => <li>{slot.label}</li>)}
+            </ul>
+            {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
+          </>
+        ) : (
+          <p>Hours appear here when the client publishes them.</p>
+        )
+      }
     </div>
     <div>
-      <h3>Services</h3>
+      <h3>{site.vertical === "medspa" ? "Treatments" : "Services"}</h3>
       <ul>
         {
-          getAllBookableServices().map((service) => (
+          getAllBookableServices(site).map((service) => (
             <li>
               <a href={service.path}>{service.name}</a>
             </li>
           ))
         }
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/team/">Team</a></li>
-        <li><a href="/policies/">Policies</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        {site.vertical !== "medspa" && <li><a href="/pricing/">Pricing</a></li>}
+        {site.vertical !== "medspa" && <li><a href="/team/">Team</a></li>}
+        {site.vertical !== "medspa" && <li><a href="/policies/">Policies</a></li>}
+        {site.vertical !== "medspa" && <li><a href="/privacy/">Privacy</a></li>}
+        {site.vertical !== "medspa" && <li><a href="/contact/">Contact</a></li>}
       </ul>
     </div>
   </div>

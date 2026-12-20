@@ -1,8 +1,22 @@
 ---
 import { config } from "../lib/config";
+import type { ClientConfig } from "../lib/types";
+
+interface Props {
+  site?: ClientConfig;
+}
+
+const site = Astro.props.site ?? config;
+const hasPhone = Boolean(site.business.phoneTel);
 ---
 
-<div class="sticky-bar" role="region" aria-label="Quick booking">
-  <button class="btn btn-primary" type="button" data-book>Book Now</button>
-  <a class="btn btn-secondary" href={`tel:${config.business.phoneTel}`}>Call / Text</a>
+<div class:list={["sticky-bar", { "has-phone": hasPhone }]} role="region" aria-label="Quick booking">
+  <button class="btn btn-primary" type="button" data-book>{site.ctaLabel}</button>
+  {
+    hasPhone && (
+      <a class="btn btn-secondary" href={`tel:${site.business.phoneTel}`}>
+        Call / Text
+      </a>
+    )
+  }
 </div>

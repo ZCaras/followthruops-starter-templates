@@ -47,16 +47,13 @@ const related = config.services.filter((item) => service.related.includes(item.s
       <p class="capsule">{service.capsule}</p>
       <div class="hero-actions">
         <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
-          Book Now
+          {config.ctaLabel}
         </button>
-        <a class="btn btn-secondary" href={`tel:${config.business.phoneTel}`}>
-          Call or Text {config.business.phoneDisplay}
-        </a>
       </div>
 
       {
         service.image && (
-          <div class="hero-media" style="margin:24px 0;">
+          <div class="hero-media" style="margin:32px 0;">
             <img src={service.image} alt={service.imageAlt ?? service.name} width="1400" height="788" loading="lazy" />
           </div>
         )
@@ -92,22 +89,26 @@ const related = config.services.filter((item) => service.related.includes(item.s
         }
       </div>
 
-      <h2>Therapists and credentials</h2>
-      <div class="grid-2">
-        {
-          therapists.map((member) => (
-            <article class="card">
-              <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
-              <h3>
-                <a href={`/team/${member.slug}/`}>
-                  {member.name}, {member.credentials}
-                </a>
-              </h3>
-              <p>{member.jobTitle}</p>
-            </article>
-          ))
-        }
-      </div>
+      {
+        therapists.length > 0 && (
+          <>
+            <h2>Therapists and credentials</h2>
+            <div class="grid-2">
+              {therapists.map((member) => (
+                <article class="card">
+                  <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+                  <h3>
+                    <a href={`/team/${member.slug}/`}>
+                      {member.name}, {member.credentials}
+                    </a>
+                  </h3>
+                  <p>{member.jobTitle}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        )
+      }
 
       <div style="margin-top:32px;">
         <FaqList faqs={service.faqs} />
@@ -115,14 +116,13 @@ const related = config.services.filter((item) => service.related.includes(item.s
 
       <div class="hero-actions">
         <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
-          Book Now
+          {config.ctaLabel}
         </button>
       </div>
 
       <h2>Related services</h2>
       <ul>
         {related.map((item) => <li><a href={item.path}>{item.name}</a></li>)}
-        {config.doula && <li><a href={config.doula.path}>{config.doula.name}</a></li>}
         <li><a href="/pricing/">Full pricing</a></li>
       </ul>
     </div>

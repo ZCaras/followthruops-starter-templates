@@ -31,9 +31,6 @@ const { rows, caption, bookServiceId } = Astro.props;
             {row.packageLabel && row.packagePrice && (
               <div>
                 {row.packageLabel}: {formatPrice(row.packagePrice)}
-                {row.packageSessions && row.price
-                  ? ` · save $${row.price * row.packageSessions - row.packagePrice} vs ${row.packageSessions} single sessions`
-                  : ""}
               </div>
             )}
           </td>

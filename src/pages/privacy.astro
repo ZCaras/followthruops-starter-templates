@@ -4,12 +4,12 @@ import { config } from "../lib/config";
 ---
 
 <BaseLayout
-  title="Privacy | BodyPoint Clinical Massage"
-  description="BodyPoint Clinical Massage does not share mobile information with third parties for marketing."
+  title={`Privacy | ${config.business.name}`}
+  description="Privacy and communication notes appear when the studio publishes them."
   path="/privacy/"
   schema={{
     path: "/privacy/",
-    title: "Privacy | BodyPoint Clinical Massage",
+    title: `Privacy | ${config.business.name}`,
     description: config.policies.communication,
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -22,7 +22,7 @@ import { config } from "../lib/config";
       <h1>Privacy and communication</h1>
       <p>{config.policies.communication}</p>
       <p>
-        This pre-sale mockup does not load advertising pixels, chat widgets, or third-party review scripts.
+        This template does not load advertising pixels, chat widgets, or third-party review scripts.
       </p>
     </div>
   </article>

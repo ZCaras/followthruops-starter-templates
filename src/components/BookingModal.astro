@@ -1,7 +1,14 @@
 ---
 import { config, getAllBookableServices } from "../lib/config";
+import type { ClientConfig } from "../lib/types";
 
-const services = getAllBookableServices().map((service) => ({
+interface Props {
+  site?: ClientConfig;
+}
+
+const site = Astro.props.site ?? config;
+
+const services = getAllBookableServices(site).map((service) => ({
   id: service.bookingServiceId,
   name: service.name,
   durations: service.prices
@@ -13,27 +20,32 @@ const services = getAllBookableServices().map((service) => ({
     })),
 }));
 
-const therapists = config.team.map((member) => ({
+const therapists = site.team.map((member) => ({
   slug: member.slug,
   name: `${member.name}, ${member.credentials}`,
 }));
 
-const hours = config.business.hours;
+const hours = site.business.hours;
+const providerLabel = site.team.length
+  ? site.vertical === "medspa"
+    ? "Provider preference"
+    : "Therapist preference"
+  : "";
 ---
 
 <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
   <div class="dialog-head">
     <div>
-      <h2 id="booking-title">{config.booking.modalTitle}</h2>
-      <p class="muted" style="margin:0;">One tap from any Book Now button. No interstitial page.</p>
+      <h2 id="booking-title">{site.booking.modalTitle}</h2>
+      <p class="muted" style="margin:0;">Choose a {site.vertical === "medspa" ? "treatment" : "service"} and a time.</p>
     </div>
     <button class="icon-btn" type="button" data-book-close aria-label="Close booking">✕</button>
   </div>
   <div class="dialog-body">
-    <p class="callout" style="margin-top:0;">{config.booking.demoDisclaimer}</p>
+    <p class="callout" style="margin-top:0;">{site.booking.demoDisclaimer}</p>
 
     <div data-step="service">
-      <h3>1. Choose a service</h3>
+      <h3>1. Choose a {site.vertical === "medspa" ? "treatment" : "service"}</h3>
       <div class="choice-grid" data-service-list></div>
     </div>
 
@@ -43,14 +55,18 @@ const hours = config.business.hours;
     </div>
 
     <div data-step="details" hidden>
-      <h3>3. Pick a time and your details</h3>
-      <div class="field">
-        <label for="book-therapist">Therapist preference</label>
-        <select id="book-therapist">
-          <option value="any">No preference</option>
-          {therapists.map((therapist) => <option value={therapist.slug}>{therapist.name}</option>)}
-        </select>
-      </div>
+      <h3 data-details-heading>3. Pick a time and your details</h3>
+      {
+        therapists.length > 0 && (
+          <div class="field">
+            <label for="book-therapist">{providerLabel}</label>
+            <select id="book-therapist">
+              <option value="any">No preference</option>
+              {therapists.map((therapist) => <option value={therapist.slug}>{therapist.name}</option>)}
+            </select>
+          </div>
+        )
+      }
       <div class="field">
         <label for="book-date">Date</label>
         <input id="book-date" type="date" />
@@ -72,33 +88,24 @@ const hours = config.business.hours;
         <input id="book-email" type="email" autocomplete="email" />
       </div>
       <p class="muted">
-        {config.policies.cancellationSummary} Price and duration are shown before you confirm.
+        {site.policies.cancellationSummary} Price and duration are shown before you confirm.
       </p>
     </div>
 
     <div data-step="done" hidden>
-      <h3>Mockup request saved on this screen</h3>
+      <h3>Template request saved on this screen</h3>
       <p data-summary></p>
-      <p>
-        Call or text <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a> to
-        confirm a real appointment.
-      </p>
+      {
+        site.business.phoneDisplay ? (
+          <p>
+            Call or text <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a> to
+            confirm a real appointment.
+          </p>
+        ) : (
+          <p>Connect the client’s real booking vendor before launch to confirm live appointments.</p>
+        )
+      }
     </div>
-
-    <details class="card" style="margin-top:16px;">
-      <summary id="vagaro-heading">Vagaro embed container</summary>
-      <p>{config.booking.embedNote}</p>
-      <div
-        id="vagaro-embed"
-        data-vagaro-embed
-        style="min-height:88px;border:1px dashed var(--border);border-radius:12px;padding:12px;"
-      >
-        <p style="margin:0 0 10px;">Live Vagaro calendar for {config.business.name}</p>
-        <a class="btn btn-secondary" href={config.booking.providerUrl} target="_blank" rel="noopener noreferrer">
-          Open Vagaro booking
-        </a>
-      </div>
-    </details>
   </div>
   <div class="dialog-foot" style="display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--border);">
     <button class="btn btn-secondary" type="button" data-book-back hidden>Back</button>

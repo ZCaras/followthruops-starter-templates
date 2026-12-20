@@ -10,6 +10,7 @@ export interface BrandTokens {
   accentHover: string;
   onAccent: string;
   chip: string;
+  band?: string;
   displayFont: string;
   bodyFont: string;
 }
@@ -56,6 +57,7 @@ export interface ServiceContent {
   name: string;
   shortName: string;
   navLabel?: string;
+  category?: string;
   h1: string;
   title: string;
   description: string;
@@ -106,11 +108,33 @@ export interface NavItem {
   href: string;
 }
 
+export interface ReviewQuote {
+  quote: string;
+  attribution: string;
+}
+
 export interface ReviewSummary {
-  ratingValue: string;
-  reviewCount: number;
-  sourceLabel: string;
-  note: string;
+  ratingValue?: string;
+  reviewCount?: number;
+  sourceLabel?: string;
+  note?: string;
+  quotes?: ReviewQuote[];
+}
+
+export interface ApproachContent {
+  kicker: string;
+  title: string;
+  body: string[];
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+
+export interface MembershipContent {
+  title: string;
+  summary: string;
+  href?: string;
 }
 
 export interface BookingSettings {
@@ -137,6 +161,11 @@ export interface ClientConfig {
   vertical: Vertical;
   siteUrl: string;
   locale: string;
+  wordmark: {
+    name: string;
+    subtitle: string;
+  };
+  ctaLabel: string;
   business: {
     name: string;
     legalName: string;
@@ -146,7 +175,7 @@ export interface ClientConfig {
     phoneTel: string;
     email: string;
     address: PostalAddress;
-    geo: GeoPoint;
+    geo?: GeoPoint;
     hours: HoursSpec[];
     hoursNote: string;
     priceRange: string;
@@ -159,6 +188,7 @@ export interface ClientConfig {
   nav: NavItem[];
   hero: {
     h1: string;
+    h1Italic?: string;
     subhead: string;
     image: string;
     imageAlt: string;
@@ -166,6 +196,10 @@ export interface ClientConfig {
     imageHeight: number;
   };
   proofChips: string[];
+  approach?: ApproachContent;
+  membership?: MembershipContent;
+  homepageCapsule?: string;
+  consultationSteps?: { title: string; body: string }[];
   services: ServiceContent[];
   doula?: ServiceContent;
   team: TeamMember[];
