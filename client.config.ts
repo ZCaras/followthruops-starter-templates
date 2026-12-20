@@ -42,25 +42,25 @@ export const clientConfig: ClientConfig = {
   brand: {
     ground: "#f7f1e8",
     card: "#fefaef",
-    border: "#e4ddd2",
+    border: "#e3dcd0",
     ink: "#222428",
     body: "#4a4741",
     accent: "#222428",
     accentHover: "#3a3c40",
-    onAccent: "#fefaef",
+    onAccent: "#ffffff",
     chip: "#efe6d8",
-    displayFont: '"Cormorant Garamond", "Times New Roman", serif',
-    bodyFont: '"Plus Jakarta Sans", "Segoe UI", sans-serif',
+    displayFont: '"Instrument Serif", Georgia, serif',
+    bodyFont: '"Inter", system-ui, sans-serif',
   },
   nav: [
     { label: "Services", href: "/services/" },
     { label: "Approach", href: "/#approach" },
+    { label: "FAQ", href: "/#faq" },
     { label: "Visit", href: "/#visit" },
-    { label: "Pricing", href: "/pricing/" },
   ],
   hero: {
-    h1: "Hands-on massage for",
-    h1Italic: "how you want to feel",
+    h1: "Hands-on massage",
+    h1Italic: "for how you want to feel",
     subhead: "A calm studio visit with time to talk through what you need, then focused table work.",
     image: "/images/hero-treatment.webp",
     imageAlt: "Therapist providing hands-on massage on a client’s upper back in a quiet treatment room",
@@ -81,7 +81,7 @@ export const clientConfig: ClientConfig = {
     imageHeight: 1050,
   },
   homepageCapsule:
-    "Atelier Massage Studio offers hands-on table sessions planned around tension, mobility, and rest. The menu lists deep tissue, Swedish, prenatal, and sports massage with 60-minute and 90-minute options. Each visit begins with a short check-in, then focused table work. Book Now opens the scheduler in one tap.",
+    "Atelier Massage Studio offers hands-on table sessions planned around tension, mobility, and rest. The menu lists deep tissue, Swedish, prenatal, and sports massage with 60-minute and 90-minute options. Each visit begins with a short check-in, then focused table work.",
   services: [
     {
       slug: "deep-tissue-massage",
@@ -94,7 +94,7 @@ export const clientConfig: ClientConfig = {
       description:
         "Deep tissue massage with 60-minute and 90-minute sessions at Atelier Massage Studio.",
       capsule:
-        "Deep tissue massage is focused table work for muscle tension, restricted movement, and areas that feel overworked. Sessions use slower, more specific pressure, and the therapist adjusts the work after a short check-in about tension, mobility, and how much pressure feels useful. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
+        "Deep tissue massage is focused table work for muscle tension, restricted movement, and areas that feel overworked. Sessions use slower, more specific pressure, and the therapist adjusts the work after a short check-in about tension, mobility, and how much pressure feels useful. The menu lists 60-minute and 90-minute options. Book a session when you are ready.",
       summary:
         "Deep tissue sessions use slower, more specific pressure on tight or overworked areas. The therapist adjusts the work after the check-in.",
       whoFor: [
@@ -135,7 +135,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           question: "How do I book?",
-          answer: "Use Book Now to open the on-site scheduler. No extra booking page sits in between.",
+          answer: "Tap Book Now, choose this massage, and pick a time that works for you.",
         },
       ],
       related: ["swedish-massage", "sports-massage", "prenatal-massage"],
@@ -155,7 +155,7 @@ export const clientConfig: ClientConfig = {
       description:
         "Swedish massage with 60-minute and 90-minute sessions at Atelier Massage Studio.",
       capsule:
-        "Swedish massage is a full-body table session with longer strokes and lighter to medium pressure, often chosen when the goal is ease rather than deep focused work. The therapist confirms pressure at the start and can adjust it during the visit. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
+        "Swedish massage is a full-body table session with longer strokes and lighter to medium pressure, often chosen when the goal is ease rather than deep focused work. The therapist confirms pressure at the start and can adjust it during the visit. The menu lists 60-minute and 90-minute options. Book a session when you are ready.",
       summary:
         "Swedish massage uses flowing strokes across larger areas of the body. Pressure stays conversational and can be adjusted during the visit.",
       whoFor: [
@@ -196,7 +196,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           question: "How do I book?",
-          answer: "Use Book Now to open the on-site scheduler with this service ready to select.",
+          answer: "Tap Book Now, choose Swedish massage, and pick a time that works for you.",
         },
       ],
       related: ["deep-tissue-massage", "prenatal-massage", "sports-massage"],
@@ -214,7 +214,7 @@ export const clientConfig: ClientConfig = {
       description:
         "Prenatal massage planned around comfort and positioning, with 60-minute and 90-minute sessions.",
       capsule:
-        "Prenatal massage is table work adapted for pregnancy comfort, including positioning choices confirmed with the studio. Sessions are planned around how you want to rest on the table, with time to share trimester details and any clinician guidance. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
+        "Prenatal massage is table work adapted for pregnancy comfort, including positioning choices confirmed with the studio. Sessions are planned around how you want to rest on the table, with time to share trimester details and any clinician guidance. The menu lists 60-minute and 90-minute options. Book a session when you are ready.",
       summary:
         "Prenatal sessions are planned around comfort and positioning. Share trimester details and any clinician guidance when you book.",
       whoFor: [
@@ -250,7 +250,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           question: "How do I book?",
-          answer: "Use Book Now and share trimester details with the studio when you confirm the visit.",
+          answer: "Tap Book Now, then share trimester details with the studio when you confirm the visit.",
         },
       ],
       related: ["swedish-massage", "deep-tissue-massage", "sports-massage"],
@@ -268,7 +268,7 @@ export const clientConfig: ClientConfig = {
       description:
         "Sports massage planned around training load and recovery, with 60-minute and 90-minute sessions.",
       capsule:
-        "Sports massage is table work planned around training load, recovery, and areas that feel restricted after activity. The therapist confirms goals before the work begins and focuses on the areas affected by training or repetitive movement. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
+        "Sports massage is table work planned around training load, recovery, and areas that feel restricted after activity. The therapist confirms goals before the work begins and focuses on the areas affected by training or repetitive movement. The menu lists 60-minute and 90-minute options. Book a session when you are ready.",
       summary:
         "Sports sessions focus on the areas affected by training or repetitive activity. The therapist confirms goals before the work begins.",
       whoFor: [
@@ -304,7 +304,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           question: "How do I book?",
-          answer: "Use Book Now to open the on-site scheduler in one tap.",
+          answer: "Tap Book Now, choose sports massage, and pick a time that works for you.",
         },
       ],
       related: ["deep-tissue-massage", "swedish-massage", "prenatal-massage"],
@@ -318,7 +318,7 @@ export const clientConfig: ClientConfig = {
     {
       question: "How do I book a massage?",
       answer:
-        "Use Book Now to open the on-site scheduler in one tap. There is no extra page between the button and the booking steps.",
+        "Tap Book Now, choose the massage you want, and pick a time that works for you.",
     },
     {
       question: "How long are the sessions?",

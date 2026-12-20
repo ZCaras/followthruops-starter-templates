@@ -17,7 +17,7 @@ import { config, hasPublishedNap, napLine } from "../lib/config";
     ],
   }}
 >
-  <section class="section">
+  <section class="page-section">
     <div class="wrap">
       <h1>Contact</h1>
       <div class="card">
@@ -35,7 +35,7 @@ import { config, hasPublishedNap, napLine } from "../lib/config";
               )}
             </>
           ) : (
-            <p>Use Book Now to open the on-site scheduler.</p>
+            <p>Book a visit when you are ready, or ask the studio a question.</p>
           )
         }
         {config.business.hours.map((slot) => <p>{slot.label}</p>)}

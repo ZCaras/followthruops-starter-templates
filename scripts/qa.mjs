@@ -92,7 +92,17 @@ async function main() {
     fail("med spa demo cites massage studio proof");
   }
   if (!medspa.text.includes("/images/medspa-consult.webp")) {
+    fail("med spa hero missing consultation photo");
+  }
+  if (!medspa.text.includes("/images/medspa-hero.webp")) {
     fail("med spa approach section missing clinic photo");
+  }
+  const massageFooter = home.text.split("<footer")[1] ?? "";
+  if (massageFooter.includes('href="/pricing/"')) {
+    fail("massage footer still links to Pricing");
+  }
+  if (home.text.includes("Open the on-site scheduler") || medspa.text.includes("Open the on-site scheduler")) {
+    fail("homepage still describes booking mechanics instead of speaking to the visitor");
   }
   if (medspa.text.includes("Pricing confirmed at consultation")) {
     fail("med spa demo still shows pricing-confirmed filler");

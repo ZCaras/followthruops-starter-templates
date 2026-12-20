@@ -14,36 +14,10 @@ const showVisitContact = hasPublishedVisit(site);
 ---
 
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href={homeHref}>
-      <span class="brand-name">{site.wordmark.name}</span>
-      <span class="brand-sub">{site.wordmark.subtitle}</span>
-    </a>
-    <nav class="nav-desktop" aria-label="Primary">
-      {
-        navItems.map((item) => (
-          <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-    <div class="header-actions">
-      <button class="btn btn-primary header-book" type="button" data-book>
-        {site.ctaLabel}
-      </button>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        data-menu-toggle
-      >
-        Menu
-      </button>
-    </div>
-  </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" data-mobile-nav>
+  <a class="brand" href={homeHref}>
+    {site.wordmark.name} <small>{site.wordmark.subtitle}</small>
+  </a>
+  <nav class="nav-desktop" aria-label="Primary">
     {
       navItems.map((item) => (
         <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
@@ -51,14 +25,38 @@ const showVisitContact = hasPublishedVisit(site);
         </a>
       ))
     }
-    {
-      site.vertical === "medspa"
-        ? showVisitContact && <a href="/examples/medspa/#visit">Contact</a>
-        : <a href="/contact/">Contact</a>
-    }
-    {site.vertical !== "medspa" && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
   </nav>
+  <div class="header-actions">
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-menu-toggle
+    >
+      <i aria-hidden="true"></i>
+      Menu
+    </button>
+    <button class="btn btn-primary btn-sm header-book" type="button" data-book>
+      {site.ctaLabel}
+    </button>
+  </div>
 </header>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" data-mobile-nav>
+  {
+    navItems.map((item) => (
+      <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+  {
+    site.vertical === "medspa"
+      ? showVisitContact && <a href="/examples/medspa/#visit">Contact</a>
+      : <a href="/contact/">Contact</a>
+  }
+  {site.vertical !== "medspa" && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
+</nav>
 
 <script>
   const toggle = document.querySelector("[data-menu-toggle]");

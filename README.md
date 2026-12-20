@@ -27,8 +27,8 @@ Schema (`@graph` JSON-LD), `robots.txt`, `sitemap.xml`, and `/llms.txt` are gene
 
 | Preset | Design | Pricing | Schema |
 |---|---|---|---|
-| `massage` (active) | Cream canvas, Cormorant Garamond headlines, dark pill Book buttons | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
-| `medspa` (example) | White canvas, powder-blue bands, light-weight headlines, slate-blue consult button | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
+| `massage` (active) | Shared Oura canvas: cream ground, Instrument Serif headlines, Inter body, dark pill Book buttons | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
+| `medspa` (example) | Same shared Oura canvas, type, buttons, and components as the massage demo | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
 
 Reusable med spa components:
 
