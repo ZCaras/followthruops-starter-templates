@@ -44,7 +44,7 @@ Preview the med spa demo at `/examples/medspa/` (noindex, excluded from the site
 
 - Neutral demo identities only. Do not present this template as a live clinic.
 - No invented reviews, quotes, prices, credentials, hours, or NAP details.
-- Empty proof, review, bio, membership, and location slots stay hidden or show a configurable placeholder.
+- Empty proof, review, bio, membership, location, hours, price, and policy slots stay hidden on visitor-facing pages. Keep unpublished values in config; do not show setup instructions to visitors.
 - Every booking CTA opens the on-site booking modal in one tap.
 - Membership appears only when the client has one.
 

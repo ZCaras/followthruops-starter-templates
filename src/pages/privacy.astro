@@ -1,16 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { config } from "../lib/config";
+import { config, hasPublishedText } from "../lib/config";
 ---
 
 <BaseLayout
   title={`Privacy | ${config.business.name}`}
-  description="Privacy and communication notes appear when the studio publishes them."
+  description={`Privacy and communication notes for ${config.business.name}.`}
   path="/privacy/"
   schema={{
     path: "/privacy/",
     title: `Privacy | ${config.business.name}`,
-    description: config.policies.communication,
+    description: hasPublishedText(config.policies.communication)
+      ? config.policies.communication
+      : `Privacy notes for ${config.business.name}.`,
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Privacy", path: "/privacy/" },
@@ -20,9 +22,9 @@ import { config } from "../lib/config";
   <article class="section">
     <div class="wrap">
       <h1>Privacy and communication</h1>
-      <p>{config.policies.communication}</p>
+      {hasPublishedText(config.policies.communication) && <p>{config.policies.communication}</p>}
       <p>
-        This template does not load advertising pixels, chat widgets, or third-party review scripts.
+        This site does not load advertising pixels, chat widgets, or third-party review scripts.
       </p>
     </div>
   </article>

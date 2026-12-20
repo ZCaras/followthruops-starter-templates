@@ -1,16 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { config } from "../lib/config";
+import { config, hasPublishedPolicies, hasPublishedText } from "../lib/config";
+
+const publishedDetails = config.policies.cancellationDetail.filter((paragraph) =>
+  hasPublishedText(paragraph),
+);
 ---
 
 <BaseLayout
   title={`Studio policies | ${config.business.name}`}
-  description={config.policies.cancellationSummary}
+  description={
+    hasPublishedText(config.policies.cancellationSummary)
+      ? config.policies.cancellationSummary
+      : `Studio policies for ${config.business.name}.`
+  }
   path="/policies/"
   schema={{
     path: "/policies/",
     title: `Studio policies | ${config.business.name}`,
-    description: config.policies.cancellationSummary,
+    description: hasPublishedText(config.policies.cancellationSummary)
+      ? config.policies.cancellationSummary
+      : `Studio policies for ${config.business.name}.`,
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Policies", path: "/policies/" },
@@ -20,15 +30,46 @@ import { config } from "../lib/config";
   <article class="section">
     <div class="wrap">
       <h1>Studio policies</h1>
-      <p class="lede">{config.policies.cancellationSummary}</p>
-      <h2>Cancellations</h2>
-      {config.policies.cancellationDetail.map((paragraph) => <p>{paragraph}</p>)}
-      <h2>No-shows</h2>
-      <p>{config.policies.noShow}</p>
-      <h2>Late arrivals</h2>
-      <p>{config.policies.lateArrival}</p>
-      <h2>Communication</h2>
-      <p>{config.policies.communication}</p>
+      {
+        hasPublishedPolicies() ? (
+          <>
+            {hasPublishedText(config.policies.cancellationSummary) && (
+              <p class="lede">{config.policies.cancellationSummary}</p>
+            )}
+            {publishedDetails.length > 0 && (
+              <>
+                <h2>Cancellations</h2>
+                {publishedDetails.map((paragraph) => <p>{paragraph}</p>)}
+              </>
+            )}
+            {hasPublishedText(config.policies.noShow) && (
+              <>
+                <h2>No-shows</h2>
+                <p>{config.policies.noShow}</p>
+              </>
+            )}
+            {hasPublishedText(config.policies.lateArrival) && (
+              <>
+                <h2>Late arrivals</h2>
+                <p>{config.policies.lateArrival}</p>
+              </>
+            )}
+            {hasPublishedText(config.policies.communication) && (
+              <>
+                <h2>Communication</h2>
+                <p>{config.policies.communication}</p>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            <p class="lede">Ask the studio about visit policies when you book.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
+            </div>
+          </>
+        )
+      }
     </div>
   </article>
 </BaseLayout>

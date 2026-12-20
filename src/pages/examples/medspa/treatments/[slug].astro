@@ -4,7 +4,7 @@ import FaqList from "../../../../components/FaqList.astro";
 import GoodFaithExam from "../../../../components/GoodFaithExam.astro";
 import RisksCallout from "../../../../components/RisksCallout.astro";
 import MedicalReviewBadge from "../../../../components/MedicalReviewBadge.astro";
-import { formatPrice } from "../../../../lib/config";
+import { formatPrice, hasAnyPublishedPrice } from "../../../../lib/config";
 import { medspaExampleConfig } from "../../../../../medspa.example.config";
 
 export function getStaticPaths() {
@@ -75,18 +75,20 @@ const director = site.medicalDirector;
         )
       }
 
-      <h2>Pricing</h2>
       {
-        service.prices.length ? (
-          <ul>
-            {service.prices.map((row) => (
-              <li>
-                {row.label}: {formatPrice(row.price)}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>Pricing is confirmed at consultation and published here when the clinic supplies verified rates.</p>
+        hasAnyPublishedPrice(service.prices) && (
+          <>
+            <h2>Pricing</h2>
+            <ul>
+              {service.prices
+                .filter((row) => row.price !== null)
+                .map((row) => (
+                  <li>
+                    {row.label}: {formatPrice(row.price)}
+                  </li>
+                ))}
+            </ul>
+          </>
         )
       }
 

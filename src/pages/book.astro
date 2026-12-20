@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { config, hasPublishedNap, napLine } from "../lib/config";
+import { config, hasPublishedNap, hasPublishedText, napLine } from "../lib/config";
 ---
 
 <BaseLayout
@@ -27,7 +27,7 @@ import { config, hasPublishedNap, napLine } from "../lib/config";
         <p><strong>{config.business.name}</strong></p>
         {hasPublishedNap() && <p>{napLine()}</p>}
         {config.business.phoneDisplay && <p>Call or Text: {config.business.phoneDisplay}</p>}
-        <p>{config.policies.cancellationSummary}</p>
+        {hasPublishedText(config.policies.cancellationSummary) && <p>{config.policies.cancellationSummary}</p>}
         <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
       </div>
     </div>

@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqList from "../../components/FaqList.astro";
-import { formatPrice, hasPublishedNap, hasReviews, napLine } from "../../lib/config";
+import {
+  formatPrice,
+  hasAnyPublishedPrice,
+  hasPublishedNap,
+  hasPublishedVisit,
+  hasReviews,
+  napLine,
+} from "../../lib/config";
 import { medspaExampleConfig } from "../../../medspa.example.config";
 
 const site = medspaExampleConfig;
@@ -71,7 +78,7 @@ const treatmentImages: Record<string, string> = {
     <div class="wrap">
       <p class="label">Treatments</p>
       <h2>Botox, fillers, HydraFacial, and laser</h2>
-      <p class="lede">Each treatment starts with a consultation. Prices appear only when the clinic publishes them.</p>
+      <p class="lede">Each treatment starts with a consultation.</p>
       <div class="treatment-grid">
         {
           site.services.map((service) => (
@@ -90,11 +97,16 @@ const treatmentImages: Record<string, string> = {
                   <a href={service.path}>{service.name}</a>
                 </h3>
                 <p>{service.summary}</p>
-                <p class="label">
-                  {service.prices.length
-                    ? service.prices.map((row) => `${row.label} ${formatPrice(row.price)}`).join(" · ")
-                    : "Pricing confirmed at consultation"}
-                </p>
+                {
+                  hasAnyPublishedPrice(service.prices) && (
+                    <p class="label">
+                      {service.prices
+                        .filter((row) => row.price !== null)
+                        .map((row) => `${row.label} ${formatPrice(row.price)}`.trim())
+                        .join(" · ")}
+                    </p>
+                  )
+                }
                 <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
                   {site.ctaLabel}
                 </button>
@@ -139,8 +151,8 @@ const treatmentImages: Record<string, string> = {
                 alt={site.approach.imageAlt ?? ""}
                 width={site.approach.imageWidth ?? 1400}
                 height={site.approach.imageHeight ?? 1050}
-                loading="lazy"
                 decoding="async"
+                onerror="this.closest('.hero-media')?.remove()"
               />
             </div>
           )}
@@ -189,24 +201,26 @@ const treatmentImages: Record<string, string> = {
     )
   }
 
-  <section class="section" id="visit" style="padding-top:0;">
-    <div class="wrap">
-      <p class="label">Visit</p>
-      <h2>Location and hours</h2>
-      {
-        hasPublishedNap(site) || site.business.hours.length ? (
+  {
+    hasPublishedVisit(site) && (
+      <section class="section" id="visit" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Visit</p>
+          <h2>Location and hours</h2>
           <div class="card">
             {hasPublishedNap(site) && <p>{nap}</p>}
+            {site.business.phoneDisplay && (
+              <p>
+                <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
+              </p>
+            )}
             {site.business.hours.map((slot) => <p>{slot.label}</p>)}
+            {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
           </div>
-        ) : (
-          <p class="slot-note">
-            Clinic address, phone, and hours appear here when the client publishes verified details.
-          </p>
-        )
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+    )
+  }
 
   {
     site.homepageCapsule && (

@@ -5,7 +5,7 @@ import { config, hasPublishedNap, napLine } from "../lib/config";
 
 <BaseLayout
   title={`Contact | ${config.business.name}`}
-  description="Contact details appear when the studio publishes verified NAP information."
+  description={`Contact ${config.business.name} or book a visit.`}
   path="/contact/"
   schema={{
     path: "/contact/",
@@ -35,7 +35,7 @@ import { config, hasPublishedNap, napLine } from "../lib/config";
               )}
             </>
           ) : (
-            <p>Address, phone, and email appear here when the client publishes verified contact details.</p>
+            <p>Use Book Now to open the on-site scheduler.</p>
           )
         }
         {config.business.hours.map((slot) => <p>{slot.label}</p>)}

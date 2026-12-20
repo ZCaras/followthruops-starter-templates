@@ -25,10 +25,30 @@ export function getTeamMember(slug: string, site: ClientConfig = config): TeamMe
   return site.team.find((member) => member.slug === slug);
 }
 
-export function formatPrice(price: number | null): string {
-  if (price === null) return "Confirmed at booking";
+export function formatPrice(price: number | null | undefined): string {
+  if (price === null || price === undefined) return "";
   if (price === 0) return "Free";
   return `$${price}`;
+}
+
+export function hasPublishedPrice(price: number | null | undefined): boolean {
+  return price !== null && price !== undefined;
+}
+
+export function hasAnyPublishedPrice(
+  rows: { price: number | null }[],
+): boolean {
+  return rows.some((row) => hasPublishedPrice(row.price));
+}
+
+export function formatDurationPrice(row: {
+  label: string;
+  durationMinutes?: number;
+  price: number | null;
+}): string {
+  const duration = row.durationMinutes ? `${row.durationMinutes} min` : row.label;
+  const price = formatPrice(row.price);
+  return price ? `${duration} · ${price}` : duration;
 }
 
 export function hasPublishedNap(site: ClientConfig = config): boolean {
@@ -40,6 +60,41 @@ export function hasPublishedNap(site: ClientConfig = config): boolean {
       address.postalCode &&
       phoneDisplay,
   );
+}
+
+export function hasPublishedHours(site: ClientConfig = config): boolean {
+  return site.business.hours.length > 0 || Boolean(site.business.hoursNote);
+}
+
+export function hasPublishedVisit(site: ClientConfig = config): boolean {
+  return (
+    hasPublishedNap(site) ||
+    hasPublishedHours(site) ||
+    Boolean(site.business.phoneDisplay) ||
+    Boolean(site.business.email)
+  );
+}
+
+export function hasPublishedText(value: string | undefined | null): boolean {
+  return Boolean(value && value.trim());
+}
+
+export function hasPublishedPolicies(site: ClientConfig = config): boolean {
+  const { policies } = site;
+  return (
+    hasPublishedText(policies.cancellationSummary) ||
+    policies.cancellationDetail.some((paragraph) => hasPublishedText(paragraph)) ||
+    hasPublishedText(policies.noShow) ||
+    hasPublishedText(policies.lateArrival) ||
+    hasPublishedText(policies.communication)
+  );
+}
+
+export function visibleNav(site: ClientConfig = config) {
+  return site.nav.filter((item) => {
+    if (item.href.includes("#visit") && !hasPublishedVisit(site)) return false;
+    return true;
+  });
 }
 
 export function napLine(site: ClientConfig = config): string {

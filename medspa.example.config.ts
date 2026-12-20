@@ -4,6 +4,7 @@ import type { ClientConfig } from "./src/lib/types";
  * Neutral med spa demo for /examples/medspa/.
  * Replace every field with the client's verified facts before launch.
  * Do not invent NPIs, license numbers, prices, reviews, or provider names.
+ * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const medspaExampleConfig: ClientConfig = {
   vertical: "medspa",
@@ -19,7 +20,7 @@ export const medspaExampleConfig: ClientConfig = {
     legalName: "Lumen Aesthetics",
     tagline: "Consultation-first aesthetic treatments",
     description:
-      "Reusable med spa template. Add the client's verified treatments, Medical Director, pricing, hours, and location before launch.",
+      "Lumen Aesthetics offers consultation-first aesthetic treatments, including Botox, fillers, HydraFacial, and laser.",
     phoneDisplay: "",
     phoneTel: "",
     email: "",
@@ -91,11 +92,11 @@ export const medspaExampleConfig: ClientConfig = {
     },
     {
       title: "Plan the visit",
-      body: "If treatment is appropriate, the clinic confirms the plan, published pricing if available, and aftercare before you book.",
+      body: "If treatment is appropriate, the clinic confirms the plan and aftercare before you book.",
     },
   ],
   homepageCapsule:
-    "Lumen Aesthetics presents Botox, fillers, HydraFacial, and laser as consultation-first treatments. A first visit is used to review goals, candidacy, and aftercare before any treatment is booked. Prices, provider credentials, reviews, hours, and location appear only when the clinic supplies verified details. Book a consult opens the scheduler in one tap.",
+    "Lumen Aesthetics presents Botox, fillers, HydraFacial, and laser as consultation-first treatments. A first visit is used to review goals, candidacy, and aftercare before any treatment is booked. Book a consult opens the scheduler in one tap.",
   services: [
     {
       slug: "botox",
@@ -106,9 +107,9 @@ export const medspaExampleConfig: ClientConfig = {
       h1: "Botox Cosmetic",
       title: "Botox Cosmetic | Lumen Aesthetics",
       description:
-        "Botox Cosmetic template page. Add verified per-unit pricing and Medical Director review before launch.",
+        "Botox Cosmetic at Lumen Aesthetics, discussed in consultation before any treatment is scheduled.",
       capsule:
-        "Botox Cosmetic is a prescription neuromodulator treatment used for selected facial lines after a consultation and Good Faith Exam. Who performs it, published per-unit pricing, Medical Director credentials, and clinic location appear on this page when the clinic supplies them. Book a consult to confirm candidacy before any treatment is scheduled.",
+        "Botox Cosmetic is a prescription neuromodulator treatment used for selected facial lines after a consultation and Good Faith Exam. Treatment happens only after a qualified provider reviews candidacy, risks, and aftercare. Book a consult to confirm whether treatment is appropriate before anything is scheduled.",
       summary:
         "Botox Cosmetic is discussed during consultation. Treatment happens only after a qualified exam and a confirmed plan.",
       whoFor: ["Adults asking about prescription neuromodulator treatment after a consult"],
@@ -128,14 +129,6 @@ export const medspaExampleConfig: ClientConfig = {
           answer: "Yes. Prescription treatments require a consultation and Good Faith Exam before treatment.",
         },
         {
-          question: "How is Botox priced?",
-          answer: "Publish only the clinic’s verified pricing unit and rate. This demo does not invent a per-unit price.",
-        },
-        {
-          question: "Who performs Botox?",
-          answer: "Provider names and credentials appear here only when the clinic documents them.",
-        },
-        {
           question: "Who should avoid Botox?",
           answer:
             "Candidacy is confirmed during the exam. Known allergy to ingredients, infection at the site, and certain neuromuscular conditions need provider review.",
@@ -148,7 +141,7 @@ export const medspaExampleConfig: ClientConfig = {
       bookingServiceId: "botox",
       medspa: {
         risks: [
-          "Bruising, swelling, headache, or temporary eyelid droop can occur. Replace this list with Medical Director-approved language.",
+          "Bruising, swelling, headache, or temporary eyelid droop can occur.",
         ],
         contraindications: [
           "Allergy to ingredients, infection at the treatment site, and pregnancy or breastfeeding unless a qualified provider clears treatment.",
@@ -174,9 +167,9 @@ export const medspaExampleConfig: ClientConfig = {
       h1: "Dermal Fillers",
       title: "Dermal Fillers | Lumen Aesthetics",
       description:
-        "Dermal filler template page. Add verified per-syringe pricing and Medical Director review before launch.",
+        "Dermal fillers at Lumen Aesthetics, planned after consultation and a qualified exam.",
       capsule:
-        "Dermal fillers are injectable treatments used to restore selected facial volume after a consultation and exam. Who performs the treatment, published per-syringe pricing, Medical Director credentials, and clinic location appear on this page when the clinic supplies them. Book a consult to confirm candidacy, expected downtime, and whether treatment is appropriate.",
+        "Dermal fillers are injectable treatments used to restore selected facial volume after a consultation and exam. Product choice, amount, and aftercare are confirmed only after a qualified provider reviews candidacy. Book a consult to discuss goals, expected downtime, and whether treatment is appropriate.",
       summary:
         "Filler visits start with a consult. Product choice, amount, and aftercare are confirmed only after a qualified exam.",
       whoFor: ["Adults asking about facial volume treatment after a consult"],
@@ -196,16 +189,8 @@ export const medspaExampleConfig: ClientConfig = {
           answer: "Yes. Injectable treatments start with a consultation and exam.",
         },
         {
-          question: "How are fillers priced?",
-          answer: "Publish only the clinic’s verified unit, such as per syringe, and the real rate.",
-        },
-        {
-          question: "What downtime should I expect?",
-          answer: "Publish the clinic’s real aftercare guidance. Do not invent recovery timelines.",
-        },
-        {
-          question: "Who performs filler treatments?",
-          answer: "Provider names and credentials appear here only when the clinic documents them.",
+          question: "How do I book?",
+          answer: "Use Book a consult to open the on-site scheduler in one tap.",
         },
       ],
       related: ["botox", "hydrafacial", "laser"],
@@ -215,7 +200,7 @@ export const medspaExampleConfig: ClientConfig = {
       bookingServiceId: "dermal-fillers",
       medspa: {
         risks: [
-          "Swelling, bruising, tenderness, or asymmetry can occur. Replace this list with Medical Director-approved language.",
+          "Swelling, bruising, tenderness, or asymmetry can occur.",
         ],
         contraindications: [
           "Infection at the site, certain allergies, and pregnancy or breastfeeding unless a qualified provider clears treatment.",
@@ -236,9 +221,9 @@ export const medspaExampleConfig: ClientConfig = {
       h1: "HydraFacial",
       title: "HydraFacial | Lumen Aesthetics",
       description:
-        "HydraFacial template page. Add verified session pricing and provider details before launch.",
+        "HydraFacial at Lumen Aesthetics, a multi-step facial confirmed during consultation.",
       capsule:
-        "HydraFacial is a multi-step facial treatment used to cleanse, extract, and hydrate the skin. Session length, published price, who performs the treatment, and clinic location appear on this page when the clinic supplies them. Book a consult if you are unsure whether this facial is the right starting point for your skin goals.",
+        "HydraFacial is a multi-step facial treatment used to cleanse, extract, and hydrate the skin. The clinic confirms steps, timing, and aftercare during consultation. Book a consult if you are unsure whether this facial is the right starting point for your skin goals.",
       summary:
         "HydraFacial is a device-based facial. The clinic confirms steps, timing, and aftercare during consultation.",
       whoFor: ["Clients asking about a hydrating facial after a skin consult"],
@@ -248,22 +233,14 @@ export const medspaExampleConfig: ClientConfig = {
       ],
       steps: [
         { title: "Skin consult", body: "The provider reviews skin goals, sensitivities, and recent treatments." },
-        { title: "Facial steps", body: "The published HydraFacial steps are performed as the clinic trains them." },
+        { title: "Facial steps", body: "The facial steps are performed as discussed during the consult." },
         { title: "Aftercare", body: "The provider reviews what to avoid and when to resume active skincare." },
       ],
       prices: [],
       faqs: [
         {
-          question: "How long is a HydraFacial?",
-          answer: "Publish the clinic’s real session length. This demo does not invent a duration.",
-        },
-        {
-          question: "How much does HydraFacial cost?",
-          answer: "Prices appear here only after the clinic publishes them.",
-        },
-        {
           question: "Is HydraFacial right for sensitive skin?",
-          answer: "Candidacy is confirmed during the consult. Do not invent suitability claims.",
+          answer: "Candidacy is confirmed during the consult.",
         },
         {
           question: "How do I book?",
@@ -276,7 +253,7 @@ export const medspaExampleConfig: ClientConfig = {
       imageAlt: "Hydrating facial treatment in a bright clinic room",
       bookingServiceId: "hydrafacial",
       medspa: {
-        risks: ["Temporary redness or sensitivity can occur. Replace this with clinic-approved language."],
+        risks: ["Temporary redness or sensitivity can occur."],
         contraindications: ["Active infection, sunburn, or recent procedures that the provider says should delay treatment."],
         goodFaithExam: "A consultation is recommended before a first facial so the provider can confirm the treatment is appropriate.",
         citations: [],
@@ -293,9 +270,9 @@ export const medspaExampleConfig: ClientConfig = {
       h1: "Laser Treatments",
       title: "Laser Treatments | Lumen Aesthetics",
       description:
-        "Laser treatment template page. Add the clinic’s verified laser services, pricing, and provider details before launch.",
+        "Laser treatments at Lumen Aesthetics, planned after a consultation and skin review.",
       capsule:
-        "Laser treatments are device-based visits planned after a consultation, including a review of skin type, goals, and aftercare. The specific laser services, published prices, provider credentials, and clinic location appear on this page when the clinic supplies them. Book a consult to confirm whether laser hair removal or laser skin treatment is appropriate.",
+        "Laser treatments are device-based visits planned after a consultation, including a review of skin type, goals, and aftercare. The clinic confirms whether laser hair removal or laser skin treatment is appropriate before a visit is booked. Book a consult to review candidacy and aftercare.",
       summary:
         "Laser visits start with a consult. The clinic confirms which laser services are offered and whether treatment is appropriate.",
       whoFor: ["Clients asking about laser hair removal or laser skin treatment after a consult"],
@@ -311,20 +288,12 @@ export const medspaExampleConfig: ClientConfig = {
       prices: [],
       faqs: [
         {
-          question: "Which laser treatments does the clinic offer?",
-          answer: "List only the laser services the clinic actually provides.",
-        },
-        {
-          question: "How is laser treatment priced?",
-          answer: "Publish only the clinic’s verified unit, such as per area or per session, and the real rate.",
-        },
-        {
           question: "Is a consultation required?",
           answer: "Yes. Laser treatment starts with a consult so candidacy and aftercare can be reviewed.",
         },
         {
-          question: "Who performs laser treatments?",
-          answer: "Provider names and credentials appear here only when the clinic documents them.",
+          question: "How do I book?",
+          answer: "Use Book a consult to open the on-site scheduler in one tap.",
         },
       ],
       related: ["hydrafacial", "botox", "dermal-fillers"],
@@ -333,7 +302,7 @@ export const medspaExampleConfig: ClientConfig = {
       imageAlt: "Close-up of a facial treatment used to represent laser skin care",
       bookingServiceId: "laser",
       medspa: {
-        risks: ["Redness, swelling, or pigment change can occur. Replace this with clinic-approved language."],
+        risks: ["Redness, swelling, or pigment change can occur."],
         contraindications: ["Recent tanning, certain medications, and active infection need provider review before treatment."],
         goodFaithExam:
           "A consultation with a qualified provider is required before laser treatment. Prescription or medical laser care may also require a Good Faith Exam.",
@@ -349,34 +318,29 @@ export const medspaExampleConfig: ClientConfig = {
     {
       question: "Do I need a consultation before treatment?",
       answer:
-        "Yes. This template starts with a consult. Prescription treatments also require a Good Faith Exam before treatment.",
+        "Yes. Prescription treatments require a consultation and Good Faith Exam before treatment.",
     },
     {
-      question: "Where do prices appear?",
-      answer: "Prices appear on treatment cards and pages only after the clinic publishes verified rates.",
+      question: "Which treatments are listed?",
+      answer: "The menu lists Botox, fillers, HydraFacial, and laser. Each starts with a consultation.",
     },
     {
-      question: "Where do provider credentials and reviews go?",
+      question: "What happens at a first visit?",
       answer:
-            "Medical Director details, licenses, and reviews appear only when the clinic supplies verified records.",
+        "A first visit is used to talk through goals, review whether a treatment is appropriate, and explain what happens next.",
     },
     {
       question: "How do I book?",
       answer: "Use Book a consult to open the on-site scheduler in one tap. No extra page sits in between.",
     },
-    {
-      question: "Where do hours and location go?",
-      answer:
-            "Address, phone, and hours appear after the clinic publishes verified details.",
-    },
   ],
   policies: {
     cancellationHours: 0,
-    cancellationSummary: "Cancellation terms appear here when the clinic publishes them.",
-    cancellationDetail: ["Replace this placeholder with the clinic’s published cancellation terms."],
-    noShow: "Replace this placeholder with the clinic’s published no-show policy.",
-    lateArrival: "Replace this placeholder with the clinic’s published late-arrival policy.",
-    communication: "Replace this placeholder with the clinic’s published communication and privacy notes.",
+    cancellationSummary: "",
+    cancellationDetail: [],
+    noShow: "",
+    lateArrival: "",
+    communication: "",
   },
   booking: {
     provider: "demo",
@@ -386,11 +350,10 @@ export const medspaExampleConfig: ClientConfig = {
     embedNote: "Connect the client's real booking vendor during delivery. Prefer an on-site overlay.",
     modalTitle: "Book a consultation",
     demoDisclaimer:
-      "This preview scheduler does not place a live appointment. The clinic’s real booking calendar is connected before launch.",
+      "This preview scheduler does not place a live appointment.",
   },
   llmsNotes: [
-    "Neutral med spa demo. Replace the clinic name, NAP, hours, prices, credentials, and reviews with verified client facts.",
-    "Do not invent Medical Director names, license numbers, NPIs, or testimonials.",
+    "Lumen Aesthetics is a neutral med spa demo.",
   ],
 };
 

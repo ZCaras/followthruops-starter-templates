@@ -1,14 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingTable from "../components/PricingTable.astro";
-import { config, getAllBookableServices } from "../lib/config";
+import { config, getAllBookableServices, hasAnyPublishedPrice, hasPublishedText } from "../lib/config";
 
 const services = getAllBookableServices();
+const showPrices = services.some((service) => hasAnyPublishedPrice(service.prices));
 ---
 
 <BaseLayout
   title={`Pricing | ${config.business.name}`}
-  description="Massage durations and published prices. Rates appear when the studio supplies them."
+  description={
+    showPrices
+      ? "Massage durations and published prices."
+      : "Massage session durations for each service."
+  }
   path="/pricing/"
   schema={{
     path: "/pricing/",
@@ -23,9 +28,11 @@ const services = getAllBookableServices();
 >
   <section class="section">
     <div class="wrap">
-      <h1>Pricing</h1>
+      <h1>{showPrices ? "Pricing" : "Session durations"}</h1>
       <p class="lede">
-        Durations are listed for each service. Prices appear only after the studio publishes them.
+        {showPrices
+          ? "Durations and published prices are listed for each service."
+          : "Durations are listed for each service."}
       </p>
       {
         services.map((service) => (
@@ -41,10 +48,14 @@ const services = getAllBookableServices();
           </section>
         ))
       }
-      <p class="callout" style="margin-top:28px;">
-        {config.policies.cancellationSummary}{" "}
-        <a href="/policies/">Read cancellation, no-show, and late-arrival policies</a>.
-      </p>
+      {
+        hasPublishedText(config.policies.cancellationSummary) && (
+          <p class="callout" style="margin-top:28px;">
+            {config.policies.cancellationSummary}{" "}
+            <a href="/policies/">Read cancellation, no-show, and late-arrival policies</a>.
+          </p>
+        )
+      }
     </div>
   </section>
 </BaseLayout>

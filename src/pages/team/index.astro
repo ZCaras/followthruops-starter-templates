@@ -5,7 +5,7 @@ import { config } from "../../lib/config";
 
 <BaseLayout
   title={`Therapists | ${config.business.name}`}
-  description="Therapist bios appear when the studio supplies verified credentials."
+  description={`Therapists at ${config.business.name}.`}
   path="/team/"
   schema={{
     path: "/team/",
@@ -42,9 +42,12 @@ import { config } from "../../lib/config";
             </div>
           </>
         ) : (
-          <p class="slot-note">
-            Therapist names, licenses, and bios appear here when the client supplies verified credentials.
-          </p>
+          <>
+            <p class="lede">Book a visit to talk through the session and ask any questions before you arrive.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
+            </div>
+          </>
         )
       }
     </div>
