@@ -1,5 +1,12 @@
 ---
-import { config, getAllBookableServices, hasPublishedNap, napLine } from "../lib/config";
+import {
+  config,
+  getAllBookableServices,
+  hasPublishedHours,
+  hasPublishedNap,
+  hasPublishedPolicies,
+  napLine,
+} from "../lib/config";
 import type { ClientConfig } from "../lib/types";
 
 interface Props {
@@ -30,25 +37,39 @@ const nap = napLine(site);
             )}
           </>
         ) : (
-          <p>Address, phone, and email appear here when the client publishes verified contact details.</p>
+          site.business.phoneDisplay && (
+            <p>
+              Call or Text:{" "}
+              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
+            </p>
+          )
         )
       }
+      {!hasPublishedNap(site) && site.business.email && (
+        <p>
+          <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
+        </p>
+      )}
     </div>
-    <div>
-      <h3>Hours</h3>
-      {
-        site.business.hours.length ? (
-          <>
-            <ul>
-              {site.business.hours.map((slot) => <li>{slot.label}</li>)}
-            </ul>
-            {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
-          </>
-        ) : (
-          <p>Hours appear here when the client publishes them.</p>
-        )
-      }
-    </div>
+    {
+      hasPublishedHours(site) && (
+        <div>
+          <h3>Hours</h3>
+          {
+            site.business.hours.length ? (
+              <>
+                <ul>
+                  {site.business.hours.map((slot) => <li>{slot.label}</li>)}
+                </ul>
+                {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
+              </>
+            ) : (
+              site.business.hoursNote && <p>{site.business.hoursNote}</p>
+            )
+          }
+        </div>
+      )
+    }
     <div>
       <h3>{site.vertical === "medspa" ? "Treatments" : "Services"}</h3>
       <ul>
@@ -60,8 +81,8 @@ const nap = napLine(site);
           ))
         }
         {site.vertical !== "medspa" && <li><a href="/pricing/">Pricing</a></li>}
-        {site.vertical !== "medspa" && <li><a href="/team/">Team</a></li>}
-        {site.vertical !== "medspa" && <li><a href="/policies/">Policies</a></li>}
+        {site.vertical !== "medspa" && site.team.length > 0 && <li><a href="/team/">Team</a></li>}
+        {site.vertical !== "medspa" && hasPublishedPolicies(site) && <li><a href="/policies/">Policies</a></li>}
         {site.vertical !== "medspa" && <li><a href="/privacy/">Privacy</a></li>}
         {site.vertical !== "medspa" && <li><a href="/contact/">Contact</a></li>}
       </ul>

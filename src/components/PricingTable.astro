@@ -1,5 +1,5 @@
 ---
-import { formatPrice } from "../lib/config";
+import { formatPrice, hasAnyPublishedPrice, hasPublishedPrice } from "../lib/config";
 import type { PriceRow } from "../lib/types";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { rows, caption, bookServiceId } = Astro.props;
+const showPrices = hasAnyPublishedPrice(rows);
 ---
 
 <div class="table-scroll">
@@ -17,7 +18,7 @@ const { rows, caption, bookServiceId } = Astro.props;
   <thead>
     <tr>
       <th scope="col">Option</th>
-      <th scope="col">Price</th>
+      {showPrices && <th scope="col">Price</th>}
       <th scope="col">Book</th>
     </tr>
   </thead>
@@ -28,13 +29,13 @@ const { rows, caption, bookServiceId } = Astro.props;
           <td>
             <strong>{row.label}</strong>
             {row.priceNote && <div>{row.priceNote}</div>}
-            {row.packageLabel && row.packagePrice && (
+            {row.packageLabel && hasPublishedPrice(row.packagePrice) && (
               <div>
                 {row.packageLabel}: {formatPrice(row.packagePrice)}
               </div>
             )}
           </td>
-          <td>{formatPrice(row.price)}</td>
+          {showPrices && <td>{formatPrice(row.price)}</td>}
           <td>
             <button
               class="btn btn-primary"

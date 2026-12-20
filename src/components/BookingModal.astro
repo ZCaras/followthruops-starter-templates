@@ -1,5 +1,5 @@
 ---
-import { config, getAllBookableServices } from "../lib/config";
+import { config, getAllBookableServices, hasAnyPublishedPrice, hasPublishedText } from "../lib/config";
 import type { ClientConfig } from "../lib/types";
 
 interface Props {
@@ -31,6 +31,16 @@ const providerLabel = site.team.length
     ? "Provider preference"
     : "Therapist preference"
   : "";
+const bookable = getAllBookableServices(site);
+const showPrices = bookable.some((service) => hasAnyPublishedPrice(service.prices));
+const showDurations = bookable.some((service) => service.prices.some((row) => row.durationMinutes));
+const confirmNote = showPrices && showDurations
+  ? "Price and duration are shown before you confirm."
+  : showPrices
+    ? "Price is shown before you confirm."
+    : showDurations
+      ? "Duration is shown before you confirm."
+      : "Your selection is shown before you confirm.";
 ---
 
 <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
@@ -88,12 +98,13 @@ const providerLabel = site.team.length
         <input id="book-email" type="email" autocomplete="email" />
       </div>
       <p class="muted">
-        {site.policies.cancellationSummary} Price and duration are shown before you confirm.
+        {hasPublishedText(site.policies.cancellationSummary) && <>{site.policies.cancellationSummary} </>}
+        {confirmNote}
       </p>
     </div>
 
     <div data-step="done" hidden>
-      <h3>Template request saved on this screen</h3>
+      <h3>Request saved on this screen</h3>
       <p data-summary></p>
       {
         site.business.phoneDisplay ? (
@@ -102,7 +113,7 @@ const providerLabel = site.team.length
             confirm a real appointment.
           </p>
         ) : (
-          <p>Connect the client’s real booking vendor before launch to confirm live appointments.</p>
+          <p>This demo scheduler does not confirm a live appointment.</p>
         )
       }
     </div>

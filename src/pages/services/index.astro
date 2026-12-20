@@ -1,11 +1,11 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { config, formatPrice } from "../../lib/config";
+import { config, formatDurationPrice } from "../../lib/config";
 ---
 
 <BaseLayout
   title={`Massage services | ${config.business.name}`}
-  description="Massage services with durations listed. Prices appear when the studio publishes them."
+  description="Massage services with session durations listed for each treatment."
   path="/services/"
   schema={{
     path: "/services/",
@@ -43,11 +43,7 @@ import { config, formatPrice } from "../../lib/config";
               </div>
               <ul class="menu-meta">
                 {service.prices.map((row) => (
-                  <li>
-                    {row.durationMinutes ? `${row.durationMinutes} min` : row.label}
-                    {" · "}
-                    {formatPrice(row.price)}
-                  </li>
+                  <li>{formatDurationPrice(row)}</li>
                 ))}
               </ul>
               <a class="btn btn-secondary" href={service.path}>View details</a>

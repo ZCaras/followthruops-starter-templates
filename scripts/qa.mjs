@@ -51,6 +51,18 @@ async function main() {
     if (text.includes("BodyPoint") || text.includes("605-702-6424") || text.includes("Example City")) {
       fail(`${path} still contains retired demo branding or placeholder city copy`);
     }
+    for (const phrase of [
+      "appear here when",
+      "Confirmed at booking",
+      "Pricing confirmed at consultation",
+      "Replace this placeholder",
+      "Replace this list",
+      "Do not invent",
+      "Where do hours and location go?",
+      "Where do prices appear?",
+    ]) {
+      if (text.includes(phrase)) fail(`${path} still contains visitor-facing setup or filler copy: ${phrase}`);
+    }
   }
 
   const robots = await fetchText("/robots.txt");
@@ -69,11 +81,21 @@ async function main() {
   if (home.text.includes('loading="lazy"') && home.text.indexOf('fetchpriority="high"') === -1) {
     fail("homepage hero image handling looks wrong");
   }
+  if (!home.text.includes("/images/massage-hands.webp")) {
+    fail("homepage approach section missing studio photo");
+  }
+  if (home.text.includes("Confirmed at booking")) fail("homepage still shows confirmed-at-booking filler");
 
   const medspa = await fetchText("/examples/medspa/");
   if (!medspa.text.includes("MedicalBusiness")) fail("med spa demo missing MedicalBusiness schema");
   if (medspa.text.includes("4.9") || medspa.text.includes("119 Google")) {
     fail("med spa demo cites massage studio proof");
+  }
+  if (!medspa.text.includes("/images/medspa-consult.webp")) {
+    fail("med spa approach section missing clinic photo");
+  }
+  if (medspa.text.includes("Pricing confirmed at consultation")) {
+    fail("med spa demo still shows pricing-confirmed filler");
   }
 
   const service = await fetchText("/services/deep-tissue-massage/");

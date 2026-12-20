@@ -1,5 +1,5 @@
 ---
-import { formatPrice } from "../lib/config";
+import { formatPrice, hasAnyPublishedPrice } from "../lib/config";
 import type { PriceRow } from "../lib/types";
 
 interface Props {
@@ -7,27 +7,30 @@ interface Props {
   caption: string;
 }
 const { rows, caption } = Astro.props;
+const showPrices = hasAnyPublishedPrice(rows);
 ---
 
-<table class="price-table">
-  <caption>{caption}</caption>
-  <thead>
-    <tr>
-      <th scope="col">Treatment option</th>
-      <th scope="col">Price</th>
-    </tr>
-  </thead>
-  <tbody>
-    {
-      rows.map((row) => (
+{
+  rows.length > 0 && (
+    <table class="price-table">
+      <caption>{caption}</caption>
+      <thead>
         <tr>
-          <td>
-            <strong>{row.label}</strong>
-            {row.priceNote && <div>{row.priceNote}</div>}
-          </td>
-          <td>{formatPrice(row.price)}</td>
+          <th scope="col">Treatment option</th>
+          {showPrices && <th scope="col">Price</th>}
         </tr>
-      ))
-    }
-  </tbody>
-</table>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>
+              <strong>{row.label}</strong>
+              {row.priceNote && <div>{row.priceNote}</div>}
+            </td>
+            {showPrices && <td>{formatPrice(row.price)}</td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}

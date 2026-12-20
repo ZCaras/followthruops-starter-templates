@@ -165,8 +165,8 @@ export function initBookingModal(): void {
         String(state.duration) === String(duration.minutes) ? "true" : "false",
       );
       const price =
-        duration.price === 0 ? "Free" : duration.price == null ? "Confirmed at booking" : `$${duration.price}`;
-      button.textContent = `${duration.label} · ${price}`;
+        duration.price === 0 ? "Free" : duration.price == null ? "" : `$${duration.price}`;
+      button.textContent = price ? `${duration.label} · ${price}` : duration.label;
       button.addEventListener("click", () => {
         state.duration = String(duration.minutes ?? "");
         renderDurations();

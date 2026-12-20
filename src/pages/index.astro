@@ -1,10 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqList from "../components/FaqList.astro";
-import { config, formatPrice, getAllBookableServices, hasPublishedNap, hasReviews, napLine } from "../lib/config";
+import {
+  config,
+  formatDurationPrice,
+  getAllBookableServices,
+  hasAnyPublishedPrice,
+  hasPublishedNap,
+  hasPublishedVisit,
+  hasReviews,
+  napLine,
+} from "../lib/config";
 
 const services = getAllBookableServices();
 const nap = napLine();
+const showPrices = services.some((service) => hasAnyPublishedPrice(service.prices));
 ---
 
 <BaseLayout
@@ -60,8 +70,12 @@ const nap = napLine();
   <section class="section" id="pricing">
     <div class="wrap">
       <p class="label">Service menu</p>
-      <h2>Sessions, durations, and published rates</h2>
-      <p class="lede">Durations are listed for each service. Prices appear when the studio publishes them.</p>
+      <h2>{showPrices ? "Sessions, durations, and published rates" : "Sessions and durations"}</h2>
+      <p class="lede">
+        {showPrices
+          ? "Durations and published prices are listed for each service."
+          : "Durations are listed for each service."}
+      </p>
       <div class="menu-list">
         {
           services.map((service) => (
@@ -75,11 +89,7 @@ const nap = napLine();
               </div>
               <ul class="menu-meta">
                 {service.prices.map((row) => (
-                  <li>
-                    {row.durationMinutes ? `${row.durationMinutes} min` : row.label}
-                    {" · "}
-                    {formatPrice(row.price)}
-                  </li>
+                  <li>{formatDurationPrice(row)}</li>
                 ))}
               </ul>
               <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
@@ -108,8 +118,8 @@ const nap = napLine();
                 alt={config.approach.imageAlt ?? ""}
                 width={config.approach.imageWidth ?? 1400}
                 height={config.approach.imageHeight ?? 1050}
-                loading="lazy"
                 decoding="async"
+                onerror="this.closest('.hero-media')?.remove()"
               />
             </div>
           )}
@@ -178,12 +188,12 @@ const nap = napLine();
     )
   }
 
-  <section class="section" id="visit" style="padding-top:0;">
-    <div class="wrap">
-      <p class="label">Visit</p>
-      <h2>Location and hours</h2>
-      {
-        hasPublishedNap() || config.business.hours.length ? (
+  {
+    hasPublishedVisit() && (
+      <section class="section" id="visit" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Visit</p>
+          <h2>Location and hours</h2>
           <div class="card">
             {hasPublishedNap() && <p>{nap}</p>}
             {config.business.phoneDisplay && (
@@ -191,17 +201,18 @@ const nap = napLine();
                 <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
               </p>
             )}
+            {config.business.email && (
+              <p>
+                <a href={`mailto:${config.business.email}`}>{config.business.email}</a>
+              </p>
+            )}
             {config.business.hours.map((slot) => <p>{slot.label}</p>)}
             {config.business.hoursNote && <p>{config.business.hoursNote}</p>}
           </div>
-        ) : (
-          <p class="slot-note">
-            Studio address, phone, and hours appear here when the client publishes verified details.
-          </p>
-        )
-      }
-    </div>
-  </section>
+        </div>
+      </section>
+    )
+  }
 
   {
     config.homepageCapsule && (

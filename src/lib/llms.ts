@@ -9,24 +9,26 @@ export function buildLlmsTxt(site: ClientConfig = config): string {
     "",
     "## Contact",
     `- Name: ${site.business.name}`,
-    hasPublishedNap(site) ? `- Address: ${napLine(site)}` : "- Address: added when the client publishes NAP",
+    hasPublishedNap(site) ? `- Address: ${napLine(site)}` : "",
     site.business.address.landmark ? `- Landmark: ${site.business.address.landmark}` : "",
-    site.business.phoneDisplay ? `- Phone/Text: ${site.business.phoneDisplay}` : "- Phone/Text: added when published",
+    site.business.phoneDisplay ? `- Phone/Text: ${site.business.phoneDisplay}` : "",
     site.business.email ? `- Email: ${site.business.email}` : "",
     site.business.hours.length
       ? `- Hours: ${site.business.hours.map((slot) => slot.label).join("; ")}. ${site.business.hoursNote}`
-      : "- Hours: added when published",
+      : "",
     site.business.priceRange ? `- Price range: ${site.business.priceRange}` : "",
     `- Booking: ${absoluteUrl("/book/", site)}`,
     "",
-    "## Practitioners",
     ...(site.team.length
-      ? site.team.map(
-          (member) =>
-            `- ${member.name}, ${member.credentials}: ${member.jobTitle}. ${absoluteUrl(`/team/${member.slug}/`, site)}`,
-        )
-      : ["- Practitioner bios are added when the client supplies them."]),
-    "",
+      ? [
+          "## Practitioners",
+          ...site.team.map(
+            (member) =>
+              `- ${member.name}, ${member.credentials}: ${member.jobTitle}. ${absoluteUrl(`/team/${member.slug}/`, site)}`,
+          ),
+          "",
+        ]
+      : []),
     "## Services",
     ...getAllBookableServices(site).flatMap((service) => {
       const priced = service.prices
@@ -34,7 +36,7 @@ export function buildLlmsTxt(site: ClientConfig = config): string {
         .map((row) => `${row.label} ${row.price === 0 ? "free" : `$${row.price}`}`)
         .join("; ");
       return [
-        `- ${service.name}: ${priced || "pricing confirmed at booking"}.`,
+        `- ${service.name}${priced ? `: ${priced}` : ""}.`,
         `  URL: ${absoluteUrl(service.path, site)}`,
         `  Summary: ${service.summary}`,
       ];
@@ -44,18 +46,24 @@ export function buildLlmsTxt(site: ClientConfig = config): string {
     `- Home: ${absoluteUrl("/", site)}`,
     `- Services hub: ${absoluteUrl("/services/", site)}`,
     `- Pricing: ${absoluteUrl("/pricing/", site)}`,
-    `- Team: ${absoluteUrl("/team/", site)}`,
-    `- Policies: ${absoluteUrl("/policies/", site)}`,
+    site.team.length ? `- Team: ${absoluteUrl("/team/", site)}` : "",
+    site.policies.cancellationSummary || site.policies.noShow
+      ? `- Policies: ${absoluteUrl("/policies/", site)}`
+      : "",
     `- Contact: ${absoluteUrl("/contact/", site)}`,
     `- Book: ${absoluteUrl("/book/", site)}`,
     "",
-    "## Policies",
-    `- ${site.policies.cancellationSummary}`,
-    `- ${site.policies.noShow}`,
-    site.reviews.ratingValue && site.reviews.reviewCount
-      ? `- Rating: ${site.reviews.ratingValue} stars from ${site.reviews.reviewCount} ${site.reviews.sourceLabel ?? "reviews"}.`
-      : "- Reviews: published only when the client supplies verified reviews.",
-    "",
+    ...(site.policies.cancellationSummary || site.policies.noShow || (site.reviews.ratingValue && site.reviews.reviewCount)
+      ? [
+          "## Policies",
+          site.policies.cancellationSummary ? `- ${site.policies.cancellationSummary}` : "",
+          site.policies.noShow ? `- ${site.policies.noShow}` : "",
+          site.reviews.ratingValue && site.reviews.reviewCount
+            ? `- Rating: ${site.reviews.ratingValue} stars from ${site.reviews.reviewCount} ${site.reviews.sourceLabel ?? "reviews"}.`
+            : "",
+          "",
+        ]
+      : []),
     "## Notes",
     ...site.llmsNotes.map((note) => `- ${note}`),
     "- This file is generated from the active client config for entity hygiene.",

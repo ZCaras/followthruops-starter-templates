@@ -4,6 +4,7 @@ import type { ClientConfig } from "./src/lib/types";
  * Neutral massage-studio demo for the reusable starter template.
  * Replace every field with the client's verified facts before launch.
  * Do not invent reviews, prices, credentials, hours, or NAP details.
+ * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const clientConfig: ClientConfig = {
   vertical: "massage",
@@ -19,7 +20,7 @@ export const clientConfig: ClientConfig = {
     legalName: "Atelier Massage Studio",
     tagline: "Hands-on massage in a calm studio setting",
     description:
-      "Reusable massage studio template. Add the client's verified services, hours, location, prices, reviews, and therapist bios before launch.",
+      "Atelier Massage Studio offers hands-on table sessions planned around tension, mobility, and rest.",
     phoneDisplay: "",
     phoneTel: "",
     email: "",
@@ -80,7 +81,7 @@ export const clientConfig: ClientConfig = {
     imageHeight: 1050,
   },
   homepageCapsule:
-    "Atelier Massage Studio offers hands-on table sessions planned around tension, mobility, and rest. The menu lists deep tissue, Swedish, prenatal, and sports massage with session lengths. Published prices, therapist bios, reviews, hours, and the studio address appear on this site when those details are supplied. Book Now opens the scheduler in one tap.",
+    "Atelier Massage Studio offers hands-on table sessions planned around tension, mobility, and rest. The menu lists deep tissue, Swedish, prenatal, and sports massage with 60-minute and 90-minute options. Each visit begins with a short check-in, then focused table work. Book Now opens the scheduler in one tap.",
   services: [
     {
       slug: "deep-tissue-massage",
@@ -91,9 +92,9 @@ export const clientConfig: ClientConfig = {
       h1: "Deep Tissue Massage",
       title: "Deep Tissue Massage | Atelier Massage Studio",
       description:
-        "Deep tissue massage template page. Add the studio’s verified duration, price, and location before launch.",
+        "Deep tissue massage with 60-minute and 90-minute sessions at Atelier Massage Studio.",
       capsule:
-        "Deep tissue massage is focused table work for muscle tension, restricted movement, and areas that feel overworked. Session length, published price, therapist credentials, and studio location appear on this page when the studio supplies them. Use Book Now to open the on-site scheduler in one tap, then confirm the visit details before you share contact information.",
+        "Deep tissue massage is focused table work for muscle tension, restricted movement, and areas that feel overworked. Sessions use slower, more specific pressure, and the therapist adjusts the work after a short check-in about tension, mobility, and how much pressure feels useful. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
       summary:
         "Deep tissue sessions use slower, more specific pressure on tight or overworked areas. The therapist adjusts the work after the check-in.",
       whoFor: [
@@ -115,7 +116,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           title: "Leave with a clear next step",
-          body: "You can rebook, ask a follow-up question, or review the studio’s published policies.",
+          body: "You can rebook, ask a follow-up question, or review the studio’s visit notes.",
         },
       ],
       prices: [
@@ -125,13 +126,7 @@ export const clientConfig: ClientConfig = {
       faqs: [
         {
           question: "How long is a deep tissue session?",
-          answer:
-            "This template lists 60-minute and 90-minute options. Replace those durations with the studio’s published menu.",
-        },
-        {
-          question: "How much does deep tissue massage cost?",
-          answer:
-            "Prices appear here only after the studio publishes them. Until then, the menu says the rate is confirmed at booking.",
+          answer: "The menu lists 60-minute and 90-minute options for this service.",
         },
         {
           question: "What should I share before the session?",
@@ -158,9 +153,9 @@ export const clientConfig: ClientConfig = {
       h1: "Swedish Massage",
       title: "Swedish Massage | Atelier Massage Studio",
       description:
-        "Swedish massage template page. Add the studio’s verified duration, price, and location before launch.",
+        "Swedish massage with 60-minute and 90-minute sessions at Atelier Massage Studio.",
       capsule:
-        "Swedish massage is a full-body table session with longer strokes and lighter to medium pressure, often chosen when the goal is ease rather than deep focused work. Session length, published price, therapist credentials, and studio location appear on this page when the studio supplies them. Use Book Now to open the on-site scheduler in one tap.",
+        "Swedish massage is a full-body table session with longer strokes and lighter to medium pressure, often chosen when the goal is ease rather than deep focused work. The therapist confirms pressure at the start and can adjust it during the visit. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
       summary:
         "Swedish massage uses flowing strokes across larger areas of the body. Pressure stays conversational and can be adjusted during the visit.",
       whoFor: [
@@ -196,11 +191,6 @@ export const clientConfig: ClientConfig = {
             "Swedish work usually covers more of the body with longer strokes. Deep tissue spends more time on specific tight areas.",
         },
         {
-          question: "How much does Swedish massage cost?",
-          answer:
-            "Prices appear here only after the studio publishes them. Until then, the menu says the rate is confirmed at booking.",
-        },
-        {
           question: "Can I ask for lighter pressure?",
           answer: "Yes. Share your pressure preference at the start and again during the session.",
         },
@@ -222,11 +212,11 @@ export const clientConfig: ClientConfig = {
       h1: "Prenatal Massage",
       title: "Prenatal Massage | Atelier Massage Studio",
       description:
-        "Prenatal massage template page. Add the studio’s verified duration, price, positioning options, and location before launch.",
+        "Prenatal massage planned around comfort and positioning, with 60-minute and 90-minute sessions.",
       capsule:
-        "Prenatal massage is table work adapted for pregnancy comfort, including positioning choices the studio actually offers. Session length, published price, therapist training, and studio location appear on this page when the studio supplies them. Use Book Now to open the on-site scheduler in one tap, and share trimester details when you book.",
+        "Prenatal massage is table work adapted for pregnancy comfort, including positioning choices confirmed with the studio. Sessions are planned around how you want to rest on the table, with time to share trimester details and any clinician guidance. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
       summary:
-        "Prenatal sessions are planned around comfort and positioning. The studio confirms trimester guidance and positioning options when you book.",
+        "Prenatal sessions are planned around comfort and positioning. Share trimester details and any clinician guidance when you book.",
       whoFor: [
         "Pregnant clients who want massage adapted for comfort",
         "Clients with back, hip, or shoulder tension during pregnancy",
@@ -242,7 +232,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           title: "Choose a comfortable position",
-          body: "Use only the positioning options the studio publishes for prenatal visits.",
+          body: "The therapist helps you settle into a position that feels supported for the session.",
         },
         {
           title: "Receive the session",
@@ -255,19 +245,8 @@ export const clientConfig: ClientConfig = {
       ],
       faqs: [
         {
-          question: "When can prenatal massage start?",
-          answer:
-            "Publish the studio’s real trimester guidance here. Do not invent a start date or clinical claim.",
-        },
-        {
-          question: "How much does prenatal massage cost?",
-          answer:
-            "Prices appear here only after the studio publishes them. Until then, the menu says the rate is confirmed at booking.",
-        },
-        {
-          question: "What positioning is available?",
-          answer:
-            "List only the positioning options the studio actually offers, such as side-lying or a published cushioning system.",
+          question: "What should I share when I book?",
+          answer: "Share trimester details and any clinician guidance with the studio when you confirm the visit.",
         },
         {
           question: "How do I book?",
@@ -287,9 +266,9 @@ export const clientConfig: ClientConfig = {
       h1: "Sports Massage",
       title: "Sports Massage | Atelier Massage Studio",
       description:
-        "Sports massage template page. Add the studio’s verified duration, price, and location before launch.",
+        "Sports massage planned around training load and recovery, with 60-minute and 90-minute sessions.",
       capsule:
-        "Sports massage is table work planned around training load, recovery, and areas that feel restricted after activity. Session length, published price, therapist credentials, and studio location appear on this page when the studio supplies them. Use Book Now to open the on-site scheduler in one tap, then confirm timing around training or events.",
+        "Sports massage is table work planned around training load, recovery, and areas that feel restricted after activity. The therapist confirms goals before the work begins and focuses on the areas affected by training or repetitive movement. The menu lists 60-minute and 90-minute options. Use Book Now to open the on-site scheduler in one tap.",
       summary:
         "Sports sessions focus on the areas affected by training or repetitive activity. The therapist confirms goals before the work begins.",
       whoFor: [
@@ -311,7 +290,7 @@ export const clientConfig: ClientConfig = {
         },
         {
           title: "Plan the next visit",
-          body: "Rebook if the studio offers a follow-up cadence, or leave with the published aftercare notes.",
+          body: "Rebook if you want a follow-up session, or leave with any aftercare notes from the visit.",
         },
       ],
       prices: [
@@ -320,18 +299,8 @@ export const clientConfig: ClientConfig = {
       ],
       faqs: [
         {
-          question: "How much does sports massage cost?",
-          answer:
-            "Prices appear here only after the studio publishes them. Until then, the menu says the rate is confirmed at booking.",
-        },
-        {
-          question: "Should I book before or after training?",
-          answer:
-            "Publish the studio’s real timing guidance here. Do not invent recovery claims.",
-        },
-        {
-          question: "What should I wear?",
-          answer: "Follow the studio’s published clothing guidance for table sessions.",
+          question: "What should I share before the session?",
+          answer: "Share recent activity, sore areas, and whether the visit is for recovery or maintenance.",
         },
         {
           question: "How do I book?",
@@ -352,36 +321,26 @@ export const clientConfig: ClientConfig = {
         "Use Book Now to open the on-site scheduler in one tap. There is no extra page between the button and the booking steps.",
     },
     {
-      question: "Where do prices appear?",
-      answer:
-        "Durations are listed on the service menu. Prices appear only after the studio publishes them.",
+      question: "How long are the sessions?",
+      answer: "The service menu lists 60-minute and 90-minute options for each massage.",
     },
     {
-      question: "Where do reviews and therapist bios go?",
+      question: "What happens at the start of a visit?",
       answer:
-            "Reviews and therapist bios appear on this site when the studio publishes verified quotes and credentials.",
+        "Each visit begins with a short check-in about tension, mobility, and how much pressure feels useful.",
     },
     {
-      question: "Where do hours and location go?",
-      answer:
-            "Address, phone, and hours appear in the visit section and footer when the studio publishes them.",
-    },
-    {
-      question: "Can this template add a membership?",
-      answer:
-            "A membership section appears only when the studio offers one and publishes its terms.",
+      question: "Which services are on the menu?",
+      answer: "The menu lists deep tissue, Swedish, prenatal, and sports massage.",
     },
   ],
   policies: {
     cancellationHours: 0,
-    cancellationSummary: "Cancellation terms appear here when the studio publishes them.",
-    cancellationDetail: [
-      "Replace this placeholder with the studio’s published cancellation window and any fees.",
-    ],
-    noShow: "Replace this placeholder with the studio’s published no-show policy.",
-    lateArrival: "Replace this placeholder with the studio’s published late-arrival policy.",
-    communication:
-      "Replace this placeholder with the studio’s published communication and privacy notes.",
+    cancellationSummary: "",
+    cancellationDetail: [],
+    noShow: "",
+    lateArrival: "",
+    communication: "",
   },
   booking: {
     provider: "demo",
@@ -391,11 +350,10 @@ export const clientConfig: ClientConfig = {
     embedNote: "Connect the client's real booking vendor during delivery. Prefer an on-site overlay.",
     modalTitle: "Book a visit",
     demoDisclaimer:
-      "This preview scheduler does not place a live appointment. The studio’s real booking calendar is connected before launch.",
+      "This preview scheduler does not place a live appointment.",
   },
   llmsNotes: [
-    "Neutral massage demo. Replace the studio name, NAP, hours, prices, reviews, and bios with verified client facts.",
-    "Do not invent ratings, testimonials, credentials, or membership terms.",
+    "Atelier Massage Studio is a neutral massage demo.",
   ],
 };
 
