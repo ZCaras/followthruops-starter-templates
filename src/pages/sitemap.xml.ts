@@ -5,7 +5,7 @@ const paths = [
   "/",
   "/services/",
   ...config.services.map((service) => service.path),
-  "/doula-services/",
+  ...(config.doula ? [config.doula.path] : []),
   "/pricing/",
   "/team/",
   ...config.team.map((member) => `/team/${member.slug}/`),

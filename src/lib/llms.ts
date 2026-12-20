@@ -1,66 +1,69 @@
-import { absoluteUrl, config, getAllBookableServices, napLine } from "./config";
+import { absoluteUrl, config, getAllBookableServices, hasPublishedNap, napLine } from "./config";
+import type { ClientConfig } from "./types";
 
-export function buildLlmsTxt(): string {
+export function buildLlmsTxt(site: ClientConfig = config): string {
   const lines: string[] = [
-    `# ${config.business.name}`,
+    `# ${site.business.name}`,
     "",
-    `> ${config.business.description}`,
+    `> ${site.business.description}`,
     "",
     "## Contact",
-    `- Name: ${config.business.name}`,
-    `- Address: ${napLine()}`,
-    config.business.address.landmark ? `- Landmark: ${config.business.address.landmark}` : "",
-    `- Phone/Text: ${config.business.phoneDisplay}`,
-    `- Email: ${config.business.email}`,
-    `- Hours: ${config.business.hours.map((slot) => slot.label).join("; ")}. ${config.business.hoursNote}`,
-    `- Price range: ${config.business.priceRange}`,
-    `- Booking: ${absoluteUrl("/book/")} or call/text ${config.business.phoneDisplay}`,
-    `- Live calendar: ${config.booking.providerUrl}`,
+    `- Name: ${site.business.name}`,
+    hasPublishedNap(site) ? `- Address: ${napLine(site)}` : "- Address: added when the client publishes NAP",
+    site.business.address.landmark ? `- Landmark: ${site.business.address.landmark}` : "",
+    site.business.phoneDisplay ? `- Phone/Text: ${site.business.phoneDisplay}` : "- Phone/Text: added when published",
+    site.business.email ? `- Email: ${site.business.email}` : "",
+    site.business.hours.length
+      ? `- Hours: ${site.business.hours.map((slot) => slot.label).join("; ")}. ${site.business.hoursNote}`
+      : "- Hours: added when published",
+    site.business.priceRange ? `- Price range: ${site.business.priceRange}` : "",
+    `- Booking: ${absoluteUrl("/book/", site)}`,
     "",
     "## Practitioners",
-    ...config.team.map(
-      (member) =>
-        `- ${member.name}, ${member.credentials}: ${member.jobTitle}. ${absoluteUrl(`/team/${member.slug}/`)}`,
-    ),
+    ...(site.team.length
+      ? site.team.map(
+          (member) =>
+            `- ${member.name}, ${member.credentials}: ${member.jobTitle}. ${absoluteUrl(`/team/${member.slug}/`, site)}`,
+        )
+      : ["- Practitioner bios are added when the client supplies them."]),
     "",
     "## Services",
-    ...getAllBookableServices().flatMap((service) => {
+    ...getAllBookableServices(site).flatMap((service) => {
       const priced = service.prices
         .filter((row) => row.price !== null)
         .map((row) => `${row.label} ${row.price === 0 ? "free" : `$${row.price}`}`)
         .join("; ");
       return [
-        `- ${service.name}: ${priced || "pricing confirmed by phone"}.`,
-        `  URL: ${absoluteUrl(service.path)}`,
+        `- ${service.name}: ${priced || "pricing confirmed at booking"}.`,
+        `  URL: ${absoluteUrl(service.path, site)}`,
         `  Summary: ${service.summary}`,
       ];
     }),
     "",
     "## Key pages",
-    `- Home: ${absoluteUrl("/")}`,
-    `- Services hub: ${absoluteUrl("/services/")}`,
-    `- Pricing: ${absoluteUrl("/pricing/")}`,
-    `- Team: ${absoluteUrl("/team/")}`,
-    `- Doula: ${absoluteUrl("/doula-services/")}`,
-    `- Policies: ${absoluteUrl("/policies/")}`,
-    `- Contact: ${absoluteUrl("/contact/")}`,
-    `- Book: ${absoluteUrl("/book/")}`,
+    `- Home: ${absoluteUrl("/", site)}`,
+    `- Services hub: ${absoluteUrl("/services/", site)}`,
+    `- Pricing: ${absoluteUrl("/pricing/", site)}`,
+    `- Team: ${absoluteUrl("/team/", site)}`,
+    `- Policies: ${absoluteUrl("/policies/", site)}`,
+    `- Contact: ${absoluteUrl("/contact/", site)}`,
+    `- Book: ${absoluteUrl("/book/", site)}`,
     "",
     "## Policies",
-    `- ${config.policies.cancellationSummary}`,
-    `- ${config.policies.noShow}`,
-    `- Rating: ${config.reviews.ratingValue} stars from ${config.reviews.reviewCount} ${config.reviews.sourceLabel}.`,
-    `- ${config.reviews.note}`,
+    `- ${site.policies.cancellationSummary}`,
+    `- ${site.policies.noShow}`,
+    site.reviews.ratingValue && site.reviews.reviewCount
+      ? `- Rating: ${site.reviews.ratingValue} stars from ${site.reviews.reviewCount} ${site.reviews.sourceLabel ?? "reviews"}.`
+      : "- Reviews: published only when the client supplies verified reviews.",
     "",
     "## Notes",
-    ...config.llmsNotes.map((note) => `- ${note}`),
-    "- Rapid NFR is not a massage; clients remain clothed in stretchy athletic wear.",
-    "- This file is generated from client.config.ts for entity hygiene.",
+    ...site.llmsNotes.map((note) => `- ${note}`),
+    "- This file is generated from the active client config for entity hygiene.",
     "",
     "## Optional",
-    `- Sitemap: ${absoluteUrl("/sitemap.xml")}`,
-    `- Robots: ${absoluteUrl("/robots.txt")}`,
-    `- Full pricing: ${absoluteUrl("/pricing/")}`,
+    `- Sitemap: ${absoluteUrl("/sitemap.xml", site)}`,
+    `- Robots: ${absoluteUrl("/robots.txt", site)}`,
+    `- Full pricing: ${absoluteUrl("/pricing/", site)}`,
     "",
   ];
 

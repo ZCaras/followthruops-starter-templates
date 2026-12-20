@@ -6,6 +6,7 @@ import StickyBar from "../components/StickyBar.astro";
 import BookingModal from "../components/BookingModal.astro";
 import { absoluteUrl, config } from "../lib/config";
 import { jsonLd, type SchemaPageInput } from "../lib/schema";
+import type { ClientConfig } from "../lib/types";
 
 interface Props {
   title: string;
@@ -14,17 +15,28 @@ interface Props {
   schema: SchemaPageInput;
   noindex?: boolean;
   preloadHero?: boolean;
+  site?: ClientConfig;
 }
 
-const { title, description, path, schema, noindex = false, preloadHero = false } = Astro.props;
-const canonical = absoluteUrl(path);
-const brand = config.brand;
+const {
+  title,
+  description,
+  path,
+  schema,
+  noindex = false,
+  preloadHero = false,
+  site = config,
+} = Astro.props;
+const canonical = absoluteUrl(path, site);
+const brand = site.brand;
+const isMedspa = site.vertical === "medspa";
 ---
 
 <!doctype html>
 <html
   lang="en"
-  style={`--ground:${brand.ground};--card:${brand.card};--border:${brand.border};--ink:${brand.ink};--body:${brand.body};--accent:${brand.accent};--accent-hover:${brand.accentHover};--on-accent:${brand.onAccent};--chip:${brand.chip};`}
+  data-vertical={site.vertical}
+  style={`--ground:${brand.ground};--card:${brand.card};--border:${brand.border};--ink:${brand.ink};--body:${brand.body};--accent:${brand.accent};--accent-hover:${brand.accentHover};--on-accent:${brand.onAccent};--chip:${brand.chip};--band:${brand.band ?? brand.chip};`}
 >
   <head>
     <meta charset="utf-8" />
@@ -33,25 +45,34 @@ const brand = config.brand;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex,follow" />}
-    <meta name="theme-color" content={brand.accent} />
+    <meta name="theme-color" content={brand.ground} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     {
-      preloadHero && (
-        <link rel="preload" href={config.hero.image} as="image" type="image/webp" fetchpriority="high" />
+      isMedspa ? (
+        <link rel="preload" href="/fonts/plus-jakarta-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+      ) : (
+        <>
+          <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href="/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin />
+        </>
       )
     }
-    <script type="application/ld+json" set:html={jsonLd(schema)} />
+    {
+      preloadHero && (
+        <link rel="preload" href={site.hero.image} as="image" type="image/webp" fetchpriority="high" />
+      )
+    }
+    <script type="application/ld+json" set:html={jsonLd({ ...schema, site })} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <Header site={site} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
-    <StickyBar />
-    <BookingModal />
+    <Footer site={site} />
+    <StickyBar site={site} />
+    <BookingModal site={site} />
   </body>
 </html>

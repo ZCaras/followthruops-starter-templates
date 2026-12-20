@@ -64,6 +64,7 @@ export function initBookingModal(): void {
   const timeSelect = document.getElementById("book-time");
   const summary = document.querySelector("[data-summary]");
   const nameInput = document.getElementById("book-name");
+  const detailsHeading = document.querySelector("[data-details-heading]");
 
   if (
     !(dialog instanceof HTMLDialogElement) ||
@@ -96,6 +97,9 @@ export function initBookingModal(): void {
   };
 
   function hoursForDate(iso: string): HoursSlot | undefined {
+    if (!hours.length) {
+      return { days: [], opens: "09:00", closes: "17:00" };
+    }
     const date = new Date(`${iso}T12:00:00`);
     const weekday = date.getDay();
     return hours.find((slot) => slot.days.some((day) => dayMap[day] === weekday));
@@ -161,7 +165,7 @@ export function initBookingModal(): void {
         String(state.duration) === String(duration.minutes) ? "true" : "false",
       );
       const price =
-        duration.price === 0 ? "Free" : duration.price == null ? "Call for pricing" : `$${duration.price}`;
+        duration.price === 0 ? "Free" : duration.price == null ? "Confirmed at booking" : `$${duration.price}`;
       button.textContent = `${duration.label} · ${price}`;
       button.addEventListener("click", () => {
         state.duration = String(duration.minutes ?? "");
@@ -177,8 +181,13 @@ export function initBookingModal(): void {
       if (node instanceof HTMLElement) node.hidden = key !== step;
     });
     backBtnEl.hidden = step === "service" || step === "done";
+    if (detailsHeading instanceof HTMLElement) {
+      const service = services.find((item) => item.id === state.serviceId);
+      const detailsNumber = service?.durations.length ? 3 : 2;
+      detailsHeading.textContent = `${detailsNumber}. Pick a time and your details`;
+    }
     nextBtnEl.textContent =
-      step === "details" ? "Review mockup request" : step === "done" ? "Close" : "Continue";
+      step === "details" ? "Review request" : step === "done" ? "Close" : "Continue";
   }
 
   function openBooking(trigger: Element | null): void {
@@ -219,7 +228,10 @@ export function initBookingModal(): void {
       if (!state.serviceId) return;
       renderDurations();
       const service = services.find((item) => item.id === state.serviceId);
-      if (service?.durations.length === 1) {
+      if (!service?.durations.length) {
+        state.duration = "";
+        showStep("details");
+      } else if (service.durations.length === 1) {
         state.duration = String(service.durations[0]?.minutes ?? "");
         showStep("details");
       } else {

@@ -1,13 +1,15 @@
-# FollowThruOps Massage & Med Spa Starter Template (v1)
+# FollowThruOps Massage & Med Spa Starter Template
 
-Config-driven Astro + Tailwind static site for massage studios and med spas. The active demo is a Fast Pre-Sale Clickable Mockup for **BodyPoint Clinical Massage** in Rapid City, SD.
+Config-driven Astro + Tailwind static site for future massage studio and med spa clients. The active massage demo uses a neutral studio identity. The med spa demo lives at `/examples/medspa/`.
+
+BodyPoint’s own website is a separate project and is not this template.
 
 ## Spin up a new client site
 
 1. Copy this repo.
 2. Replace [`client.config.ts`](./client.config.ts) with the new client's verified facts: NAP, hours, services, prices, team, FAQs, booking vendor, and brand tokens.
 3. Set `vertical` to `"massage"` or `"medspa"`.
-4. For a med spa, start from [`medspa.example.config.ts`](./medspa.example.config.ts) and replace every placeholder. Never invent NPIs, license numbers, prices, or reviews.
+4. For a med spa, start from [`medspa.example.config.ts`](./medspa.example.config.ts) and replace the demo identity with verified client facts. Never invent NPIs, license numbers, prices, or reviews.
 5. Point [`src/lib/config.ts`](./src/lib/config.ts) at the active export if you keep more than one preset in the repo.
 6. Replace images in `public/images/` and update `hero` plus service image paths.
 7. Run the site:
@@ -19,43 +21,43 @@ npm run build
 npm run preview
 ```
 
-Schema (`@graph` JSON-LD), `robots.txt`, `sitemap.xml`, and `/llms.txt` are generated from `client.config.ts`.
+Schema (`@graph` JSON-LD), `robots.txt`, `sitemap.xml`, and `/llms.txt` are generated from the active config.
 
 ## Vertical presets
 
 | Preset | Design | Pricing | Schema |
 |---|---|---|---|
-| `massage` (active) | Calm-luxury linen, eucalyptus accent, serif headlines | Duration tables, 6-pack rows when published | `HealthAndBeautyBusiness` + `DaySpa` + `Service` + LMT `Person` + `FAQPage` + `BreadcrumbList` |
-| `medspa` (example) | Warm-clinical navy accent | Per-unit / flat-rate tables | `MedicalBusiness` + `MedicalClinic` + `Physician` with NPI + `MedicalProcedure` + `MedicalWebPage` |
+| `massage` (active) | Cream canvas, Cormorant Garamond headlines, dark pill Book buttons | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
+| `medspa` (example) | White canvas, powder-blue bands, light-weight headlines, slate-blue consult button | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
 
 Reusable med spa components:
 
-- `MedicalReviewBadge.astro` — `reviewedBy` + `lastReviewed`
+- `MedicalReviewBadge.astro` — shown only when verified director details exist
 - `GoodFaithExam.astro`
 - `RisksCallout.astro`
 - `BeforeAfterDisclaimer.astro`
 - `MedspaPricingTable.astro`
 
-Preview those components at `/examples/medspa/` (noindex, excluded from the sitemap).
+Preview the med spa demo at `/examples/medspa/` (noindex, excluded from the sitemap).
 
-## BodyPoint demo rules
+## Demo rules
 
-- Only verified facts from the Dec 19, 2026 audit are published.
-- No invented reviews, quotes, 75-minute menu prices, or unpublished discounts.
-- Every **Book Now** CTA opens the on-site booking modal in one tap. Service cards preselect the service.
-- The mockup scheduler is labeled as a sales preview. Live booking remains call/text `605-702-6424` or Vagaro.
+- Neutral demo identities only. Do not present this template as a live clinic.
+- No invented reviews, quotes, prices, credentials, hours, or NAP details.
+- Empty proof, review, bio, membership, and location slots stay hidden or show a configurable placeholder.
+- Every booking CTA opens the on-site booking modal in one tap.
+- Membership appears only when the client has one.
 
-## Required routes
+## Required massage routes
 
 - `/`
-- `/services/therapeutic-massage/`
+- `/services/`
+- `/services/deep-tissue-massage/`
+- `/services/swedish-massage/`
 - `/services/prenatal-massage/`
-- `/services/postpartum-massage/`
-- `/services/rapid-nfr/`
-- `/doula-services/`
+- `/services/sports-massage/`
 - `/pricing/`
 - `/team/`
-- `/team/amberley-hardwick/`
-- `/team/margie-reginelli/`
+- `/book/`
 
 Canonical URLs use trailing slashes.

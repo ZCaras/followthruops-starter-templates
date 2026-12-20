@@ -4,8 +4,10 @@ import FaqList from "../components/FaqList.astro";
 import PricingTable from "../components/PricingTable.astro";
 import { config } from "../lib/config";
 
-const service = config.doula!;
-const amberley = config.team.find((member) => member.slug === "amberley-hardwick")!;
+const service = config.doula;
+if (!service) {
+  return Astro.redirect("/404/");
+}
 ---
 
 <BaseLayout
@@ -26,69 +28,16 @@ const amberley = config.team.find((member) => member.slug === "amberley-hardwick
 >
   <article class="section">
     <div class="wrap">
-      <nav aria-label="Breadcrumb">
-        <ol class="breadcrumbs">
-          <li><a href="/">Home</a></li>
-          <li aria-current="page">Doula Services</li>
-        </ol>
-      </nav>
       <h1>{service.h1}</h1>
       <p class="capsule">{service.capsule}</p>
       <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-book data-service="doula-consult" data-duration="60">
-          Book Now
+        <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+          {config.ctaLabel}
         </button>
-        <a class="btn btn-secondary" href={`tel:${config.business.phoneTel}`}>
-          Call or Text {config.business.phoneDisplay}
-        </a>
       </div>
-
-      <h2>Birth Doula Package</h2>
-      <PricingTable caption="Doula consult and package" rows={service.prices} bookServiceId="doula-consult" />
-      <div class="card">
-        <h3>Published package inclusions</h3>
-        <ul>
-          <li>2 prenatal visits</li>
-          <li>One 90-minute prenatal massage</li>
-          <li>Your birth plan, written together, with a PDF copy</li>
-          <li>Unlimited phone, text and email support</li>
-          <li>On call 24/7 from 3 weeks before your due date</li>
-          <li>In-person support through labor and birth, with no extra fees or time limits</li>
-          <li>Massage during labor, and use of a TENS machine</li>
-          <li>Use of the lending library</li>
-          <li>15% off massage through pregnancy and 6 weeks after birth</li>
-        </ul>
-      </div>
-
-      <h2>How support works</h2>
+      <PricingTable caption="Doula consult and package" rows={service.prices} bookServiceId={service.bookingServiceId} />
       <p>{service.summary}</p>
-      <div class="grid-3">
-        {
-          service.steps.map((step) => (
-            <div class="card">
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </div>
-          ))
-        }
-      </div>
-
-      <h2>Therapist credentials</h2>
-      <article class="card">
-        <h3>
-          <a href={`/team/${amberley.slug}/`}>{amberley.name}, {amberley.credentials}</a>
-        </h3>
-        <p>{amberley.jobTitle}</p>
-      </article>
-
-      <div style="margin-top:32px;">
-        <FaqList faqs={service.faqs} />
-      </div>
-      <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-book data-service="doula-consult" data-duration="60">
-          Book a free consult
-        </button>
-      </div>
+      <FaqList faqs={service.faqs} />
     </div>
   </article>
 </BaseLayout>

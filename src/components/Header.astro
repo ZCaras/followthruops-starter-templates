@@ -1,18 +1,25 @@
 ---
 import { config } from "../lib/config";
+import type { ClientConfig } from "../lib/types";
 
+interface Props {
+  site?: ClientConfig;
+}
+
+const site = Astro.props.site ?? config;
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const homeHref = site.vertical === "medspa" ? "/examples/medspa/" : "/";
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
-      <span class="brand-name">BodyPoint</span>
-      <span class="brand-sub">Clinical Massage</span>
+    <a class="brand" href={homeHref}>
+      <span class="brand-name">{site.wordmark.name}</span>
+      <span class="brand-sub">{site.wordmark.subtitle}</span>
     </a>
     <nav class="nav-desktop" aria-label="Primary">
       {
-        config.nav.map((item) => (
+        site.nav.map((item) => (
           <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
             {item.label}
           </a>
@@ -21,7 +28,7 @@ const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.ur
     </nav>
     <div class="header-actions">
       <button class="btn btn-primary header-book" type="button" data-book>
-        Book Now
+        {site.ctaLabel}
       </button>
       <button
         class="menu-toggle"
@@ -36,14 +43,14 @@ const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.ur
   </div>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" data-mobile-nav>
     {
-      config.nav.map((item) => (
+      site.nav.map((item) => (
         <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
           {item.label}
         </a>
       ))
     }
-    <a href="/contact/">Contact</a>
-    <a href="/policies/">Policies</a>
+    <a href={site.vertical === "medspa" ? "/examples/medspa/#visit" : "/contact/"}>Contact</a>
+    {site.vertical !== "medspa" && <a href="/policies/">Policies</a>}
   </nav>
 </header>
 

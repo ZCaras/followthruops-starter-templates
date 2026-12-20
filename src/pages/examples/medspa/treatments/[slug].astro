@@ -1,0 +1,131 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import FaqList from "../../../../components/FaqList.astro";
+import GoodFaithExam from "../../../../components/GoodFaithExam.astro";
+import RisksCallout from "../../../../components/RisksCallout.astro";
+import MedicalReviewBadge from "../../../../components/MedicalReviewBadge.astro";
+import { formatPrice } from "../../../../lib/config";
+import { medspaExampleConfig } from "../../../../../medspa.example.config";
+
+export function getStaticPaths() {
+  return medspaExampleConfig.services.map((service) => ({ params: { slug: service.slug } }));
+}
+
+const site = medspaExampleConfig;
+const service = site.services.find((item) => item.slug === Astro.params.slug);
+if (!service) {
+  throw new Error(`Unknown treatment: ${Astro.params.slug}`);
+}
+const related = site.services.filter((item) => service.related.includes(item.slug));
+const director = site.medicalDirector;
+---
+
+<BaseLayout
+  title={service.title}
+  description={service.description}
+  path={service.path}
+  noindex={true}
+  site={site}
+  schema={{
+    path: service.path,
+    title: service.title,
+    description: service.description,
+    faqs: service.faqs,
+    serviceSlug: service.slug,
+    site,
+    breadcrumbs: [
+      { name: "Home", path: "/examples/medspa/" },
+      { name: service.name, path: service.path },
+    ],
+  }}
+>
+  <article class="section">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="/examples/medspa/">Home</a></li>
+          <li aria-current="page">{service.name}</li>
+        </ol>
+      </nav>
+      <h1>{service.h1}</h1>
+      <p class="capsule">{service.capsule}</p>
+      {
+        director && director.licenseNumber && director.npi && (
+          <MedicalReviewBadge
+            name={director.name}
+            credentials={director.credentials}
+            licenseState={director.licenseState}
+            licenseNumber={director.licenseNumber}
+            npi={director.npi}
+            lastReviewed={director.lastReviewed}
+          />
+        )
+      }
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+          {site.ctaLabel}
+        </button>
+      </div>
+
+      {
+        service.image && (
+          <div class="hero-media" style="margin:32px 0;">
+            <img src={service.image} alt={service.imageAlt ?? service.name} width="1400" height="900" loading="lazy" />
+          </div>
+        )
+      }
+
+      <h2>Pricing</h2>
+      {
+        service.prices.length ? (
+          <ul>
+            {service.prices.map((row) => (
+              <li>
+                {row.label}: {formatPrice(row.price)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>Pricing is confirmed at consultation and published here when the clinic supplies verified rates.</p>
+        )
+      }
+
+      <h2>What this treatment is</h2>
+      <p>{service.summary}</p>
+
+      {service.medspa && <GoodFaithExam text={service.medspa.goodFaithExam} />}
+      {
+        service.medspa && (
+          <RisksCallout risks={service.medspa.risks} contraindications={service.medspa.contraindications} />
+        )
+      }
+
+      <h2>What happens, step by step</h2>
+      <div class="grid-3">
+        {
+          service.steps.map((step) => (
+            <div class="card">
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div style="margin-top:32px;">
+        <FaqList faqs={service.faqs} />
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+          {site.ctaLabel}
+        </button>
+      </div>
+
+      <h2>Related treatments</h2>
+      <ul>
+        {related.map((item) => <li><a href={item.path}>{item.name}</a></li>)}
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

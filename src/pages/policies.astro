@@ -4,12 +4,12 @@ import { config } from "../lib/config";
 ---
 
 <BaseLayout
-  title="Studio Policies | BodyPoint Clinical Massage in Rapid City, SD"
-  description="BodyPoint Clinical Massage 24-hour cancellation policy, no-show policy, and late-arrival policy in Rapid City, SD."
+  title={`Studio policies | ${config.business.name}`}
+  description={config.policies.cancellationSummary}
   path="/policies/"
   schema={{
     path: "/policies/",
-    title: "Studio Policies | BodyPoint Clinical Massage in Rapid City, SD",
+    title: `Studio policies | ${config.business.name}`,
     description: config.policies.cancellationSummary,
     breadcrumbs: [
       { name: "Home", path: "/" },
@@ -19,7 +19,7 @@ import { config } from "../lib/config";
 >
   <article class="section">
     <div class="wrap">
-      <h1>Studio policies in Rapid City, SD</h1>
+      <h1>Studio policies</h1>
       <p class="lede">{config.policies.cancellationSummary}</p>
       <h2>Cancellations</h2>
       {config.policies.cancellationDetail.map((paragraph) => <p>{paragraph}</p>)}

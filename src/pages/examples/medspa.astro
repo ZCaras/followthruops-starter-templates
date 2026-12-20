@@ -1,53 +1,237 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import MedicalReviewBadge from "../../components/MedicalReviewBadge.astro";
-import GoodFaithExam from "../../components/GoodFaithExam.astro";
-import RisksCallout from "../../components/RisksCallout.astro";
-import BeforeAfterDisclaimer from "../../components/BeforeAfterDisclaimer.astro";
-import MedspaPricingTable from "../../components/MedspaPricingTable.astro";
 import FaqList from "../../components/FaqList.astro";
+import { formatPrice, hasPublishedNap, hasReviews, napLine } from "../../lib/config";
 import { medspaExampleConfig } from "../../../medspa.example.config";
 
-const example = medspaExampleConfig;
-const treatment = example.services[0];
-const director = example.medicalDirector!;
+const site = medspaExampleConfig;
+const nap = napLine(site);
+const treatmentImages: Record<string, string> = {
+  botox: "/images/medspa-hands.webp",
+  "dermal-fillers": "/images/medspa-consult.webp",
+  hydrafacial: "/images/medspa-hero.webp",
+  laser: "/images/medspa-hands.webp",
+};
 ---
 
 <BaseLayout
-  title="Med Spa Example Preset | FollowThruOps Template"
-  description="Noindex preview of reusable med spa components and the warm-clinical preset."
+  title={`${site.hero.h1} ${site.hero.h1Italic ?? ""} | ${site.business.name}`}
+  description={site.hero.subhead}
   path="/examples/medspa/"
   noindex={true}
+  preloadHero={true}
+  site={site}
   schema={{
     path: "/examples/medspa/",
-    title: "Med Spa Example Preset",
-    description: "Example only.",
-    faqs: treatment.faqs,
+    title: `${site.business.name} | Aesthetic treatments`,
+    description: site.business.description,
+    faqs: site.homepageFaqs,
+    includeAllServices: true,
+    includeAllPeople: site.team.length > 0,
+    site,
   }}
 >
-  <article class="section">
-    <div class="wrap">
-      <p class="kicker">Example preset · not a live clinic</p>
-      <h1>{treatment.h1}</h1>
-      <p class="capsule">{treatment.capsule}</p>
-      <MedicalReviewBadge
-        name={director.name}
-        credentials={director.credentials}
-        licenseState={director.licenseState}
-        licenseNumber={director.licenseNumber}
-        npi={director.npi}
-        lastReviewed={director.lastReviewed}
-      />
-      <h2>Per-unit and flat-rate pricing</h2>
-      <MedspaPricingTable caption="Example treatment pricing" rows={treatment.prices} />
-      <GoodFaithExam text={treatment.medspa!.goodFaithExam} />
-      <RisksCallout risks={treatment.medspa!.risks} contraindications={treatment.medspa!.contraindications} />
-      <BeforeAfterDisclaimer timeframe="Example timeframe: 2 weeks after treatment" />
-      <FaqList faqs={treatment.faqs} />
-      <p>
-        This page demonstrates the med spa components. The active BodyPoint demo stays on the massage preset in
-        <code>client.config.ts</code>. See <code>medspa.example.config.ts</code> and the README to swap verticals.
-      </p>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>
+          {site.hero.h1}{" "}
+          {site.hero.h1Italic && <em>{site.hero.h1Italic}</em>}
+        </h1>
+        <p class="lede">{site.hero.subhead}</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-book>{site.ctaLabel}</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img
+          src={site.hero.image}
+          alt={site.hero.imageAlt}
+          width={site.hero.imageWidth}
+          height={site.hero.imageHeight}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
     </div>
-  </article>
+  </section>
+
+  {
+    site.proofChips.length > 0 && (
+      <section class="section-tight">
+        <div class="wrap proof-strip">
+          <p class="label">From the clinic</p>
+          {site.proofChips.map((chip) => <p>{chip}</p>)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="treatments">
+    <div class="wrap">
+      <p class="label">Treatments</p>
+      <h2>Botox, fillers, HydraFacial, and laser</h2>
+      <p class="lede">Each treatment starts with a consultation. Prices appear only when the clinic publishes them.</p>
+      <div class="treatment-grid">
+        {
+          site.services.map((service) => (
+            <article class="treatment-card">
+              <img
+                src={service.image ?? treatmentImages[service.slug]}
+                alt={service.imageAlt ?? service.name}
+                width="1400"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="card-body">
+                {service.category && <p class="label">{service.category}</p>}
+                <h3>
+                  <a href={service.path}>{service.name}</a>
+                </h3>
+                <p>{service.summary}</p>
+                <p class="label">
+                  {service.prices.length
+                    ? service.prices.map((row) => `${row.label} ${formatPrice(row.price)}`).join(" · ")
+                    : "Pricing confirmed at consultation"}
+                </p>
+                <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+                  {site.ctaLabel}
+                </button>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="consult">
+    <div class="wrap">
+      <p class="label">Consultation</p>
+      <h2>Three steps before treatment</h2>
+      <div class="steps">
+        {
+          (site.consultationSteps ?? []).map((step) => (
+            <article class="step">
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    site.approach && (
+      <section class="section">
+        <div class="wrap split">
+          <div>
+            <p class="label">{site.approach.kicker}</p>
+            <h2>{site.approach.title}</h2>
+            {site.approach.body.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          {site.approach.image && (
+            <div class="hero-media">
+              <img
+                src={site.approach.image}
+                alt={site.approach.imageAlt ?? ""}
+                width={site.approach.imageWidth ?? 1400}
+                height={site.approach.imageHeight ?? 1050}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    hasReviews(site) && (
+      <section class="section" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Reviews</p>
+          <h2>What clients have shared</h2>
+          <div class="grid-2">
+            {(site.reviews.quotes ?? []).map((item) => (
+              <blockquote class="card">
+                <p>{item.quote}</p>
+                <footer>{item.attribution}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.team.length > 0 && (
+      <section class="section" style="padding-top:0;">
+        <div class="wrap">
+          <p class="label">Providers</p>
+          <h2>Clinical team</h2>
+          <div class="grid-2">
+            {site.team.map((member) => (
+              <article class="card">
+                <h3>
+                  {member.name}, {member.credentials}
+                </h3>
+                <p>{member.jobTitle}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="visit" style="padding-top:0;">
+    <div class="wrap">
+      <p class="label">Visit</p>
+      <h2>Location and hours</h2>
+      {
+        hasPublishedNap(site) || site.business.hours.length ? (
+          <div class="card">
+            {hasPublishedNap(site) && <p>{nap}</p>}
+            {site.business.hours.map((slot) => <p>{slot.label}</p>)}
+          </div>
+        ) : (
+          <p class="slot-note">
+            Clinic address, phone, and hours appear here when the client publishes verified details.
+          </p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    site.homepageCapsule && (
+      <section class="section-tight">
+        <div class="wrap">
+          <p class="capsule">{site.homepageCapsule}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="faq" style="padding-top:24px;">
+    <div class="wrap">
+      <FaqList faqs={site.homepageFaqs} />
+    </div>
+  </section>
+
+  <section class="section final-cta" style="padding-top:0;">
+    <div class="wrap">
+      <p class="label">Consult</p>
+      <h2>Start with a conversation</h2>
+      <p class="lede">Open the on-site scheduler in one tap. There is no extra page in between.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-book>{site.ctaLabel}</button>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

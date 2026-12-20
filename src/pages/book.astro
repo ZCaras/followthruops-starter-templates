@@ -1,16 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { config, napLine } from "../lib/config";
+import { config, hasPublishedNap, napLine } from "../lib/config";
 ---
 
 <BaseLayout
-  title="Book an Appointment | BodyPoint Clinical Massage"
-  description="Book clinical massage or Rapid NFR in Rapid City, SD. Open the on-site scheduler or call 605-702-6424."
+  title={`Book a visit | ${config.business.name}`}
+  description="Open the on-site scheduler in one tap."
   path="/book/"
   schema={{
     path: "/book/",
-    title: "Book an Appointment | BodyPoint Clinical Massage",
-    description: "Book BodyPoint Clinical Massage.",
+    title: `Book a visit | ${config.business.name}`,
+    description: "Book a massage visit.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Book", path: "/book/" },
@@ -19,16 +19,16 @@ import { config, napLine } from "../lib/config";
 >
   <section class="section">
     <div class="wrap">
-      <h1>Book clinical massage in Rapid City, SD</h1>
+      <h1>Book a visit</h1>
       <p class="lede">
         Booking opens in an on-site modal. There is no extra interstitial step between Book Now and the scheduler.
       </p>
       <div class="card">
         <p><strong>{config.business.name}</strong></p>
-        <p>{napLine()}</p>
-        <p>Call or Text: {config.business.phoneDisplay}</p>
+        {hasPublishedNap() && <p>{napLine()}</p>}
+        {config.business.phoneDisplay && <p>Call or Text: {config.business.phoneDisplay}</p>}
         <p>{config.policies.cancellationSummary}</p>
-        <button class="btn btn-primary" type="button" data-book>Book Now</button>
+        <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
       </div>
     </div>
   </section>
