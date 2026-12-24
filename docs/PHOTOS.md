@@ -4,38 +4,46 @@ Draft photos are for sales mockups. The client's own photos replace them before 
 
 ## Order
 
-1. Use photos the client already owns, if there are good ones.
-2. If not, make a matched set of three with ChatGPT's image engine: the empty room, hands at work, and one wider treatment shot.
+1. Use photos the client already owns, if they are good.
+2. If not, make a set of four with ChatGPT's image engine, using the recipe below.
 
-## Which photo goes where
+## Recipe: one color, one idea, hard light
 
-- **Hero: the room, no people.** It is the safest thing to make with AI, and a visitor can picture themselves in it. Put the client's color in it.
-- **Second photo: hands at work.** The page still has to say massage.
-- **Faces: real staff only.** Use a made-up treatment shot only lower on a mockup page, never as the team.
-- **Before launch:** the client's own room, hands and team replace all of it.
-- Skip candles, stacked stones and flowers. Most studios already use them.
+A tidy beige room with soft window light looks like every other studio. The first set we made did exactly that and was rejected as generic. What fixed it:
 
-This is a starting rule from published studies and a look at 33 studio homepages, not a tested result. If a client has strong photos of their own therapists, try those first.
+- **One color.** Walls, fabric and props are all the client's logo color. Add one small accent, usually their button color.
+- **One idea per photo.** Each picture says one thing a client feels: a knot, a weight, pressure, sleep. If it only says "spa", start again.
+- **Hard light.** One strong light, one long shadow. No soft window glow.
+- **A strange scale or angle.** Straight down, very close, or one object alone.
 
-Make the hero photo first. Attach it as the reference for the other two, and repeat the same room and light in each prompt, plus the same person and clothes when someone is in the shot. That is what makes three pictures look like one shoot.
+## The set
+
+| Photo | Where it goes | Idea |
+| --- | --- | --- |
+| Object | Hero | A giant rope knot in the brand color, or a boulder sinking into a pillow |
+| Room | Second section | The whole room in one color with one beam of light on the table |
+| Rest | Help-me-choose page | A small sleeper on a huge field of fabric, seen from above |
+| Hands | Service pages | Forearms pressing into thick fabric, seen from above |
+
+Change the ideas for each client, not only the color. Two studios in the same town should never have the same knot. Faces are for real staff only. Before launch, the client's own room, hands and team replace all people and room photos. An object photo can stay.
 
 ## Prompt
 
-Say what is happening, who is in it (or that the room is empty), where the camera is, and what the room is made of. Then add this, leaving out the lines about people for an empty room:
+Name the subject, the camera position, the light, the main color and the accent. Then add this:
 
-> Photorealistic real photograph, documentary style, shot on 35mm film with a 50mm lens, natural window-side light, honest skin texture with pores and small imperfections, subtle film grain. An ordinary person, not a model. No glamour, no heavy retouching, no oil shine, no stock photo posing. Anatomically correct hands, five fingers each. No text, no logos, no candles, no stacked stones, no orchids.
+> Real photograph, medium format, fine grain, crisp detail. Art-directed campaign for a design-led brand. One dominant color: [logo color hex]. Small accent: [accent hex]. Hard deliberate light, real shadow, real texture. Portrait 2:3, subject in the middle 60% of the frame. No text, no logos, no candles, no stacked stones, no flowers, no beige walls, no faces.
 
-- Put the client's color in the room: a therapist's top, a blanket, a towel.
-- With people, show a moment in the middle of the work, not a pose for the camera.
-- Make a wide hero (3:2) for computers and a tall one (2:3) for phones. Keep the table or the hands near the middle of both.
-- Shoulder close-ups can be blocked by the safety filter. Put the person in a plain T-shirt.
+- Portrait photos fill the hero on both phones and computers.
+- A person fully covered by a sheet can look like a body in a morgue. Skip it, or show an arm or hair.
+- Hands should press, not claw. Ask for flat palms and relaxed fingers.
+- Bare shoulder close-ups can be blocked by the safety filter.
 
 ## Check each photo at full size
 
 - Hands, arms and fingers are normal.
 - The person is modestly covered.
 - No stray text or logos.
-- The same person and room carry through the set.
+- The color, light and grain match across the set.
 - It still works cropped to a phone screen.
 
 ## Limits

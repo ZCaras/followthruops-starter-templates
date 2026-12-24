@@ -175,7 +175,7 @@ async function main() {
   }
 
   // Everything below checks the bundled demo content only.
-  if (!home.text.includes("/images/draft/massage-room.webp")) {
+  if (!home.text.includes("/images/draft/round2/a-soaked-room.webp")) {
     fail("homepage approach section missing studio photo");
   }
   if (home.text.includes("Confirmed at booking")) fail("homepage still shows confirmed-at-booking filler");
