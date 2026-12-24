@@ -24,7 +24,7 @@ Move an existing site to the starter only when the tool blocks something the cli
 3. Set `brand.color` to their logo color, and `look` to `color`.
 4. Set `booking.provider` and `booking.providerUrl` to the booking link they already publish. Book then works and no preview notice shows.
 5. Replace the sample `offers` entry with their real offer, or delete it. A live offer needs `formAction` and `legal.privacyHref`.
-6. Delete `src/pages/examples`. Run `npm run build` and `npm run qa`. Notes about stock photos are fine in a mockup.
+6. Delete `src/pages/examples`. Run `npm run build` and `npm run qa`. Need photos? See [PHOTOS.md](./PHOTOS.md). Notes about sample photos are fine in a mockup.
 7. Open `/looks/` to see every look side by side. Keep the one that suits their photos and menu.
 8. Take before and after screenshots at 390 and 1280 px. Zac sees them first.
 
