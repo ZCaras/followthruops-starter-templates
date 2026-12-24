@@ -17,12 +17,12 @@ Order of work, tool choice, brand sheet and launch checklist: [`docs/PLAYBOOK.md
 
 ## 2. Design system
 
-One structure, several looks. `look` in `client.config.ts` picks the composition, type and default colors: `color`, `oura`, `desk` or `photo` (`src/lib/looks.ts`, `src/styles/looks.css`). `brand.color` takes the client's logo color and builds the whole palette from it (`src/lib/palette.ts`). The playbook says when to use each look.
+One structure, several looks. `look` in `client.config.ts` picks the composition, type and default colors: `color`, `oura`, `desk` or `photo`, plus `body`, `escape` and `shop`, which each need their own kind of hero photo (`src/lib/looks.ts`, `src/styles/looks.css`). `brand.color` takes the client's logo color and builds the whole palette from it (`src/lib/palette.ts`). The playbook says when to use each look.
 
 - Looks never change content, section order or the conversion rules in section 3.
 - Add or change a look in `looks.ts` and `looks.css` only. Do not style a look inside a component.
 - Use color roles (`--ground`, `--ink`, `--field`, `--pop`...), never raw hex, outside `looks.ts`.
-- `/looks/<id>/` shows the same page in every look while `previewLooks` is on. Turn it off before launch.
+- `/looks/<id>/` shows the same page in every look that works with any photo while `previewLooks` is on. Turn it off before launch.
 - Default: `color`. Zac chose it for sales mockups on 2026-12-23.
 
 Mobile-first in every look. Reject generic AI-looking layouts: purple gradients, glassmorphism, stock spa cliches (stones, orchids, bamboo, towel stacks as the hero), script body/button fonts, auto-rotating hero carousels, and vague CTAs such as "Click Here" or "Learn More".
@@ -111,7 +111,7 @@ Active config is selected in `src/lib/config.ts` (`export const config = clientC
 - `booking`: `provider` (`demo` | `vagaro` | `boulevard` | `mangomint` | `highlevel` | `jane`), `providerLabel`, `providerUrl`, `embedAllowed`, `embedNote`, `modalTitle`, `demoDisclaimer`
 - `llmsNotes[]`
 
-Massage demo config: `client.config.ts`. Med spa demo config: `medspa.example.config.ts` (preview at `/examples/medspa/`, `noindex`, excluded from the sitemap).
+Massage demo config: `client.config.ts`. Med spa demo config: `medspa.example.config.ts` (preview at `/examples/medspa/`, `noindex`, excluded from the sitemap). Four homepage ideas on made-up studios: `ideas.example.config.ts` (previews at `/examples/body/`, `/examples/escape/`, `/examples/shop/`, `/examples/knot-room/`).
 
 ### Spin up a new client or prospect mockup
 

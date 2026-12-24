@@ -170,7 +170,19 @@ export interface MedicalDirector {
   slug: string;
 }
 
-export type LookId = "color" | "oura" | "desk" | "photo";
+export type LookId = "color" | "oura" | "desk" | "photo" | "body" | "escape" | "shop";
+
+/** One tappable point on the hero picture in the `body` look. */
+export interface HeroSpot {
+  /** Where it hurts, in the visitor's words. */
+  area: string;
+  /** Position on the picture, in percent from its left and top edges. */
+  x: number;
+  y: number;
+  /** One or two sentences on the session we suggest. No medical claims. */
+  suggestion: string;
+  bookingServiceId: string;
+}
 
 /** One landing page for one ad or campaign. The page and the ad must make the same promise. */
 export interface OfferContent {
@@ -224,6 +236,8 @@ export interface ClientConfig {
     geo?: GeoPoint;
     hours: HoursSpec[];
     hoursNote: string;
+    /** For "Open today until 8" in the `shop` look, e.g. "America/Chicago". */
+    timeZone?: string;
     priceRange: string;
     areaServed: string[];
     sameAs: string[];
@@ -242,11 +256,20 @@ export interface ClientConfig {
     imageHeight: number;
     /** Tall (2:3) version of the hero photo for phones and for looks that show it in a narrow half. */
     imageTall?: string;
+    /** Color along the photo's top edge (#rrggbb). The header matches it, so photo and page join up. */
+    photoColor?: string;
+    /** Part of the photo to keep in view when it is cropped, as a CSS object-position. */
+    focus?: string;
+    focusPhone?: string;
+    /** `body` look only: the points a visitor can tap. The first one starts open. */
+    spots?: HeroSpot[];
   };
   proofChips: string[];
   /** Heading above the service list. Falls back to a plain default. */
   menuTitle?: string;
   approach?: ApproachContent;
+  /** Words in the last booking panel. Falls back to a plain default. */
+  closing?: { title: string; body: string };
   membership?: MembershipContent;
   homepageCapsule?: string;
   consultationSteps?: { title: string; body: string }[];

@@ -1,0 +1,10 @@
+---
+import Home from "../../../components/Home.astro";
+import { ideas } from "../../../../ideas.example.config";
+
+export function getStaticPaths() {
+  return Object.entries(ideas).map(([idea, site]) => ({ params: { idea }, props: { site } }));
+}
+---
+
+<Home site={Astro.props.site} path={`/examples/${Astro.params.idea}/`} noindex={true} />

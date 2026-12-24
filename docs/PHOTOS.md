@@ -25,6 +25,8 @@ A tidy beige room with soft window light looks like every other studio. The firs
 | Rest | Help-me-choose page | A small sleeper on a huge field of fabric, seen from above |
 | Hands | Service pages | Forearms pressing into thick fabric, seen from above |
 
+Bigger ideas, one per homepage (`public/images/draft/round3/`): a glossy figure on a flat color, a massage table alone on a salt flat, a lit shop window at dusk, a knot on the table. Crop a detail from the same photo for the second section, so the page stays one world.
+
 Change the ideas for each client, not only the color. Two studios in the same town should never have the same knot. Faces are for real staff only. Before launch, the client's own room, hands and team replace all people and room photos. An object photo can stay.
 
 ## Prompt

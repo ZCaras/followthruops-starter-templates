@@ -24,7 +24,7 @@ Move an existing site to the starter only when the tool blocks something the cli
 3. Set `brand.color` to their logo color, and `look` to `color`.
 4. Set `booking.provider` and `booking.providerUrl` to the booking link they already publish. Book then works and no preview notice shows.
 5. Replace the sample `offers` entry with their real offer, or delete it. A live offer needs `formAction` and `legal.privacyHref`.
-6. Delete `src/pages/examples`. Run `npm run build` and `npm run qa`. Need photos? See [PHOTOS.md](./PHOTOS.md). Notes about sample photos are fine in a mockup.
+6. Delete `src/pages/examples` and `ideas.example.config.ts`. Run `npm run build` and `npm run qa`. Need photos? See [PHOTOS.md](./PHOTOS.md). Notes about sample photos are fine in a mockup.
 7. Open `/looks/` to see every look side by side. Keep the one that suits their photos and menu.
 8. Take before and after screenshots at 390 and 1280 px. Zac sees them first.
 
@@ -38,6 +38,22 @@ One word in the config changes the look. Content does not move.
 | `oura` | A quiet, premium studio with one excellent wide photo. |
 | `desk` | A long menu, or a med spa where finding the right treatment is the hard part. |
 | `photo` | Several strong photos of their own rooms and people. |
+
+### When the page needs one big idea
+
+These are built around a single hero photo, so they need the right picture first. Zac picked all four on 2026-12-24. See them on made-up studios:
+
+| Idea | Preview | Use it when | It needs |
+|---|---|---|---|
+| The body, `look: "body"` | `/examples/body/` | People arrive with a sore spot, not a service name. Tapping a dot suggests a session and books it. | A figure on a plain color, and `hero.spots` |
+| The escape, `look: "escape"` | `/examples/escape/` | The studio sells quiet and time away. | One wide photo with empty sky at the top |
+| The shop, `look: "shop"` | `/examples/shop/` | A storefront people already walk past. Shows "Open today until 8 PM" from their real hours. | An evening photo of the lit window. `hero.h1` is the studio name |
+| The knot room, `look: "color"` | `/examples/knot-room/` | The studio fixes stubborn pain and has a strong logo color. | A tall photo in the logo color |
+
+- Copy the settings from `ideas.example.config.ts`. `hero.photoColor` is the color along the photo's top edge, so the header blends in. `hero.focus` and `hero.focusPhone` pick what stays in view.
+- The client's logo color still works in all of them.
+- Get the studio to check every `hero.spots` suggestion before launch. Name a session, never a diagnosis or a cure.
+- Make a new picture for each client. Never use the same idea for two studios in one town.
 
 If two clients in the same town would end up on the same look and a similar color, change the look on the second one.
 

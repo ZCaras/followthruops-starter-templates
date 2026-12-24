@@ -1,7 +1,7 @@
 ---
 /** Every look side by side at phone size. Internal: noindex, off before launch. */
 import { config } from "../../lib/config";
-import { looks } from "../../lib/looks";
+import { comparableLooks, looks } from "../../lib/looks";
 
 const show = config.previewLooks;
 ---
@@ -54,7 +54,7 @@ const show = config.previewLooks;
     <main>
       {
         show ? (
-          Object.values(looks).map((look) => (
+          comparableLooks.map((id) => looks[id]).map((look) => (
             <section>
               <h2>{look.name}</h2>
               <p>{look.useWhen}</p>

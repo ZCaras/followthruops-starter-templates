@@ -1,6 +1,7 @@
 import { preview } from "astro";
 
 const origin = process.env.QA_ORIGIN || "http://127.0.0.1:4321";
+const ideas = ["body", "escape", "shop", "knot-room"];
 const demoRoutes = [
   "/",
   "/services/",
@@ -22,6 +23,10 @@ const demoRoutes = [
   "/examples/medspa/treatments/dermal-fillers/",
   "/examples/medspa/treatments/hydrafacial/",
   "/examples/medspa/treatments/laser/",
+  ...ideas.flatMap((id) => [
+    `/examples/${id}/`,
+    ...["deep-tissue", "swedish", "prenatal", "sports"].map((slug) => `/examples/${id}/services/${slug}-massage/`),
+  ]),
   "/robots.txt",
   "/sitemap.xml",
   "/llms.txt",
@@ -49,7 +54,7 @@ function contrast(a, b) {
 const pairs = [
   ["ink", "ground"], ["body", "ground"], ["body", "card"], ["body", "chip"], ["body", "band"],
   ["ink", "card"], ["accent", "ground"], ["on-accent", "accent"], ["on-accent", "accent-hover"],
-  ["on-field", "field"], ["on-pop", "pop"],
+  ["on-field", "field"], ["on-pop", "pop"], ["on-photo", "photo"],
 ];
 
 function checkPage(path, text) {
@@ -62,7 +67,7 @@ function checkPage(path, text) {
     }
   }
   if (text.includes("\u2014")) fail(`${path} contains an em dash`);
-  if (path.startsWith("/looks/") && !text.includes("noindex")) fail(`${path} must be noindex`);
+  if (/^\/(looks|examples)\//.test(path) && !text.includes("noindex")) fail(`${path} must be noindex`);
   const hero = text.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "").trim() ?? "";
   if (hero.split(/\s+/).length > 12) fail(`${path} headline is longer than 12 words`);
 }
@@ -90,7 +95,7 @@ async function checkClientSite(home, sitemapPaths) {
     const { text } = await fetchText(path);
     if (/Atelier|Lumen Aesthetics/.test(text)) fail(`${path} still names the demo studio`);
     for (const phrase of demoCopy) if (text.includes(phrase)) fail(`${path} still has demo copy: "${phrase}"`);
-    const photo = text.match(/<(?:img|source)[^>]+(?:src|srcset)="\/images\/(?:draft\/[\w-]+|hero-treatment|massage-hands|medspa-\w+|nfr-movement|studio-room)\.\w+"/);
+    const photo = text.match(/<(?:img|source)[^>]+(?:src|srcset)="\/images\/(?:draft\/[\w/-]+|hero-treatment|massage-hands|medspa-\w+|nfr-movement|studio-room)\.\w+"/);
     if (photo) report(`${path} still shows a starter stock photo`);
     if (home.includes('data-vertical="medspa"')) {
       if (/<h1[^>]*>[^<]*massage/i.test(text)) fail(`${path} has a massage headline on a med spa site`);
@@ -201,6 +206,15 @@ async function main() {
   if (medspa.text.includes("Pricing confirmed at consultation")) {
     fail("med spa demo still shows pricing-confirmed filler");
   }
+
+  for (const id of ideas) {
+    const { text } = await fetchText(`/examples/${id}/`);
+    if (text.includes("Atelier")) fail(`/examples/${id}/ still names the main demo studio`);
+    if (/href="\/(services|book|contact)?\/?"/.test(text)) fail(`/examples/${id}/ links out to the main demo`);
+  }
+  const picker = (await fetchText("/examples/body/")).text;
+  const dots = picker.match(/data-spot=/g)?.length ?? 0;
+  if (dots === 0 || dots !== picker.match(/data-answer=/g)?.length) fail("body picker dots and answers do not match");
 
   const service = await fetchText("/services/deep-tissue-massage/");
   const capsule = service.text.match(/<p class="capsule">([\s\S]*?)<\/p>/);

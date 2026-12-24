@@ -1,0 +1,87 @@
+---
+import { config } from "../lib/config";
+import { tallHeroMedia } from "../lib/looks";
+import type { ClientConfig } from "../lib/types";
+
+interface Props {
+  site?: ClientConfig;
+}
+
+const site = Astro.props.site ?? config;
+const { hero, business } = site;
+const spots = site.look === "body" ? (hero.spots ?? []) : [];
+if (site.look === "body" && spots.length === 0) {
+  throw new Error('The "body" look needs hero.spots: the points a visitor can tap.');
+}
+for (const spot of spots) {
+  if (![...site.services, site.doula].some((service) => service?.bookingServiceId === spot.bookingServiceId)) {
+    throw new Error(`hero.spots "${spot.area}" points at a service that does not exist: ${spot.bookingServiceId}`);
+  }
+}
+const hoursLine = site.look === "shop" ? business.hours[0]?.label : undefined;
+---
+
+<section class="hero">
+  <div class="hero-photo" style={spots.length > 0 ? `aspect-ratio:${hero.imageWidth}/${hero.imageHeight}` : undefined}>
+    <picture>
+      {hero.imageTall && <source srcset={hero.imageTall} media={tallHeroMedia(site)} />}
+      <img
+        src={hero.image}
+        alt={hero.imageAlt}
+        width={hero.imageWidth}
+        height={hero.imageHeight}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    {
+      spots.length > 0 && (
+        <div class="spots" role="group" aria-label="Where does it hurt?">
+          {spots.map((spot, index) => (
+            <button
+              type="button"
+              aria-label={spot.area}
+              aria-pressed={index === 0 ? "true" : "false"}
+              data-spot={index}
+              style={`left:${spot.x}%;top:${spot.y}%`}
+            />
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <div class="scrim"></div>
+  <div class="hero-copy">
+    <h1>
+      <span class="l1">{hero.h1}</span>{" "}
+      {hero.h1Italic && <em>{hero.h1Italic}</em>}
+    </h1>
+    <p class="sub">{hero.subhead}</p>
+    {hoursLine && (
+      <p class="open-line" data-hours={JSON.stringify(business.hours)} data-time-zone={business.timeZone}>
+        {hoursLine}
+      </p>
+    )}
+    {spots.length === 0 && <button class="btn btn-light" type="button" data-book>{site.ctaLabel}</button>}
+  </div>
+  {
+    spots.length > 0 && (
+      <div class="spot-answers" aria-live="polite">
+        {spots.map((spot, index) => (
+          <div data-answer={index} hidden={index > 0}>
+            <h2>{spot.area}</h2>
+            <p>{spot.suggestion}</p>
+            <button class="btn btn-light" type="button" data-book data-service={spot.bookingServiceId}>
+              Book this session
+            </button>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</section>
+
+<script>
+  import { initHero } from "../scripts/hero";
+  initHero();
+</script>

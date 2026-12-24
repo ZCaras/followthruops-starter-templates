@@ -1,4 +1,4 @@
-import { paletteFromColor, type PaletteTokens } from "./palette";
+import { contrast, paletteFromColor, type PaletteTokens } from "./palette";
 import type { BrandTokens, ClientConfig, LookId } from "./types";
 
 /**
@@ -17,6 +17,8 @@ export interface Look {
   /** Fixed colors, or null when the look is built from the client's own color. */
   palette: PaletteTokens | null;
   sampleColor?: { color: string; pop?: string };
+  /** Built around one kind of hero photo, so it is left out of the /looks/ comparison. */
+  ownPhoto?: boolean;
 }
 
 const system = "system-ui, sans-serif";
@@ -111,7 +113,93 @@ export const looks: Record<LookId, Look> = {
       onPop: "#1f2a22",
     },
   },
+  body: {
+    id: "body",
+    name: "The body",
+    useWhen: "People arrive with a sore spot, not a service name. Needs a cut-out figure and hero.spots.",
+    ownPhoto: true,
+    displayFont: `"Gabarito", ${system}`,
+    bodyFont: `"Gabarito", ${system}`,
+    fonts: [
+      "/fonts/gabarito-latin-wght-normal.woff2",
+    ],
+    palette: {
+      ground: "#eef6fb",
+      card: "#ffffff",
+      border: "#b4d0e3",
+      ink: "#1c0b0a",
+      body: "#443432",
+      accent: "#c21c0d",
+      accentHover: "#9d150a",
+      onAccent: "#ffffff",
+      chip: "#d9e9f4",
+      band: "#d9e9f4",
+      field: "#c1dbee",
+      onField: "#1c0b0a",
+      pop: "#c21c0d",
+      onPop: "#ffffff",
+    },
+  },
+  escape: {
+    id: "escape",
+    name: "The escape",
+    useWhen: "Studios selling quiet and time away. Needs one wide photo with open sky at the top.",
+    ownPhoto: true,
+    displayFont: '"Newsreader", Georgia, serif',
+    bodyFont: `"Hanken Grotesk", ${system}`,
+    fonts: [
+      "/fonts/newsreader-latin-300-normal.woff2",
+      "/fonts/hanken-grotesk-latin-wght-normal.woff2",
+    ],
+    palette: {
+      ground: "#f0f5f3",
+      card: "#fbfdfc",
+      border: "#c3d3cf",
+      ink: "#12313a",
+      body: "#37535b",
+      accent: "#12313a",
+      accentHover: "#1f4a56",
+      onAccent: "#ffffff",
+      chip: "#dfeae6",
+      band: "#dfeae6",
+      field: "#12313a",
+      onField: "#f0f5f3",
+      pop: "#f6d3bd",
+      onPop: "#12313a",
+    },
+  },
+  shop: {
+    id: "shop",
+    name: "The shop",
+    useWhen: "A storefront people walk past. Needs an evening photo of the lit window. The name is the headline.",
+    ownPhoto: true,
+    displayFont: '"Sansita Swashed", Georgia, serif',
+    bodyFont: `"Barlow Condensed", ${system}`,
+    fonts: [
+      "/fonts/sansita-swashed-latin-700-normal.woff2",
+      "/fonts/barlow-condensed-latin-500-normal.woff2",
+    ],
+    palette: {
+      ground: "#0b2226",
+      card: "#12323a",
+      border: "#2f5057",
+      ink: "#ffe9bd",
+      body: "#dccfae",
+      accent: "#ffd27a",
+      accentHover: "#ffe0a3",
+      onAccent: "#2a1503",
+      chip: "#14363d",
+      band: "#14363d",
+      field: "#6a2413",
+      onField: "#ffe9bd",
+      pop: "#ffd27a",
+      onPop: "#2a1503",
+    },
+  },
 };
+
+/** Looks that work with any photo. These are the ones /looks/ compares. */
+export const comparableLooks = (Object.keys(looks) as LookId[]).filter((id) => !looks[id].ownPhoto);
 
 export function lookFor(site: ClientConfig): Look {
   return looks[site.look];
@@ -128,7 +216,9 @@ export function brandTokens(site: ClientConfig): BrandTokens {
 
 export function lookStyle(site: ClientConfig): string {
   const t = brandTokens(site);
-  return Object.entries({
+  const { photoColor = t.field, focus, focusPhone } = site.hero;
+  const onPhoto = [t.ink, t.ground].find((text) => contrast(text, photoColor) >= 4.5) ?? "#ffffff";
+  const vars = Object.entries({
     ground: t.ground,
     card: t.card,
     border: t.border,
@@ -143,11 +233,17 @@ export function lookStyle(site: ClientConfig): string {
     "on-field": t.onField,
     pop: t.pop,
     "on-pop": t.onPop,
+    photo: photoColor,
+    "on-photo": onPhoto,
+    ...(focus && { focus }),
+    ...(focusPhone && { "focus-phone": focusPhone }),
     serif: t.displayFont,
     sans: t.bodyFont,
   })
     .map(([name, value]) => `--${name}:${value}`)
     .join(";");
+  // Keeps browser-drawn parts, such as the date picker, readable on dark pages.
+  return `${vars};color-scheme:${contrast(t.ground, "#ffffff") > 4.5 ? "dark" : "light"}`;
 }
 
 /** Where the tall hero photo is used: phones, plus every width in `color`, whose hero photo fills a narrow half. */

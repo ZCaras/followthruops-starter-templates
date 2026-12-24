@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqList from "../components/FaqList.astro";
+import Hero from "../components/Hero.astro";
 import {
   formatDurationPrice,
   getAllBookableServices,
@@ -10,7 +11,6 @@ import {
   hasReviews,
   napLine,
 } from "../lib/config";
-import { tallHeroMedia } from "../lib/looks";
 import type { ClientConfig } from "../lib/types";
 
 interface Props {
@@ -28,10 +28,11 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
 const menuTitle =
   site.menuTitle ??
   (medspa ? "Treatments" : showPrices ? "Sessions, durations, and published rates" : "Sessions and durations");
+const headline = [site.hero.h1, site.hero.h1Italic].filter(Boolean).join(" ");
 ---
 
 <BaseLayout
-  title={`${site.hero.h1} ${site.hero.h1Italic ?? ""} | ${site.business.name}`}
+  title={headline === site.business.name ? `${headline} | ${site.business.tagline}` : `${headline} | ${site.business.name}`}
   description={site.hero.subhead}
   path={path}
   noindex={noindex}
@@ -47,28 +48,7 @@ const menuTitle =
     site,
   }}
 >
-  <section class="hero">
-    <picture>
-      {site.hero.imageTall && <source srcset={site.hero.imageTall} media={tallHeroMedia(site)} />}
-      <img
-        src={site.hero.image}
-        alt={site.hero.imageAlt}
-        width={site.hero.imageWidth}
-        height={site.hero.imageHeight}
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
-    <div class="scrim"></div>
-    <div class="hero-copy">
-      <h1>
-        <span class="l1">{site.hero.h1}</span>{" "}
-        {site.hero.h1Italic && <em>{site.hero.h1Italic}</em>}
-      </h1>
-      <p class="sub">{site.hero.subhead}</p>
-      <button class="btn btn-light" type="button" data-book>{site.ctaLabel}</button>
-    </div>
-  </section>
+  <Hero site={site} />
 
   {
     site.proofChips.length > 0 && (
@@ -244,8 +224,8 @@ const menuTitle =
     <div class="closing-panel">
       <div>
         <span class="label">{medspa ? "Consult" : "Book"}</span>
-        <h2>{medspa ? "Start with a conversation" : "Ready when you are"}</h2>
-        <p>Choose a {medspa ? "treatment" : "massage"} and a time that works for you.</p>
+        <h2>{site.closing?.title ?? (medspa ? "Start with a conversation" : "Ready when you are")}</h2>
+        <p>{site.closing?.body ?? `Choose a ${medspa ? "treatment" : "massage"} and a time that works for you.`}</p>
       </div>
       <button class="btn btn-light" type="button" data-book>{site.ctaLabel}</button>
     </div>

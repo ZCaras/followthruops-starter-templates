@@ -6,7 +6,7 @@ import GoodFaithExam from "./GoodFaithExam.astro";
 import MedicalReviewBadge from "./MedicalReviewBadge.astro";
 import PricingTable from "./PricingTable.astro";
 import RisksCallout from "./RisksCallout.astro";
-import { hasAnyPublishedPrice, hasMenuRows, isExampleSite } from "../lib/config";
+import { hasAnyPublishedPrice, hasMenuRows, homePath, isExampleSite } from "../lib/config";
 import type { ClientConfig, ServiceContent } from "../lib/types";
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 const { site, service } = Astro.props;
 const medspa = site.vertical === "medspa";
 const example = isExampleSite(site);
-const home = example ? "/examples/medspa/" : "/";
+const home = homePath(site);
 const menuLabel = medspa ? "Treatments" : "Services";
 const therapists = site.team.filter((member) => service.therapistSlugs.includes(member.slug));
 const related = site.services.filter((item) => service.related.includes(item.slug));

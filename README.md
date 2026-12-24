@@ -53,7 +53,7 @@ Reusable med spa components:
 - `BeforeAfterDisclaimer.astro`
 - `MedspaPricingTable.astro`
 
-Preview the med spa demo at `/examples/medspa/` (noindex, excluded from the sitemap).
+Preview the med spa demo at `/examples/medspa/`, and four homepage ideas at `/examples/body/`, `/examples/escape/`, `/examples/shop/` and `/examples/knot-room/` (all noindex, excluded from the sitemap).
 
 ## Demo rules
 

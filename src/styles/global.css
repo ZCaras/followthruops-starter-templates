@@ -49,6 +49,38 @@
 }
 
 @font-face {
+  font-family: "Gabarito";
+  src: url("/fonts/gabarito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sansita Swashed";
+  src: url("/fonts/sansita-swashed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Young Serif";
   src: url("/fonts/young-serif-latin-400-normal.woff2") format("woff2");
   font-weight: 400;
@@ -130,7 +162,7 @@ textarea:focus-visible {
 .skip-link {
   position: absolute;
   left: 12px;
-  top: -48px;
+  top: -80px;
   background: var(--accent);
   color: var(--on-accent);
   padding: 10px 14px;
@@ -370,6 +402,7 @@ p {
   background: #6b665d;
 }
 
+.hero-photo,
 .hero picture {
   display: contents;
 }
@@ -575,7 +608,7 @@ p {
   border-radius: var(--radius);
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: #ddd4c6;
+  background: var(--chip);
 }
 
 .approach-media img,
@@ -931,7 +964,7 @@ dialog.booking-dialog::backdrop {
   padding: 0 12px;
   font: inherit;
   color: var(--ink);
-  background: white;
+  background: var(--card);
 }
 
 .proof-strip {

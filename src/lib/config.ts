@@ -118,7 +118,11 @@ export function hasMenuRows(service: ServiceContent): boolean {
   return service.prices.length > 0;
 }
 
-/** The bundled med spa demo lives under /examples/medspa/. A real client never does. */
+/** Bundled demos live under /examples/<name>/. A real client's home is always "/". */
+export function homePath(site: ClientConfig): string {
+  return site.services[0]?.path.match(/^\/examples\/[^/]+\//)?.[0] ?? "/";
+}
+
 export function isExampleSite(site: ClientConfig): boolean {
-  return Boolean(site.services[0]?.path.startsWith("/examples/"));
+  return homePath(site) !== "/";
 }
