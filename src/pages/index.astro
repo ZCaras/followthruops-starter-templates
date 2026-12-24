@@ -32,97 +32,91 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
   }}
 >
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1>
-          {config.hero.h1}{" "}
-          {config.hero.h1Italic && <em>{config.hero.h1Italic}</em>}
-        </h1>
-        <p class="lede">{config.hero.subhead}</p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img
-          src={config.hero.image}
-          alt={config.hero.imageAlt}
-          width={config.hero.imageWidth}
-          height={config.hero.imageHeight}
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
+    <img
+      src={config.hero.image}
+      alt={config.hero.imageAlt}
+      width={config.hero.imageWidth}
+      height={config.hero.imageHeight}
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="scrim"></div>
+    <div class="hero-copy">
+      <h1>
+        <span class="l1">{config.hero.h1}</span>
+        {config.hero.h1Italic && <em>{config.hero.h1Italic}</em>}
+      </h1>
+      <p class="sub">{config.hero.subhead}</p>
+      <button class="btn btn-light" type="button" data-book>{config.ctaLabel}</button>
     </div>
   </section>
 
   {
     config.proofChips.length > 0 && (
-      <section class="section-tight">
-        <div class="wrap proof-strip">
-          <p class="label">From the studio</p>
+      <section class="section-tight wrap">
+        <div class="proof-strip">
           {config.proofChips.map((chip) => <p>{chip}</p>)}
         </div>
       </section>
     )
   }
 
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <p class="label">Service menu</p>
+  <section class="section wrap" id="services">
+    <div class="section-head">
+      <span class="label">Service menu</span>
       <h2>{showPrices ? "Sessions, durations, and published rates" : "Sessions and durations"}</h2>
-      <p class="lede">
-        {showPrices
-          ? "Durations and published prices are listed for each service."
-          : "Durations are listed for each service."}
-      </p>
-      <div class="menu-list">
-        {
-          services.map((service) => (
-            <article class="menu-row">
-              <div>
-                {service.category && <p class="label">{service.category}</p>}
-                <h3>
-                  <a href={service.path}>{service.name}</a>
-                </h3>
-                <p>{service.summary}</p>
-              </div>
-              <ul class="menu-meta">
-                {service.prices.map((row) => (
-                  <li>{formatDurationPrice(row)}</li>
-                ))}
-              </ul>
-              <button class="btn btn-primary" type="button" data-book data-service={service.bookingServiceId}>
+    </div>
+    <ul class="svc">
+      {
+        services.map((service) => (
+          <li>
+            <div>
+              {service.category && <span class="cat">{service.category}</span>}
+              <h3>
+                <a href={service.path}>{service.name}</a>
+              </h3>
+            </div>
+            <p>{service.summary}</p>
+            <div class:list={["meta", { "only-action": service.prices.length === 0 }]}>
+              {service.prices.length > 0 && (
+                <div class="dur">
+                  {service.prices.map((row) => (
+                    <span>{formatDurationPrice(row)}</span>
+                  ))}
+                </div>
+              )}
+              <button class="btn btn-ghost btn-sm" type="button" data-book data-service={service.bookingServiceId}>
                 Book
               </button>
-            </article>
-          ))
-        }
-      </div>
-    </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   {
     config.approach && (
-      <section class="section" id="approach" style="padding-top:0;">
-        <div class="wrap split">
-          <div>
-            <p class="label">{config.approach.kicker}</p>
-            <h2>{config.approach.title}</h2>
-            {config.approach.body.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
+      <section class="section wrap" id="approach">
+        <div class="approach-grid">
           {config.approach.image && (
-            <div class="hero-media">
+            <div class="approach-media">
               <img
                 src={config.approach.image}
                 alt={config.approach.imageAlt ?? ""}
                 width={config.approach.imageWidth ?? 1400}
                 height={config.approach.imageHeight ?? 1050}
                 decoding="async"
-                onerror="this.closest('.hero-media')?.remove()"
+                onerror="this.closest('.approach-media')?.remove()"
               />
             </div>
           )}
+          <div class="approach-copy">
+            <span class="label">{config.approach.kicker}</span>
+            <h2>{config.approach.title}</h2>
+            {config.approach.body.map((paragraph) => <p>{paragraph}</p>)}
+            <button class="btn btn-dark" type="button" data-book>{config.ctaLabel}</button>
+          </div>
         </div>
       </section>
     )
@@ -130,23 +124,23 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
 
   {
     hasReviews() && (
-      <section class="section" style="padding-top:0;">
-        <div class="wrap">
-          <p class="label">Reviews</p>
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">Reviews</span>
           <h2>What clients have shared</h2>
-          {config.reviews.ratingValue && config.reviews.reviewCount && (
-            <p>
-              {config.reviews.ratingValue} from {config.reviews.reviewCount} {config.reviews.sourceLabel}
-            </p>
-          )}
-          <div class="grid-2">
-            {(config.reviews.quotes ?? []).map((item) => (
-              <blockquote class="card">
-                <p>{item.quote}</p>
-                <footer>{item.attribution}</footer>
-              </blockquote>
-            ))}
-          </div>
+        </div>
+        {config.reviews.ratingValue && config.reviews.reviewCount && (
+          <p>
+            {config.reviews.ratingValue} from {config.reviews.reviewCount} {config.reviews.sourceLabel}
+          </p>
+        )}
+        <div class="grid-2">
+          {(config.reviews.quotes ?? []).map((item) => (
+            <blockquote class="card">
+              <p>{item.quote}</p>
+              <footer>{item.attribution}</footer>
+            </blockquote>
+          ))}
         </div>
       </section>
     )
@@ -154,23 +148,23 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
 
   {
     config.team.length > 0 && (
-      <section class="section" style="padding-top:0;">
-        <div class="wrap">
-          <p class="label">Therapists</p>
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">Therapists</span>
           <h2>Meet the team</h2>
-          <div class="grid-2">
-            {config.team.map((member) => (
-              <article class="card">
-                <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
-                <h3>
-                  <a href={`/team/${member.slug}/`}>
-                    {member.name}, {member.credentials}
-                  </a>
-                </h3>
-                <p>{member.jobTitle}</p>
-              </article>
-            ))}
-          </div>
+        </div>
+        <div class="grid-2">
+          {config.team.map((member) => (
+            <article class="card">
+              <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+              <h3>
+                <a href={`/team/${member.slug}/`}>
+                  {member.name}, {member.credentials}
+                </a>
+              </h3>
+              <p>{member.jobTitle}</p>
+            </article>
+          ))}
         </div>
       </section>
     )
@@ -178,66 +172,59 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
 
   {
     config.membership && (
-      <section class="section" style="padding-top:0;">
-        <div class="wrap">
-          <p class="label">Membership</p>
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">Membership</span>
           <h2>{config.membership.title}</h2>
-          <p>{config.membership.summary}</p>
         </div>
+        <p>{config.membership.summary}</p>
       </section>
     )
   }
 
   {
     hasPublishedVisit() && (
-      <section class="section" id="visit" style="padding-top:0;">
-        <div class="wrap">
-          <p class="label">Visit</p>
+      <section class="section wrap" id="visit">
+        <div class="section-head">
+          <span class="label">Visit</span>
           <h2>Location and hours</h2>
-          <div class="card">
-            {hasPublishedNap() && <p>{nap}</p>}
-            {config.business.phoneDisplay && (
-              <p>
-                <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
-              </p>
-            )}
-            {config.business.email && (
-              <p>
-                <a href={`mailto:${config.business.email}`}>{config.business.email}</a>
-              </p>
-            )}
-            {config.business.hours.map((slot) => <p>{slot.label}</p>)}
-            {config.business.hoursNote && <p>{config.business.hoursNote}</p>}
-          </div>
+        </div>
+        <div class="card">
+          {hasPublishedNap() && <p>{nap}</p>}
+          {config.business.phoneDisplay && (
+            <p>
+              <a href={`tel:${config.business.phoneTel}`}>{config.business.phoneDisplay}</a>
+            </p>
+          )}
+          {config.business.email && (
+            <p>
+              <a href={`mailto:${config.business.email}`}>{config.business.email}</a>
+            </p>
+          )}
+          {config.business.hours.map((slot) => <p>{slot.label}</p>)}
+          {config.business.hoursNote && <p>{config.business.hoursNote}</p>}
         </div>
       </section>
     )
   }
 
-  {
-    config.homepageCapsule && (
-      <section class="section-tight">
-        <div class="wrap">
-          <p class="capsule">{config.homepageCapsule}</p>
-        </div>
-      </section>
-    )
-  }
-
-  <section class="section" id="faq" style="padding-top:24px;">
-    <div class="wrap">
-      <FaqList faqs={config.homepageFaqs} />
+  <section class="section wrap faq-section faq-grid" id="faq">
+    <div class="section-head">
+      <span class="label">FAQ</span>
+      <h2>Frequently asked questions</h2>
     </div>
+    {config.homepageCapsule && <p class="capsule">{config.homepageCapsule}</p>}
+    <FaqList faqs={config.homepageFaqs} hideHeading={true} openFirst={true} />
   </section>
 
-  <section class="section final-cta" style="padding-top:0;">
-    <div class="wrap">
-      <p class="label">Book</p>
-      <h2>Ready when you are</h2>
-      <p class="lede">Open the on-site scheduler in one tap. There is no extra page in between.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
+  <section class="closing" id="book">
+    <div class="closing-panel">
+      <div>
+        <span class="label">Book</span>
+        <h2>Ready when you are</h2>
+        <p>Choose a massage and a time that works for you.</p>
       </div>
+      <button class="btn btn-light" type="button" data-book>{config.ctaLabel}</button>
     </div>
   </section>
 </BaseLayout>

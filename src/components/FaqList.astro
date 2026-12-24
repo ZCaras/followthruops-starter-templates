@@ -4,16 +4,18 @@ import type { FaqItem } from "../lib/types";
 interface Props {
   faqs: FaqItem[];
   heading?: string;
+  hideHeading?: boolean;
+  openFirst?: boolean;
 }
 
-const { faqs, heading = "Frequently asked questions" } = Astro.props;
+const { faqs, heading = "Frequently asked questions", hideHeading = false, openFirst = false } = Astro.props;
 ---
 
-<section class="faq" aria-labelledby="faq-heading">
-  <h2 id="faq-heading">{heading}</h2>
+<section class="faq" aria-labelledby={hideHeading ? undefined : "faq-heading"}>
+  {!hideHeading && <h2 id="faq-heading">{heading}</h2>}
   {
-    faqs.map((faq) => (
-      <details>
+    faqs.map((faq, index) => (
+      <details open={openFirst && index === 0 ? true : undefined}>
         <summary>{faq.question}</summary>
         <p>{faq.answer}</p>
       </details>

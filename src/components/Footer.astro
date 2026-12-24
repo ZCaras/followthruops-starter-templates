@@ -15,77 +15,46 @@ interface Props {
 
 const site = Astro.props.site ?? config;
 const nap = napLine(site);
+const showMeta =
+  hasPublishedNap(site) ||
+  hasPublishedHours(site) ||
+  Boolean(site.business.phoneDisplay) ||
+  Boolean(site.business.email);
 ---
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <h2>{site.business.name}</h2>
-      {
-        hasPublishedNap(site) ? (
-          <>
-            <p>{nap}</p>
-            {site.business.address.landmark && <p>{site.business.address.landmark}</p>}
-            <p>
-              Call or Text:{" "}
-              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
-            </p>
-            {site.business.email && (
-              <p>
-                <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
-              </p>
-            )}
-          </>
-        ) : (
-          site.business.phoneDisplay && (
-            <p>
-              Call or Text:{" "}
-              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
-            </p>
-          )
-        )
-      }
-      {!hasPublishedNap(site) && site.business.email && (
-        <p>
-          <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
-        </p>
-      )}
-    </div>
+  <div>
+    <div class="footer-brand">{site.business.name}</div>
     {
-      hasPublishedHours(site) && (
-        <div>
-          <h3>Hours</h3>
-          {
-            site.business.hours.length ? (
-              <>
-                <ul>
-                  {site.business.hours.map((slot) => <li>{slot.label}</li>)}
-                </ul>
-                {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
-              </>
-            ) : (
-              site.business.hoursNote && <p>{site.business.hoursNote}</p>
-            )
-          }
+      showMeta && (
+        <div class="footer-meta">
+          {hasPublishedNap(site) && <p>{nap}</p>}
+          {site.business.address.landmark && hasPublishedNap(site) && <p>{site.business.address.landmark}</p>}
+          {site.business.phoneDisplay && (
+            <p>
+              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
+            </p>
+          )}
+          {site.business.email && (
+            <p>
+              <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
+            </p>
+          )}
+          {hasPublishedHours(site) && site.business.hours.map((slot) => <p>{slot.label}</p>)}
+          {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
         </div>
       )
     }
-    <div>
-      <h3>{site.vertical === "medspa" ? "Treatments" : "Services"}</h3>
-      <ul>
-        {
-          getAllBookableServices(site).map((service) => (
-            <li>
-              <a href={service.path}>{service.name}</a>
-            </li>
-          ))
-        }
-        {site.vertical !== "medspa" && <li><a href="/pricing/">Pricing</a></li>}
-        {site.vertical !== "medspa" && site.team.length > 0 && <li><a href="/team/">Team</a></li>}
-        {site.vertical !== "medspa" && hasPublishedPolicies(site) && <li><a href="/policies/">Policies</a></li>}
-        {site.vertical !== "medspa" && <li><a href="/privacy/">Privacy</a></li>}
-        {site.vertical !== "medspa" && <li><a href="/contact/">Contact</a></li>}
-      </ul>
-    </div>
+  </div>
+  <div class="footer-cols">
+    {
+      getAllBookableServices(site).map((service) => (
+        <a href={service.path}>{service.name}</a>
+      ))
+    }
+    {site.vertical !== "medspa" && site.team.length > 0 && <a href="/team/">Team</a>}
+    {site.vertical !== "medspa" && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
+    {site.vertical !== "medspa" && <a href="/privacy/">Privacy</a>}
+    {site.vertical !== "medspa" && <a href="/contact/">Contact</a>}
   </div>
 </footer>
