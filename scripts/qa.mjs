@@ -190,10 +190,10 @@ async function main() {
   if (medspa.text.includes("4.9") || medspa.text.includes("119 Google")) {
     fail("med spa demo cites massage studio proof");
   }
-  if (!medspa.text.includes("/images/draft/medspa-hero.webp")) {
-    fail("med spa hero missing consultation photo");
+  if (!medspa.text.includes("/images/draft/round4/drop.webp")) {
+    fail("med spa hero missing its photo");
   }
-  if (!medspa.text.includes("/images/draft/medspa-detail-close.webp")) {
+  if (!medspa.text.includes("/images/draft/round4/room.webp")) {
     fail("med spa approach section missing clinic photo");
   }
   const massageFooter = home.text.split("<footer")[1] ?? "";

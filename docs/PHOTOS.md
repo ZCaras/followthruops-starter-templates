@@ -27,6 +27,8 @@ A tidy beige room with soft window light looks like every other studio. The firs
 
 Bigger ideas, one per homepage (`public/images/draft/round3/`): a glossy figure on a flat color, a massage table alone on a salt flat, a lit shop window at dusk, a knot on the table. Crop a detail from the same photo for the second section, so the page stays one world.
 
+For a med spa (`public/images/draft/round4/`): one giant clear drop, the treatment room in one color, a crown of water, a thin line of light. Skip creased fabric for Botox and anything overfilled for fillers. Both show what people are afraid of. No needles, and no faces.
+
 Change the ideas for each client, not only the color. Two studios in the same town should never have the same knot. Faces are for real staff only. Before launch, the client's own room, hands and team replace all people and room photos. An object photo can stay.
 
 ## Prompt
