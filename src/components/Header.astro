@@ -1,5 +1,5 @@
 ---
-import { config, hasPublishedPolicies, hasPublishedVisit, visibleNav } from "../lib/config";
+import { config, hasPublishedPolicies, hasPublishedVisit, homePath, isExampleSite, visibleNav } from "../lib/config";
 import type { ClientConfig } from "../lib/types";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 
 const site = Astro.props.site ?? config;
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const homeHref = site.vertical === "medspa" ? "/examples/medspa/" : "/";
+const homeHref = homePath(site);
 const navItems = visibleNav(site);
 const showVisitContact = hasPublishedVisit(site);
 ---
@@ -51,11 +51,11 @@ const showVisitContact = hasPublishedVisit(site);
     ))
   }
   {
-    site.vertical === "medspa"
-      ? showVisitContact && <a href="/examples/medspa/#visit">Contact</a>
+    isExampleSite(site)
+      ? showVisitContact && <a href={`${homeHref}#visit`}>Contact</a>
       : <a href="/contact/">Contact</a>
   }
-  {site.vertical !== "medspa" && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
+  {!isExampleSite(site) && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
 </nav>
 
 <script>

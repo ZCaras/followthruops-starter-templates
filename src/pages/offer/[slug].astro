@@ -1,0 +1,149 @@
+---
+/** Ad landing page: one promise, one form, no menu. Noindex and outside the sitemap. */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import FaqList from "../../components/FaqList.astro";
+import { config } from "../../lib/config";
+
+export function getStaticPaths() {
+  return (config.offers ?? []).map((offer) => {
+    if (config.booking.provider !== "demo" && !offer.formAction.startsWith("https://")) {
+      throw new Error(`Offer "${offer.slug}" has no formAction, so its leads would go nowhere. Fill it in, or remove the offer.`);
+    }
+    if (config.booking.provider !== "demo" && !config.legal?.privacyHref) {
+      throw new Error(`Offer "${offer.slug}" collects contact details, so set legal.privacyHref to the client's privacy page.`);
+    }
+    return { params: { slug: offer.slug }, props: { offer } };
+  });
+}
+
+const { offer } = Astro.props;
+const path = `/offer/${offer.slug}/`;
+const { image, imageAlt, imageWidth, imageHeight } = offer;
+const site = {
+  ...config,
+  hero: { h1: offer.h1, subhead: offer.subhead, image, imageAlt, imageWidth, imageHeight },
+};
+const { phoneTel, phoneDisplay, legalName, name } = site.business;
+const consent = offer.smsConsent && site.legal;
+---
+
+<BaseLayout
+  title={offer.title}
+  description={offer.description}
+  path={path}
+  noindex={true}
+  preloadHero={true}
+  bare={true}
+  site={site}
+  schema={{ path, title: offer.title, description: offer.description, faqs: offer.faqs }}
+>
+  <div class="site-header offer-top">
+    <span class="brand">{site.wordmark.name} <small>{site.wordmark.subtitle}</small></span>
+    {phoneTel && <a class="offer-call" href={`tel:${phoneTel}`}>{phoneDisplay}</a>}
+  </div>
+
+  <section class="hero">
+    <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} fetchpriority="high" decoding="async" />
+    <div class="scrim"></div>
+    <div class="hero-copy">
+      <h1>{offer.h1}</h1>
+      <p class="sub">{offer.subhead}</p>
+      <a class="btn btn-light" href="#start">{offer.ctaLabel}</a>
+    </div>
+  </section>
+
+  <section class="section wrap offer-grid" id="start">
+    <div>
+      <h2>What you get</h2>
+      <ul class="offer-list">{offer.included.map((item) => <li>{item}</li>)}</ul>
+    </div>
+    <form class="card" action={offer.formAction || undefined} method="post" data-offer-form data-done={offer.thanks}>
+      <h2>{offer.formTitle}</h2>
+      <div class="field">
+        <label for="offer-need">Tell us in a few words</label>
+        <input id="offer-need" name="need" type="text" required />
+      </div>
+      <div class="field">
+        <label for="offer-name">Name</label>
+        <input id="offer-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="offer-phone">Mobile</label>
+        <input id="offer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required />
+      </div>
+      {
+        consent && (
+          <fieldset class="offer-consent">
+            <legend>Texts are optional</legend>
+            <label>
+              <input type="checkbox" name="sms_service" value="yes" />
+              <span>{legalName} may text me about my visit.</span>
+            </label>
+            <label>
+              <input type="checkbox" name="sms_marketing" value="yes" />
+              <span>{legalName} may text me offers.</span>
+            </label>
+            <p>
+              Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help.
+              <a href={consent.privacyHref}>Privacy</a> and <a href={consent.termsHref}>Terms</a>.
+            </p>
+          </fieldset>
+        )
+      }
+      <button class="btn btn-primary btn-block" type="submit">{offer.ctaLabel}</button>
+      <p class="offer-status" role="status" data-offer-status data-phone={phoneDisplay}></p>
+    </form>
+  </section>
+
+  <section class="section wrap">
+    <h2>What happens next</h2>
+    <ol class="offer-steps">
+      {
+        offer.steps.map((step) => (
+          <li>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap">
+    <h2>Quick answers</h2>
+    <FaqList faqs={offer.faqs} hideHeading={true} openFirst={true} />
+  </section>
+
+  <footer class="site-footer offer-foot">
+    <p>{legalName || name}</p>
+    <a href={site.legal?.privacyHref ?? "/privacy/"}>Privacy</a>
+    {site.legal && <a href={site.legal.termsHref}>Terms</a>}
+  </footer>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-offer-form]");
+  const status = document.querySelector<HTMLElement>("[data-offer-status]");
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!status) return;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    const action = form.getAttribute("action");
+    if (button) button.disabled = true;
+    try {
+      if (action) {
+        const response = await fetch(action, { method: "POST", body: new FormData(form) });
+        if (!response.ok) throw new Error(String(response.status));
+      }
+      status.textContent = form.dataset.done ?? "";
+      form.reset();
+    } catch {
+      const phone = status.dataset.phone;
+      status.textContent = phone
+        ? `That did not send. Please try again or call ${phone}.`
+        : "That did not send. Please try again.";
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>

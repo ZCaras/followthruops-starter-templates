@@ -1,0 +1,12 @@
+---
+import ServicePage from "../../../../components/ServicePage.astro";
+import { ideas } from "../../../../../ideas.example.config";
+
+export function getStaticPaths() {
+  return Object.entries(ideas).flatMap(([idea, site]) =>
+    site.services.map((service) => ({ params: { idea, slug: service.slug }, props: { site, service } })),
+  );
+}
+---
+
+<ServicePage site={Astro.props.site} service={Astro.props.service} />

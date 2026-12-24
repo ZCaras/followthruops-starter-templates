@@ -112,3 +112,17 @@ export function hasReviews(site: ClientConfig = config): boolean {
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
+
+/** False for a service with no published durations or prices, so empty tables stay hidden. */
+export function hasMenuRows(service: ServiceContent): boolean {
+  return service.prices.length > 0;
+}
+
+/** Bundled demos live under /examples/<name>/. A real client's home is always "/". */
+export function homePath(site: ClientConfig): string {
+  return site.services[0]?.path.match(/^\/examples\/[^/]+\//)?.[0] ?? "/";
+}
+
+export function isExampleSite(site: ClientConfig): boolean {
+  return homePath(site) !== "/";
+}

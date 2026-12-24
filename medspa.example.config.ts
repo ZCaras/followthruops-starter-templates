@@ -7,6 +7,8 @@ import type { ClientConfig } from "./src/lib/types";
  * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const medspaExampleConfig: ClientConfig = {
+  look: "color",
+  previewLooks: true,
   vertical: "medspa",
   siteUrl: "https://followthruops-starter-templates.vercel.app",
   locale: "en-US",
@@ -37,22 +39,10 @@ export const medspaExampleConfig: ClientConfig = {
     areaServed: [],
     sameAs: [],
     logoPath: "/favicon.svg",
-    imagePath: "/images/medspa-consult.webp",
+    imagePath: "/images/draft/round4/drop.webp",
   },
-  brand: {
-    ground: "#f7f1e8",
-    card: "#fefaef",
-    border: "#e3dcd0",
-    ink: "#222428",
-    body: "#4a4741",
-    accent: "#222428",
-    accentHover: "#3a3c40",
-    onAccent: "#ffffff",
-    chip: "#efe6d8",
-    band: "#efe6d8",
-    displayFont: '"Instrument Serif", Georgia, serif',
-    bodyFont: '"Inter", system-ui, sans-serif',
-  },
+  // Put the client's logo color here. This one is a sample.
+  brand: { color: "#8fd3c8", pop: "#ff5a3c" },
   nav: [
     { label: "Treatments", href: "/examples/medspa/#treatments" },
     { label: "Consult", href: "/examples/medspa/#approach" },
@@ -63,11 +53,14 @@ export const medspaExampleConfig: ClientConfig = {
     h1: "Aesthetic care planned",
     h1Italic: "in a calm consult",
     subhead: "Botox, fillers, HydraFacial, and laser, with a consultation before treatment.",
-    image: "/images/medspa-consult.webp",
-    imageAlt: "Provider reviewing a treatment plan with a client during a consultation",
-    imageWidth: 1600,
-    imageHeight: 900,
+    image: "/images/draft/round4/drop.webp",
+    imageAlt: "A giant clear drop on a mint floor with one coral bead inside",
+    imageWidth: 1024,
+    imageHeight: 1536,
+    focus: "50% 45%",
+    focusPhone: "50% 50%",
   },
+  menuTitle: "Botox, fillers, HydraFacial, and laser",
   proofChips: [],
   approach: {
     kicker: "Clinic approach",
@@ -76,10 +69,10 @@ export const medspaExampleConfig: ClientConfig = {
       "A first visit is used to talk through goals, review whether a treatment is appropriate, and explain what happens next. Prescription treatments wait for a qualified exam.",
       "If treatment is a fit, the clinic confirms the plan and aftercare before anything is booked.",
     ],
-    image: "/images/medspa-hero.webp",
-    imageAlt: "Provider applying a hydrating serum during a facial treatment in a bright clinic room",
-    imageWidth: 1400,
-    imageHeight: 1050,
+    image: "/images/draft/round4/room.webp",
+    imageAlt: "A mint treatment room with a beam of light across the chair",
+    imageWidth: 1024,
+    imageHeight: 1536,
   },
   consultationSteps: [
     {
@@ -136,8 +129,8 @@ export const medspaExampleConfig: ClientConfig = {
       ],
       related: ["dermal-fillers", "hydrafacial", "laser"],
       therapistSlugs: [],
-      image: "/images/medspa-hands.webp",
-      imageAlt: "Close-up of a facial treatment in a bright clinic setting",
+      image: "/images/draft/round4/room.webp",
+      imageAlt: "A mint treatment chair with a coral cushion in a beam of light",
       bookingServiceId: "botox",
       medspa: {
         risks: [
@@ -195,8 +188,8 @@ export const medspaExampleConfig: ClientConfig = {
       ],
       related: ["botox", "hydrafacial", "laser"],
       therapistSlugs: [],
-      image: "/images/medspa-consult.webp",
-      imageAlt: "Provider reviewing a filler treatment plan during consultation",
+      image: "/images/draft/round4/drop.webp",
+      imageAlt: "A giant drop of clear gel on a mint floor",
       bookingServiceId: "dermal-fillers",
       medspa: {
         risks: [
@@ -249,8 +242,8 @@ export const medspaExampleConfig: ClientConfig = {
       ],
       related: ["laser", "botox", "dermal-fillers"],
       therapistSlugs: [],
-      image: "/images/medspa-hero.webp",
-      imageAlt: "Hydrating facial treatment in a bright clinic room",
+      image: "/images/draft/round4/splash.webp",
+      imageAlt: "A crown of clear water rising from a mint basin",
       bookingServiceId: "hydrafacial",
       medspa: {
         risks: ["Temporary redness or sensitivity can occur."],
@@ -298,8 +291,8 @@ export const medspaExampleConfig: ClientConfig = {
       ],
       related: ["hydrafacial", "botox", "dermal-fillers"],
       therapistSlugs: [],
-      image: "/images/medspa-hands.webp",
-      imageAlt: "Close-up of a facial treatment used to represent laser skin care",
+      image: "/images/draft/round4/beam.webp",
+      imageAlt: "A thin line of coral light reaching a mint sphere",
       bookingServiceId: "laser",
       medspa: {
         risks: ["Redness, swelling, or pigment change can occur."],
