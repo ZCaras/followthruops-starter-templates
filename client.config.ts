@@ -7,7 +7,7 @@ import type { ClientConfig } from "./src/lib/types";
  * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const clientConfig: ClientConfig = {
-  look: "oura",
+  look: "color",
   previewLooks: true,
   offers: [
     {

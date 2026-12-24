@@ -41,7 +41,7 @@ One word in the config changes the look. Content does not move.
 
 If two clients in the same town would end up on the same look and a similar color, change the look on the second one.
 
-Why `color` and not `oura`: we built the same studio page in all four looks at 390 and 1280 px. Oura needs a great photo and then darkens most of it, and every studio comes out in the same cream and black. `color` keeps the photo bright and changes with each logo. This is a design judgment. No owner has seen them side by side yet, so track which mockups get a yes.
+Why `color` and not `oura`: we built the same studio page in all four looks at 390 and 1280 px. Oura needs a great photo and then darkens most of it, and every studio comes out in the same cream and black. `color` keeps the photo bright and changes with each logo. Zac chose `color` as the default. No studio owner has seen them side by side yet, so track which mockups get a yes.
 
 For a med spa, start from `medspa.example.config.ts` and use `/services/<slug>/` paths. Risk and exam blocks show on each treatment page.
 

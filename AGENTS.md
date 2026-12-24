@@ -23,7 +23,7 @@ One structure, several looks. `look` in `client.config.ts` picks the composition
 - Add or change a look in `looks.ts` and `looks.css` only. Do not style a look inside a component.
 - Use color roles (`--ground`, `--ink`, `--field`, `--pop`...), never raw hex, outside `looks.ts`.
 - `/looks/<id>/` shows the same page in every look while `previewLooks` is on. Turn it off before launch.
-- The demos ship on `oura`.
+- Default: `color`. Zac chose it for sales mockups on 2026-12-23.
 
 Mobile-first in every look. Reject generic AI-looking layouts: purple gradients, glassmorphism, stock spa cliches (stones, orchids, bamboo, towel stacks as the hero), script body/button fonts, auto-rotating hero carousels, and vague CTAs such as "Click Here" or "Learn More".
 

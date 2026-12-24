@@ -42,8 +42,8 @@ Schema (`@graph` JSON-LD), `robots.txt`, `sitemap.xml`, and `/llms.txt` are gene
 
 | Preset | Design | Pricing | Schema |
 |---|---|---|---|
-| `massage` (active) | Any look. The demo ships on `oura` | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
-| `medspa` (example) | Any look. The demo ships on `oura` | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
+| `massage` (active) | Any look. The demo ships on `color` | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
+| `medspa` (example) | Any look. The demo ships on `color` | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
 
 Reusable med spa components:
 
