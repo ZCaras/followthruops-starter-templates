@@ -1,0 +1,71 @@
+---
+/** Every look side by side at phone size. Internal: noindex, off before launch. */
+import { config } from "../../lib/config";
+import { looks } from "../../lib/looks";
+
+const show = config.previewLooks;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Compare looks</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font: 16px/1.5 system-ui, sans-serif;
+        background: #fff;
+        color: #1c1c1c;
+      }
+      main {
+        display: flex;
+        gap: 24px;
+        overflow-x: auto;
+        padding-bottom: 24px;
+      }
+      section {
+        flex: 0 0 390px;
+      }
+      h2 {
+        margin: 0;
+      }
+      p {
+        min-height: 4.5em;
+        margin: 4px 0 12px;
+      }
+      a {
+        display: inline-block;
+        padding: 12px 0;
+        color: inherit;
+      }
+      iframe {
+        width: 390px;
+        height: 844px;
+        border: 1px solid #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Compare looks</h1>
+    <main>
+      {
+        show ? (
+          Object.values(looks).map((look) => (
+            <section>
+              <h2>{look.name}</h2>
+              <p>{look.useWhen}</p>
+              <iframe src={`/looks/${look.id}/`} title={`${look.name} on a phone`} loading="lazy" />
+              <a href={`/looks/${look.id}/`}>Open {look.name}</a>
+            </section>
+          ))
+        ) : (
+          <p>Previews are off. Set previewLooks to true to compare looks.</p>
+        )
+      }
+    </main>
+  </body>
+</html>

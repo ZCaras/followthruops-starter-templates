@@ -7,6 +7,39 @@ import type { ClientConfig } from "./src/lib/types";
  * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const clientConfig: ClientConfig = {
+  look: "oura",
+  previewLooks: true,
+  offers: [
+    {
+      slug: "first-visit",
+      title: "Find the right massage | Atelier Massage Studio",
+      description: "Tell the studio what feels tight and get help choosing your first massage.",
+      h1: "Not sure which massage to book?",
+      subhead: "Tell us what feels tight. We will help you pick the right session.",
+      ctaLabel: "Help me choose",
+      image: "/images/massage-hands.webp",
+      imageAlt: "Close-up of hands resting on a linen-covered treatment table in warm daylight",
+      imageWidth: 1400,
+      imageHeight: 1050,
+      included: [
+        "Help choosing between deep tissue, Swedish, prenatal and sports massage",
+        "A 60 or 90 minute session, your choice",
+        "A short check-in before any table work starts",
+      ],
+      steps: [
+        { title: "Send the form", body: "Your name, your number and what feels tight." },
+        { title: "Hear back from the studio", body: "We suggest a session that fits." },
+        { title: "Pick your time", body: "Book it, or ask us anything first." },
+      ],
+      faqs: [
+        { question: "Do I have to book?", answer: "No. Ask your question first and decide after." },
+        { question: "How long is a session?", answer: "The menu lists 60-minute and 90-minute options." },
+      ],
+      formTitle: "What feels tight?",
+      formAction: "",
+      thanks: "Thanks. On a real site, this goes to the studio.",
+    },
+  ],
   vertical: "massage",
   siteUrl: "https://followthruops-starter-templates.vercel.app",
   locale: "en-US",
@@ -39,19 +72,8 @@ export const clientConfig: ClientConfig = {
     logoPath: "/favicon.svg",
     imagePath: "/images/hero-treatment.webp",
   },
-  brand: {
-    ground: "#f7f1e8",
-    card: "#fefaef",
-    border: "#e3dcd0",
-    ink: "#222428",
-    body: "#4a4741",
-    accent: "#222428",
-    accentHover: "#3a3c40",
-    onAccent: "#ffffff",
-    chip: "#efe6d8",
-    displayFont: '"Instrument Serif", Georgia, serif',
-    bodyFont: '"Inter", system-ui, sans-serif',
-  },
+  // Add the client's logo color here: { color: "#4b2340" }. Empty keeps the look's own colors.
+  brand: {},
   nav: [
     { label: "Services", href: "/services/" },
     { label: "Approach", href: "/#approach" },

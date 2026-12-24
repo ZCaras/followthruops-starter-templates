@@ -7,6 +7,8 @@ import type { ClientConfig } from "./src/lib/types";
  * Leave unpublished fields empty; visitor pages hide empty slots.
  */
 export const medspaExampleConfig: ClientConfig = {
+  look: "oura",
+  previewLooks: true,
   vertical: "medspa",
   siteUrl: "https://followthruops-starter-templates.vercel.app",
   locale: "en-US",
@@ -39,20 +41,8 @@ export const medspaExampleConfig: ClientConfig = {
     logoPath: "/favicon.svg",
     imagePath: "/images/medspa-consult.webp",
   },
-  brand: {
-    ground: "#f7f1e8",
-    card: "#fefaef",
-    border: "#e3dcd0",
-    ink: "#222428",
-    body: "#4a4741",
-    accent: "#222428",
-    accentHover: "#3a3c40",
-    onAccent: "#ffffff",
-    chip: "#efe6d8",
-    band: "#efe6d8",
-    displayFont: '"Instrument Serif", Georgia, serif',
-    bodyFont: '"Inter", system-ui, sans-serif',
-  },
+  // Add the client's logo color here: { color: "#4b2340" }. Empty keeps the look's own colors.
+  brand: {},
   nav: [
     { label: "Treatments", href: "/examples/medspa/#treatments" },
     { label: "Consult", href: "/examples/medspa/#approach" },
@@ -68,6 +58,7 @@ export const medspaExampleConfig: ClientConfig = {
     imageWidth: 1600,
     imageHeight: 900,
   },
+  menuTitle: "Botox, fillers, HydraFacial, and laser",
   proofChips: [],
   approach: {
     kicker: "Clinic approach",

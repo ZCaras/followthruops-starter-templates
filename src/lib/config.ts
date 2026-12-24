@@ -112,3 +112,13 @@ export function hasReviews(site: ClientConfig = config): boolean {
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
+
+/** False for a service with no published durations or prices, so empty tables stay hidden. */
+export function hasMenuRows(service: ServiceContent): boolean {
+  return service.prices.length > 0;
+}
+
+/** The bundled med spa demo lives under /examples/medspa/. A real client never does. */
+export function isExampleSite(site: ClientConfig): boolean {
+  return Boolean(site.services[0]?.path.startsWith("/examples/"));
+}

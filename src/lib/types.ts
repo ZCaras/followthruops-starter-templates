@@ -10,9 +10,20 @@ export interface BrandTokens {
   accentHover: string;
   onAccent: string;
   chip: string;
-  band?: string;
+  band: string;
+  /** Large solid color areas, and the text and button that sit on them. */
+  field: string;
+  onField: string;
+  pop: string;
+  onPop: string;
   displayFont: string;
   bodyFont: string;
+}
+
+/** Client brand: usually just `color`. Any single token can be overridden. */
+export interface BrandInput extends Partial<BrandTokens> {
+  /** Main color from the client's logo, as #rrggbb. */
+  color?: string;
 }
 
 export interface PostalAddress {
@@ -73,6 +84,8 @@ export interface ServiceContent {
   image?: string;
   imageAlt?: string;
   bookingServiceId: string;
+  /** Deep link to this service in the client's booking system. */
+  bookingUrl?: string;
   notes?: string[];
   medspa?: {
     risks: string[];
@@ -157,7 +170,40 @@ export interface MedicalDirector {
   slug: string;
 }
 
+export type LookId = "color" | "oura" | "desk" | "photo";
+
+/** One landing page for one ad or campaign. The page and the ad must make the same promise. */
+export interface OfferContent {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  subhead: string;
+  ctaLabel: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** What the visitor gets. Published facts only. */
+  included: string[];
+  steps: { title: string; body: string }[];
+  faqs: FaqItem[];
+  formTitle: string;
+  /** Where the lead goes (HTTPS form endpoint). Empty is allowed only on the starter demo. */
+  formAction: string;
+  thanks: string;
+  /** Show the two optional text-message consent boxes. Needs `legal` links. */
+  smsConsent?: boolean;
+}
+
 export interface ClientConfig {
+  /** Page style. See src/lib/looks.ts. */
+  look: LookId;
+  /** Build /looks/<id>/ so the owner can compare styles. Turn off before launch. */
+  previewLooks?: boolean;
+  offers?: OfferContent[];
+  /** Both links are needed before the text-message consent boxes can show. */
+  legal?: { privacyHref: string; termsHref: string };
   vertical: Vertical;
   siteUrl: string;
   locale: string;
@@ -184,7 +230,7 @@ export interface ClientConfig {
     logoPath: string;
     imagePath: string;
   };
-  brand: BrandTokens;
+  brand: BrandInput;
   nav: NavItem[];
   hero: {
     h1: string;
@@ -196,6 +242,8 @@ export interface ClientConfig {
     imageHeight: number;
   };
   proofChips: string[];
+  /** Heading above the service list. Falls back to a plain default. */
+  menuTitle?: string;
   approach?: ApproachContent;
   membership?: MembershipContent;
   homepageCapsule?: string;

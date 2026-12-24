@@ -1,4 +1,4 @@
-import { absoluteUrl, config, getAllBookableServices, getService, getTeamMember } from "./config";
+import { absoluteUrl, config, getAllBookableServices, getService, getTeamMember, isExampleSite } from "./config";
 import type { ClientConfig, FaqItem, ServiceContent, TeamMember } from "./types";
 
 type GraphNode = Record<string, unknown>;
@@ -25,12 +25,12 @@ function siteOf(input?: SchemaPageInput | ClientConfig): ClientConfig {
 
 function orgId(site: ClientConfig) {
   const base = site.siteUrl.replace(/\/$/, "");
-  return site.vertical === "medspa" ? `${base}/examples/medspa/#organization` : `${base}/#organization`;
+  return isExampleSite(site) ? `${base}/examples/medspa/#organization` : `${base}/#organization`;
 }
 
 function websiteId(site: ClientConfig) {
   const base = site.siteUrl.replace(/\/$/, "");
-  return site.vertical === "medspa" ? `${base}/examples/medspa/#website` : `${base}/#website`;
+  return isExampleSite(site) ? `${base}/examples/medspa/#website` : `${base}/#website`;
 }
 
 function serviceId(site: ClientConfig, service: ServiceContent) {
@@ -145,7 +145,7 @@ function organizationNode(site: ClientConfig): GraphNode {
 
   node.potentialAction = {
     "@type": "ReserveAction",
-    target: absoluteUrl(site.vertical === "medspa" ? "/examples/medspa/" : "/book/", site),
+    target: absoluteUrl(isExampleSite(site) ? "/examples/medspa/" : "/book/", site),
     name: site.ctaLabel,
   };
 

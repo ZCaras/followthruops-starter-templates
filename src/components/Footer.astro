@@ -5,6 +5,7 @@ import {
   hasPublishedHours,
   hasPublishedNap,
   hasPublishedPolicies,
+  isExampleSite,
   napLine,
 } from "../lib/config";
 import type { ClientConfig } from "../lib/types";
@@ -52,9 +53,9 @@ const showMeta =
         <a href={service.path}>{service.name}</a>
       ))
     }
-    {site.vertical !== "medspa" && site.team.length > 0 && <a href="/team/">Team</a>}
-    {site.vertical !== "medspa" && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
-    {site.vertical !== "medspa" && <a href="/privacy/">Privacy</a>}
-    {site.vertical !== "medspa" && <a href="/contact/">Contact</a>}
+    {!isExampleSite(site) && site.team.length > 0 && <a href="/team/">Team</a>}
+    {!isExampleSite(site) && hasPublishedPolicies(site) && <a href="/policies/">Policies</a>}
+    {!isExampleSite(site) && <a href="/privacy/">Privacy</a>}
+    {!isExampleSite(site) && <a href="/contact/">Contact</a>}
   </div>
 </footer>

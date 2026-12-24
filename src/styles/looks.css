@@ -1,0 +1,775 @@
+/* Composition per look. Same HTML, same section order, different page.
+   "oura" is the base in global.css and needs no rules here. */
+
+/* Shared by the three non-Oura looks: no labels above headings, no italics. */
+html:is([data-look="color"], [data-look="desk"], [data-look="photo"]) {
+  .section-head .label,
+  .approach-copy .label,
+  .closing-panel .label,
+  .svc .cat {
+    display: none;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+  }
+
+  .hero h1 .l1,
+  .hero h1 em {
+    display: inline;
+  }
+
+  .hero h1,
+  .section-head h2,
+  .approach-copy h2,
+  .closing-panel h2,
+  .page-section h1 {
+    text-wrap: balance;
+  }
+
+  .brand small {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+
+  .section-head {
+    display: block;
+  }
+
+  .closing-panel,
+  .closing-panel h2,
+  .closing-panel p {
+    color: var(--on-field);
+  }
+}
+
+/* ---------- Their color ---------- */
+html[data-look="color"] {
+  --radius: 0px;
+  --radius-btn: 6px;
+
+  h1,
+  h2,
+  h3,
+  .brand,
+  .footer-brand {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .site-header {
+    background: var(--field);
+    color: var(--on-field);
+  }
+
+  .site-header .brand,
+  .site-header .brand small,
+  .site-header .nav-desktop,
+  .site-header .menu-toggle {
+    color: var(--on-field);
+  }
+
+  .site-header .menu-toggle {
+    border-color: color-mix(in srgb, var(--on-field) 55%, transparent);
+    border-radius: var(--radius-btn);
+  }
+
+  .site-header .menu-toggle i,
+  .site-header .menu-toggle i::before,
+  .site-header .menu-toggle i::after {
+    background: var(--on-field);
+  }
+
+  .btn-primary,
+  .btn-dark,
+  .svc .btn-ghost {
+    background: var(--field);
+    border-color: var(--field);
+    color: var(--on-field);
+  }
+
+  .btn-primary:hover,
+  .btn-dark:hover,
+  .svc .btn-ghost:hover {
+    background: color-mix(in srgb, var(--field) 90%, var(--on-field));
+  }
+
+  .site-header .btn-primary,
+  .hero .btn-light,
+  .closing-panel .btn-light {
+    background: var(--pop);
+    color: var(--on-pop);
+  }
+
+  .site-header .btn-primary:hover,
+  .hero .btn-light:hover,
+  .closing-panel .btn-light:hover {
+    background: color-mix(in srgb, var(--pop) 92%, var(--on-pop));
+  }
+
+  .hero {
+    margin: 0;
+    border-radius: 0;
+    background: var(--field);
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero .scrim {
+    display: none;
+  }
+
+  .hero img {
+    position: static;
+    flex: 1;
+    min-height: 0;
+    object-position: 45% 40%;
+  }
+
+  .hero-copy {
+    position: static;
+    padding: 20px var(--gutter) 28px;
+    color: var(--on-field);
+  }
+
+  .hero h1 {
+    color: var(--on-field);
+    font-size: clamp(42px, 12.4vw, 60px);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+  }
+
+  .hero .sub {
+    color: var(--on-field);
+    font-size: 17px;
+  }
+
+  .section-head h2,
+  .approach-copy h2,
+  .page-section h1 {
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .svc {
+    border-top: 0;
+    margin: 0 calc(var(--gutter) * -1);
+  }
+
+  .svc li {
+    border-bottom: 0;
+    padding: 22px var(--gutter);
+  }
+
+  .svc li:nth-child(odd) {
+    background: var(--chip);
+  }
+
+  .closing-panel {
+    margin: 0;
+    background: var(--field);
+  }
+
+  .closing-panel h2 {
+    letter-spacing: -0.04em;
+  }
+
+  .approach-media {
+    aspect-ratio: 1;
+    margin: 0 calc(var(--gutter) * -1);
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      height: min(calc(100svh - var(--header-h)), 820px);
+    }
+
+    .hero-copy {
+      grid-area: 1 / 1;
+      align-self: end;
+      max-width: none;
+      padding: 0 48px 64px 40px;
+    }
+
+    .hero img {
+      grid-area: 1 / 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(72px, 7.4vw, 112px);
+      line-height: 0.9;
+    }
+
+    .hero .sub {
+      font-size: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 76px;
+    }
+
+    .svc {
+      margin: 0;
+    }
+
+    .svc li {
+      padding: 30px 28px;
+    }
+
+    .svc h3 {
+      font-size: 38px;
+    }
+
+    .approach-media {
+      margin: 0;
+      aspect-ratio: 1;
+    }
+
+    .approach-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+/* ---------- Front desk ---------- */
+html[data-look="desk"] {
+  --radius: 14px;
+  --radius-btn: 10px;
+
+  h1,
+  h2,
+  h3,
+  .brand,
+  .footer-brand {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .hero {
+    margin: 0;
+    padding: 0 var(--gutter);
+    border-radius: 0;
+    background: var(--ground);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+
+  .hero .scrim {
+    display: none;
+  }
+
+  .hero img {
+    position: static;
+    flex: 1;
+    min-height: 0;
+    border-radius: 18px;
+    object-position: 50% 40%;
+  }
+
+  .hero-copy {
+    position: static;
+    padding-top: 16px;
+    color: var(--body);
+  }
+
+  .hero h1 {
+    color: var(--ink);
+    font-size: clamp(36px, 10.4vw, 44px);
+    line-height: 1.04;
+  }
+
+  .hero .sub {
+    color: var(--body);
+    font-size: 17px;
+    margin-top: 12px;
+  }
+
+  .hero .btn-light {
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-top: 20px;
+  }
+
+  .hero .btn-light:hover {
+    background: var(--accent-hover);
+  }
+
+  #services,
+  #treatments {
+    margin-top: 72px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+    background: var(--band);
+  }
+
+  .section-head h2,
+  .approach-copy h2 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .svc {
+    border: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .svc li {
+    border: 0;
+    border-radius: 16px;
+    background: var(--card);
+    padding: 22px;
+  }
+
+  .svc h3 {
+    font-size: 24px;
+  }
+
+  .svc .btn-ghost {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .closing-panel {
+    margin: 0 var(--gutter);
+    border-radius: 18px;
+    background: var(--field);
+  }
+
+  .closing-panel h2 {
+    font-size: 40px;
+    line-height: 1.05;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 64px 0;
+      height: auto;
+      min-height: 0;
+    }
+
+    .hero-copy {
+      grid-area: 1 / 1;
+      padding: 0;
+    }
+
+    .hero img {
+      grid-area: 1 / 2;
+      height: min(600px, 66svh);
+    }
+
+    .hero h1 {
+      font-size: 64px;
+    }
+
+    #services,
+    #treatments {
+      max-width: none;
+      padding: 88px max(64px, calc((100vw - 1152px) / 2));
+    }
+
+    .section-head h2,
+    .approach-copy h2 {
+      font-size: 48px;
+    }
+
+    .svc {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .svc li {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 30px;
+    }
+
+    .svc h3 {
+      font-size: 28px;
+    }
+
+    .svc .meta {
+      flex-direction: row;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .closing-panel {
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 72px 64px;
+      align-items: center;
+    }
+
+    .closing-panel h2 {
+      font-size: 56px;
+    }
+  }
+}
+
+/* ---------- Photo first ---------- */
+html[data-look="photo"] {
+  --radius: 4px;
+  --radius-btn: 4px;
+
+  h1,
+  h2,
+  h3,
+  .brand,
+  .footer-brand {
+    letter-spacing: -0.015em;
+  }
+
+  .hero {
+    margin: 0;
+    border-radius: 0;
+    background: var(--field);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero .scrim {
+    display: none;
+  }
+
+  .hero img {
+    position: static;
+    flex: 1;
+    min-height: 0;
+    object-position: 45% 30%;
+  }
+
+  .hero-copy {
+    position: static;
+    padding: 26px var(--gutter) 28px;
+    color: var(--on-field);
+  }
+
+  .hero h1 {
+    color: var(--on-field);
+    font-size: clamp(32px, 9.2vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .hero .sub {
+    color: var(--on-field);
+    margin-top: 12px;
+  }
+
+  .hero .btn {
+    margin-top: 20px;
+  }
+
+  .section-head h2,
+  .approach-copy h2 {
+    font-size: 34px;
+    line-height: 1.12;
+  }
+
+  .svc h3 {
+    font-size: 25px;
+  }
+
+  .svc .btn-ghost {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  #approach {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .approach-media {
+    border-radius: 0;
+    aspect-ratio: 5 / 4;
+  }
+
+  .approach-copy {
+    padding: 0 var(--gutter);
+  }
+
+  .closing-panel {
+    margin: 0;
+    border-radius: 0;
+    background: var(--field);
+  }
+
+  .closing-panel h2 {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      display: block;
+      height: min(calc(100svh - var(--header-h)), 860px);
+    }
+
+    .hero img {
+      position: absolute;
+      object-position: 50% 35%;
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      max-width: 600px;
+      padding: 48px 56px 52px 64px;
+      background: var(--field);
+    }
+
+    .hero h1 {
+      font-size: 54px;
+    }
+
+    #services,
+    #treatments {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 72px;
+    }
+
+    .section-head h2 {
+      font-size: 46px;
+      position: sticky;
+      top: 120px;
+    }
+
+    .svc {
+      border-top: 0;
+    }
+
+    .svc li {
+      grid-template-columns: 1fr auto;
+      gap: 8px 40px;
+      padding: 28px 0;
+    }
+
+    .svc li:first-child {
+      padding-top: 0;
+    }
+
+    .svc p {
+      grid-area: 2 / 1;
+    }
+
+    .svc .meta {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+
+    .svc h3 {
+      font-size: 30px;
+    }
+
+    #approach {
+      max-width: none;
+    }
+
+    .approach-grid {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      background: var(--band);
+    }
+
+    .approach-media {
+      aspect-ratio: auto;
+      min-height: 620px;
+    }
+
+    .approach-copy {
+      padding: 72px 64px;
+      align-self: center;
+    }
+
+    .approach-copy h2 {
+      font-size: 46px;
+    }
+
+    .closing-panel h2 {
+      font-size: 60px;
+    }
+  }
+}
+
+/* ---------- Ad landing page, every look ---------- */
+.offer-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  padding-right: 8px;
+}
+
+.offer-grid,
+.offer-steps {
+  display: grid;
+  gap: 32px;
+}
+
+.offer-list {
+  margin: 20px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 18px;
+}
+
+.offer-list li + li {
+  margin-top: 10px;
+}
+
+body:has(.offer-top) {
+  padding-bottom: 0;
+}
+
+.offer-top ~ .section > h2 {
+  margin-bottom: 20px;
+}
+
+.offer-grid form h2 {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.offer-grid .field input {
+  width: 100%;
+  min-width: 0;
+  border-color: var(--body);
+}
+
+.offer-consent {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 14px;
+}
+
+.offer-consent label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+}
+
+.offer-consent a {
+  text-decoration: underline;
+}
+
+.offer-status {
+  margin: 12px 0 0;
+  color: var(--ink);
+}
+
+.offer-status:empty {
+  display: none;
+}
+
+.offer-steps {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.offer-steps li {
+  counter-increment: step;
+}
+
+.offer-steps h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.offer-steps h3::before {
+  content: counter(step) ". ";
+}
+
+.offer-foot {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.offer-foot p {
+  margin: 0;
+}
+
+.offer-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+
+@media (min-width: 900px) {
+  .offer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .offer-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Tap areas for text links, every look ---------- */
+.breadcrumbs a,
+.link-list a,
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+}
+
+.link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.link-list a,
+.text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.choice {
+  display: flex;
+  align-items: center;
+}
+
+.page-section .callout {
+  margin-top: 32px;
+}
+
+.page-section .callout h2 {
+  margin-top: 0;
+}

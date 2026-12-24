@@ -1,15 +1,16 @@
 import type { APIRoute } from "astro";
-import { absoluteUrl, config } from "../lib/config";
+import { absoluteUrl, config, getAllBookableServices, hasMenuRows, hasPublishedPolicies } from "../lib/config";
 
 const paths = [
   "/",
   "/services/",
   ...config.services.map((service) => service.path),
   ...(config.doula ? [config.doula.path] : []),
-  "/pricing/",
-  "/team/",
+  ...(getAllBookableServices().some(hasMenuRows) ? ["/pricing/"] : []),
+  // Empty pages stay out of search.
+  ...(config.team.length ? ["/team/"] : []),
   ...config.team.map((member) => `/team/${member.slug}/`),
-  "/policies/",
+  ...(hasPublishedPolicies() ? ["/policies/"] : []),
   "/contact/",
   "/book/",
   "/privacy/",
