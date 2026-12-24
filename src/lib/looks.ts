@@ -149,3 +149,8 @@ export function lookStyle(site: ClientConfig): string {
     .map(([name, value]) => `--${name}:${value}`)
     .join(";");
 }
+
+/** Where the tall hero photo is used: phones, plus every width in `color`, whose hero photo fills a narrow half. */
+export function tallHeroMedia(site: Pick<ClientConfig, "look">): string {
+  return site.look === "color" ? "all" : "(max-width: 899px)";
+}

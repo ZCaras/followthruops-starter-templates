@@ -10,6 +10,7 @@ import {
   hasReviews,
   napLine,
 } from "../lib/config";
+import { tallHeroMedia } from "../lib/looks";
 import type { ClientConfig } from "../lib/types";
 
 interface Props {
@@ -47,14 +48,17 @@ const menuTitle =
   }}
 >
   <section class="hero">
-    <img
-      src={site.hero.image}
-      alt={site.hero.imageAlt}
-      width={site.hero.imageWidth}
-      height={site.hero.imageHeight}
-      fetchpriority="high"
-      decoding="async"
-    />
+    <picture>
+      {site.hero.imageTall && <source srcset={site.hero.imageTall} media={tallHeroMedia(site)} />}
+      <img
+        src={site.hero.image}
+        alt={site.hero.imageAlt}
+        width={site.hero.imageWidth}
+        height={site.hero.imageHeight}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <div class="scrim"></div>
     <div class="hero-copy">
       <h1>

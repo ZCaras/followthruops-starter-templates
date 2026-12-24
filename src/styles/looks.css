@@ -124,7 +124,7 @@ html[data-look="color"] {
     position: static;
     flex: 1;
     min-height: 0;
-    object-position: 45% 40%;
+    object-position: 45% 62%;
   }
 
   .hero-copy {
@@ -454,7 +454,7 @@ html[data-look="photo"] {
     position: static;
     flex: 1;
     min-height: 0;
-    object-position: 45% 30%;
+    object-position: 45% 62%;
   }
 
   .hero-copy {

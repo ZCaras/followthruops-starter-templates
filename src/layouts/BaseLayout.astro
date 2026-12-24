@@ -6,7 +6,7 @@ import Footer from "../components/Footer.astro";
 import StickyBar from "../components/StickyBar.astro";
 import BookingModal from "../components/BookingModal.astro";
 import { absoluteUrl, config } from "../lib/config";
-import { brandTokens, lookFor, lookStyle } from "../lib/looks";
+import { brandTokens, lookFor, lookStyle, tallHeroMedia } from "../lib/looks";
 import { jsonLd, type SchemaPageInput } from "../lib/schema";
 import type { ClientConfig } from "../lib/types";
 
@@ -56,7 +56,20 @@ const canonical = absoluteUrl(path, site);
     ))}
     {
       preloadHero && (
-        <link rel="preload" href={site.hero.image} as="image" type="image/webp" fetchpriority="high" />
+        <>
+          {site.hero.imageTall && (
+            <link rel="preload" href={site.hero.imageTall} as="image" media={tallHeroMedia(site)} fetchpriority="high" />
+          )}
+          {!(site.hero.imageTall && tallHeroMedia(site) === "all") && (
+            <link
+              rel="preload"
+              href={site.hero.image}
+              as="image"
+              media={site.hero.imageTall ? `not all and ${tallHeroMedia(site)}` : undefined}
+              fetchpriority="high"
+            />
+          )}
+        </>
       )
     }
     <script type="application/ld+json" set:html={jsonLd({ ...schema, site })} />

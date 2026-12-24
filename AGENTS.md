@@ -102,7 +102,7 @@ Active config is selected in `src/lib/config.ts` (`export const config = clientC
 - `business`: `name`, `legalName`, `tagline`, `description`, `phoneDisplay`, `phoneTel`, `email`, `address` (`streetAddress`, `addressLocality`, `addressRegion`, `postalCode`, `addressCountry`, optional `landmark`), optional `geo` (`latitude`, `longitude`), `hours[]` (`days`, `opens`, `closes`, `label`), `hoursNote`, `priceRange`, `areaServed[]`, `sameAs[]`, `logoPath`, `imagePath`
 - `brand`: tokens listed in section 2
 - `nav[]`: `label`, `href`
-- `hero`: `h1`, optional `h1Italic`, `subhead`, `image`, `imageAlt`, `imageWidth`, `imageHeight`
+- `hero`: `h1`, optional `h1Italic`, `subhead`, `image`, `imageAlt`, `imageWidth`, `imageHeight`, optional `imageTall` (2:3, for phones and the `color` look)
 - `proofChips[]`
 - optional `approach`, `membership`, `homepageCapsule`, `consultationSteps`, `doula`, `medicalDirector`
 - `services[]`: `slug`, `path`, `name`, `shortName`, optional `navLabel`/`category`, `h1`, `title`, `description`, `capsule`, `summary`, `whoFor[]`, `whoNotFor[]`, `steps[]`, `prices[]` (`label`, optional `durationMinutes`, `price` as `number | null`, optional notes/packages), `faqs[]`, `related[]`, `therapistSlugs[]`, optional `image`/`imageAlt`, `bookingServiceId`, optional `notes`, optional `medspa` (`risks`, `contraindications`, `goodFaithExam`, `citations`, `lastReviewed`, `reviewedBySlug`)

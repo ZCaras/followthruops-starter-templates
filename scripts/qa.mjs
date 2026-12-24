@@ -90,7 +90,7 @@ async function checkClientSite(home, sitemapPaths) {
     const { text } = await fetchText(path);
     if (/Atelier|Lumen Aesthetics/.test(text)) fail(`${path} still names the demo studio`);
     for (const phrase of demoCopy) if (text.includes(phrase)) fail(`${path} still has demo copy: "${phrase}"`);
-    const photo = text.match(/<img[^>]+src="\/images\/(?:hero-treatment|massage-hands|medspa-\w+|nfr-movement|studio-room)\.\w+"/);
+    const photo = text.match(/<(?:img|source)[^>]+(?:src|srcset)="\/images\/(?:draft\/[\w-]+|hero-treatment|massage-hands|medspa-\w+|nfr-movement|studio-room)\.\w+"/);
     if (photo) report(`${path} still shows a starter stock photo`);
     if (home.includes('data-vertical="medspa"')) {
       if (/<h1[^>]*>[^<]*massage/i.test(text)) fail(`${path} has a massage headline on a med spa site`);
@@ -175,7 +175,7 @@ async function main() {
   }
 
   // Everything below checks the bundled demo content only.
-  if (!home.text.includes("/images/massage-hands.webp")) {
+  if (!home.text.includes("/images/draft/massage-room.webp")) {
     fail("homepage approach section missing studio photo");
   }
   if (home.text.includes("Confirmed at booking")) fail("homepage still shows confirmed-at-booking filler");
@@ -185,10 +185,10 @@ async function main() {
   if (medspa.text.includes("4.9") || medspa.text.includes("119 Google")) {
     fail("med spa demo cites massage studio proof");
   }
-  if (!medspa.text.includes("/images/medspa-consult.webp")) {
+  if (!medspa.text.includes("/images/draft/medspa-hero.webp")) {
     fail("med spa hero missing consultation photo");
   }
-  if (!medspa.text.includes("/images/medspa-hero.webp")) {
+  if (!medspa.text.includes("/images/draft/medspa-detail-close.webp")) {
     fail("med spa approach section missing clinic photo");
   }
   const massageFooter = home.text.split("<footer")[1] ?? "";

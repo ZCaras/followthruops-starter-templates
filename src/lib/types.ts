@@ -240,6 +240,8 @@ export interface ClientConfig {
     imageAlt: string;
     imageWidth: number;
     imageHeight: number;
+    /** Tall (2:3) version of the hero photo for phones and for looks that show it in a narrow half. */
+    imageTall?: string;
   };
   proofChips: string[];
   /** Heading above the service list. Falls back to a plain default. */

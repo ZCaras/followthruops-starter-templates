@@ -370,6 +370,10 @@ p {
   background: #6b665d;
 }
 
+.hero picture {
+  display: contents;
+}
+
 .hero img {
   position: absolute;
   inset: 0;
