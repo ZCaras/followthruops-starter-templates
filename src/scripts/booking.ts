@@ -267,3 +267,26 @@ export function initBookingModal(): void {
     openBooking(document.querySelector("[data-book]"));
   }
 }
+
+/**
+ * Real clients: "Book" on a named service goes straight to that service in the
+ * client's booking system. Every other Book button opens the short picker.
+ */
+export function initLiveBooking(): void {
+  const dialog = document.getElementById("booking-live");
+  if (!(dialog instanceof HTMLDialogElement)) return;
+  document.querySelectorAll<HTMLElement>("[data-book]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.service;
+      const link = id && dialog.querySelector<HTMLAnchorElement>(`[data-live-service="${CSS.escape(id)}"]`);
+      if (link) {
+        link.click();
+        return;
+      }
+      document.body.classList.add("booking-open");
+      dialog.showModal();
+    });
+  });
+  dialog.querySelector("[data-live-close]")?.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => document.body.classList.remove("booking-open"));
+}

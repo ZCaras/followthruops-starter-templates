@@ -1,16 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { config, hasPublishedNap, hasPublishedText, napLine } from "../lib/config";
+import { config, getAllBookableServices, hasPublishedNap, hasPublishedText, napLine } from "../lib/config";
+
+const live = config.booking.provider !== "demo";
+const { phoneTel, phoneDisplay, name } = config.business;
+const description = `Book a visit at ${name}.`;
 ---
 
 <BaseLayout
-  title={`Book a visit | ${config.business.name}`}
-  description="Book a massage visit at Atelier Massage Studio."
+  title={`Book a visit | ${name}`}
+  description={description}
   path="/book/"
   schema={{
     path: "/book/",
-    title: `Book a visit | ${config.business.name}`,
-    description: "Book a massage visit.",
+    title: `Book a visit | ${name}`,
+    description,
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Book", path: "/book/" },
@@ -20,16 +24,31 @@ import { config, hasPublishedNap, hasPublishedText, napLine } from "../lib/confi
   <section class="page-section">
     <div class="wrap">
       <h1>Book a visit</h1>
-      <p class="lede">
-        Choose a service, pick a time, and add your details.
-      </p>
-      <div class="card">
-        <p><strong>{config.business.name}</strong></p>
-        {hasPublishedNap() && <p>{napLine()}</p>}
-        {config.business.phoneDisplay && <p>Call or Text: {config.business.phoneDisplay}</p>}
-        {hasPublishedText(config.policies.cancellationSummary) && <p>{config.policies.cancellationSummary}</p>}
-        <button class="btn btn-primary" type="button" data-book>{config.ctaLabel}</button>
+      <p class="lede">Choose a {config.vertical === "medspa" ? "treatment" : "service"} to see open times.</p>
+      <div class="choice-grid">
+        {
+          getAllBookableServices().map((service) =>
+            live ? (
+              <a class="choice" href={service.bookingUrl ?? config.booking.providerUrl} target="_blank" rel="noopener">
+                {service.name}
+              </a>
+            ) : (
+              <button class="choice" type="button" data-book data-service={service.bookingServiceId}>
+                {service.name}
+              </button>
+            ),
+          )
+        }
       </div>
+      {
+        phoneTel && (
+          <p style="margin-top:24px;">
+            Not sure? Call <a class="text-link" href={`tel:${phoneTel}`}>{phoneDisplay}</a>.
+          </p>
+        )
+      }
+      {hasPublishedNap() && <p>{napLine()}</p>}
+      {hasPublishedText(config.policies.cancellationSummary) && <p>{config.policies.cancellationSummary}</p>}
     </div>
   </section>
 </BaseLayout>

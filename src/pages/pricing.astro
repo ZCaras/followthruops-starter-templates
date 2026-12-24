@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PricingTable from "../components/PricingTable.astro";
-import { config, getAllBookableServices, hasAnyPublishedPrice, hasPublishedText } from "../lib/config";
+import { config, getAllBookableServices, hasAnyPublishedPrice, hasMenuRows, hasPublishedText } from "../lib/config";
 
-const services = getAllBookableServices();
+const services = getAllBookableServices().filter(hasMenuRows);
+const menuName = config.vertical === "medspa" ? "Treatment" : "Massage";
 const showPrices = services.some((service) => hasAnyPublishedPrice(service.prices));
 ---
 
@@ -11,14 +12,15 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
   title={`Pricing | ${config.business.name}`}
   description={
     showPrices
-      ? "Massage durations and published prices."
-      : "Massage session durations for each service."
+      ? `${menuName} durations and published prices.`
+      : `${menuName} durations for each service.`
   }
   path="/pricing/"
+  noindex={services.length === 0}
   schema={{
     path: "/pricing/",
     title: `Pricing | ${config.business.name}`,
-    description: "Massage durations and published prices.",
+    description: `${menuName} durations and published prices.`,
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: "Pricing", path: "/pricing/" },
@@ -28,11 +30,13 @@ const showPrices = services.some((service) => hasAnyPublishedPrice(service.price
 >
   <section class="page-section">
     <div class="wrap">
-      <h1>{showPrices ? "Pricing" : "Session durations"}</h1>
+      <h1>{showPrices || services.length === 0 ? "Pricing" : "Session durations"}</h1>
       <p class="lede">
-        {showPrices
-          ? "Durations and published prices are listed for each service."
-          : "Durations are listed for each service."}
+        {services.length === 0
+          ? "Ask us about pricing when you book."
+          : showPrices
+            ? "Durations and published prices are listed for each service."
+            : "Durations are listed for each service."}
       </p>
       {
         services.map((service) => (

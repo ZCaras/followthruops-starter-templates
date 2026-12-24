@@ -4,6 +4,21 @@ Config-driven Astro + Tailwind static site for future massage studio and med spa
 
 BodyPoint’s own website is a separate project and is not this template.
 
+Start with the [playbook](./docs/PLAYBOOK.md), [brand sheet](./docs/BRAND-SHEET.md) and [launch checklist](./docs/LAUNCH-CHECKLIST.md).
+
+## Looks
+
+The same page comes in four looks: `color`, `oura`, `desk` and `photo`. Compare them at `/looks/<id>/` and `/looks/medspa-<id>/`, then set `look` in the config. Set `brand.color` to the client's logo color and the palette follows.
+
+## Move a page into a client's own tool
+
+```bash
+npm run build
+BOOKING_URL=https://... npm run handoff -- offer/first-visit
+```
+
+This writes a paste block and a build sheet to `handoff/`.
+
 ## Spin up a new client site
 
 1. Copy this repo.
@@ -27,8 +42,8 @@ Schema (`@graph` JSON-LD), `robots.txt`, `sitemap.xml`, and `/llms.txt` are gene
 
 | Preset | Design | Pricing | Schema |
 |---|---|---|---|
-| `massage` (active) | Shared Oura canvas: cream ground, Instrument Serif headlines, Inter body, dark pill Book buttons | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
-| `medspa` (example) | Same shared Oura canvas, type, buttons, and components as the massage demo | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
+| `massage` (active) | Any look. The demo ships on `color` | Duration menu; prices only when published | `LocalBusiness` + `DaySpa` + `Service` + `FAQPage` |
+| `medspa` (example) | Any look. The demo ships on `color` | Prices only when published | `LocalBusiness` + `MedicalBusiness` + `Service` + `FAQPage` |
 
 Reusable med spa components:
 
@@ -38,7 +53,7 @@ Reusable med spa components:
 - `BeforeAfterDisclaimer.astro`
 - `MedspaPricingTable.astro`
 
-Preview the med spa demo at `/examples/medspa/` (noindex, excluded from the sitemap).
+Preview the med spa demo at `/examples/medspa/`, and four homepage ideas at `/examples/body/`, `/examples/escape/`, `/examples/shop/` and `/examples/knot-room/` (all noindex, excluded from the sitemap).
 
 ## Demo rules
 

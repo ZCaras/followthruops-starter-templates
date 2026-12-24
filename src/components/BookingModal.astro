@@ -7,6 +7,12 @@ interface Props {
 }
 
 const site = Astro.props.site ?? config;
+// Only the starter demo and mockups use the preview scheduler. A real client gets
+// a short service picker that opens their own booking system.
+const live = site.booking.provider !== "demo";
+if (live && !/^https:\/\//.test(site.booking.providerUrl)) {
+  throw new Error("booking.providerUrl must be the client's real https booking link when provider is not \"demo\".");
+}
 
 const services = getAllBookableServices(site).map((service) => ({
   id: service.bookingServiceId,
@@ -43,6 +49,31 @@ const confirmNote = showPrices && showDurations
       : "Your selection is shown before you confirm.";
 ---
 
+{
+  live && (
+    <dialog class="booking-dialog" id="booking-live" aria-labelledby="booking-live-title">
+      <div class="dialog-head">
+        <h2 id="booking-live-title">{site.booking.modalTitle}</h2>
+        <button class="icon-btn" type="button" data-live-close aria-label="Close booking">✕</button>
+      </div>
+      <div class="dialog-body choice-grid">
+        {bookable.map((service) => (
+          <a class="choice" data-live-service={service.bookingServiceId} href={service.bookingUrl ?? site.booking.providerUrl} target="_blank" rel="noopener">
+            {service.name}
+          </a>
+        ))}
+        {site.business.phoneTel && (
+          <p class="muted">
+            Not sure? Call <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>.
+          </p>
+        )}
+      </div>
+    </dialog>
+  )
+}
+
+{
+  !live && (
 <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-title">
   <div class="dialog-head">
     <div>
@@ -123,9 +154,12 @@ const confirmNote = showPrices && showDurations
     <button class="btn btn-primary" type="button" data-book-next>Continue</button>
   </div>
 </dialog>
+  )
+}
 
-<script type="application/json" id="booking-data" set:html={JSON.stringify({ services, hours })} />
+{!live && <script type="application/json" id="booking-data" set:html={JSON.stringify({ services, hours })} />}
 <script>
-  import { initBookingModal } from "../scripts/booking";
-  initBookingModal();
+  import { initBookingModal, initLiveBooking } from "../scripts/booking";
+  if (document.getElementById("booking-live")) initLiveBooking();
+  else initBookingModal();
 </script>

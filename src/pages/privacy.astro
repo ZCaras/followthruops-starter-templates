@@ -23,9 +23,16 @@ import { config, hasPublishedText } from "../lib/config";
     <div class="wrap">
       <h1>Privacy and communication</h1>
       {hasPublishedText(config.policies.communication) && <p>{config.policies.communication}</p>}
-      <p>
-        This site does not load advertising pixels, chat widgets, or third-party review scripts.
-      </p>
+      {
+        config.offers?.length ? (
+          <p>
+            Our forms ask for your name, mobile number and what you need help with. {config.business.name} uses them to
+            reply to you. Ask us at any time to remove them.
+          </p>
+        ) : (
+          <p>This site does not load advertising pixels, chat widgets, or third-party review scripts.</p>
+        )
+      }
     </div>
   </article>
 </BaseLayout>

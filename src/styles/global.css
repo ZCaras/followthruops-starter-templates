@@ -24,29 +24,82 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Albert Sans";
+  src: url("/fonts/albert-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gabarito";
+  src: url("/fonts/gabarito-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-300-normal.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sansita Swashed";
+  src: url("/fonts/sansita-swashed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("/fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --cream: #f7f1e8;
-  --bone: #fefaef;
-  --onyx: #222428;
-  --char: #4a4741;
+  /* Color, type and shape come from the look plus client.config.ts `brand`
+     (src/lib/looks.ts), set inline on <html>. The names below are aliases. */
+  --cream: var(--ground);
+  --bone: var(--card);
+  --onyx: var(--ink);
+  --char: var(--body);
   --slate: #838280;
   --dusk: #d3d1ce;
-  --line: #e3dcd0;
+  --line: var(--border);
   --sage: #5b6550;
   --white: #fff;
-  --ground: var(--cream);
-  --card: var(--bone);
-  --border: var(--line);
-  --ink: var(--onyx);
-  --body: var(--char);
-  --accent: var(--onyx);
-  --accent-hover: #3a3c40;
-  --on-accent: var(--white);
-  --chip: #efe6d8;
-  --band: #efe6d8;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Inter", system-ui, sans-serif;
-  --display: var(--serif);
   --inset: 8px;
   --radius: 8px;
   --radius-btn: 9999px;
@@ -109,7 +162,7 @@ textarea:focus-visible {
 .skip-link {
   position: absolute;
   left: 12px;
-  top: -48px;
+  top: -80px;
   background: var(--accent);
   color: var(--on-accent);
   padding: 10px 14px;
@@ -185,8 +238,8 @@ p {
 
 .btn-primary,
 .btn-dark {
-  background: var(--onyx);
-  color: var(--white);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover,
@@ -347,6 +400,11 @@ p {
   height: calc(100svh - var(--header-h) - var(--sticky-h));
   min-height: 520px;
   background: #6b665d;
+}
+
+.hero-photo,
+.hero picture {
+  display: contents;
 }
 
 .hero img {
@@ -550,7 +608,7 @@ p {
   border-radius: var(--radius);
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: #ddd4c6;
+  background: var(--chip);
 }
 
 .approach-media img,
@@ -906,7 +964,7 @@ dialog.booking-dialog::backdrop {
   padding: 0 12px;
   font: inherit;
   color: var(--ink);
-  background: white;
+  background: var(--card);
 }
 
 .proof-strip {
@@ -938,7 +996,7 @@ dialog.booking-dialog::backdrop {
     height: auto;
     min-height: var(--sticky-h);
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    background: rgba(247, 241, 232, 0.94);
+    background: color-mix(in srgb, var(--ground) 94%, transparent);
     border-top: 1px solid var(--line);
   }
 

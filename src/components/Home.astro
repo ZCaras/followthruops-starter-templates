@@ -1,0 +1,233 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqList from "../components/FaqList.astro";
+import Hero from "../components/Hero.astro";
+import {
+  formatDurationPrice,
+  getAllBookableServices,
+  hasAnyPublishedPrice,
+  hasPublishedNap,
+  hasPublishedVisit,
+  hasReviews,
+  napLine,
+} from "../lib/config";
+import type { ClientConfig } from "../lib/types";
+
+interface Props {
+  site: ClientConfig;
+  path: string;
+  noindex?: boolean;
+}
+
+const { site, path, noindex = false } = Astro.props;
+const medspa = site.vertical === "medspa";
+
+const services = getAllBookableServices(site);
+const nap = napLine(site);
+const showPrices = services.some((service) => hasAnyPublishedPrice(service.prices));
+const menuTitle =
+  site.menuTitle ??
+  (medspa ? "Treatments" : showPrices ? "Sessions, durations, and published rates" : "Sessions and durations");
+const headline = [site.hero.h1, site.hero.h1Italic].filter(Boolean).join(" ");
+---
+
+<BaseLayout
+  title={headline === site.business.name ? `${headline} | ${site.business.tagline}` : `${headline} | ${site.business.name}`}
+  description={site.hero.subhead}
+  path={path}
+  noindex={noindex}
+  preloadHero={true}
+  site={site}
+  schema={{
+    path,
+    title: `${site.business.name} | ${medspa ? "Aesthetic treatments" : "Massage studio"}`,
+    description: site.business.description,
+    faqs: site.homepageFaqs,
+    includeAllServices: true,
+    includeAllPeople: site.team.length > 0,
+    site,
+  }}
+>
+  <Hero site={site} />
+
+  {
+    site.proofChips.length > 0 && (
+      <section class="section-tight wrap">
+        <div class="proof-strip">
+          {site.proofChips.map((chip) => <p>{chip}</p>)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section wrap" id={medspa ? "treatments" : "services"}>
+    <div class="section-head">
+      <span class="label">{medspa ? "Treatments" : "Service menu"}</span>
+      <h2>{menuTitle}</h2>
+    </div>
+    <ul class="svc">
+      {
+        services.map((service) => (
+          <li>
+            <div>
+              {service.category && <span class="cat">{service.category}</span>}
+              <h3>
+                <a href={service.path}>{service.name}</a>
+              </h3>
+            </div>
+            <p>{service.summary}</p>
+            <div class:list={["meta", { "only-action": service.prices.length === 0 }]}>
+              {service.prices.length > 0 && (
+                <div class="dur">
+                  {service.prices.map((row) => (
+                    <span>{formatDurationPrice(row)}</span>
+                  ))}
+                </div>
+              )}
+              <button class="btn btn-ghost btn-sm" type="button" data-book data-service={service.bookingServiceId}>
+                {medspa ? site.ctaLabel : "Book"}
+              </button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    site.approach && (
+      <section class="section wrap" id="approach">
+        <div class="approach-grid">
+          {site.approach.image && (
+            <div class="approach-media">
+              <img
+                src={site.approach.image}
+                alt={site.approach.imageAlt ?? ""}
+                width={site.approach.imageWidth ?? 1400}
+                height={site.approach.imageHeight ?? 1050}
+                decoding="async"
+                onerror="this.closest('.approach-media')?.remove()"
+              />
+            </div>
+          )}
+          <div class="approach-copy">
+            <span class="label">{site.approach.kicker}</span>
+            <h2>{site.approach.title}</h2>
+            {site.approach.body.map((paragraph) => <p>{paragraph}</p>)}
+            <button class="btn btn-dark" type="button" data-book>{site.ctaLabel}</button>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    hasReviews(site) && (
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">Reviews</span>
+          <h2>What clients have shared</h2>
+        </div>
+        {site.reviews.ratingValue && site.reviews.reviewCount && (
+          <p>
+            {site.reviews.ratingValue} from {site.reviews.reviewCount} {site.reviews.sourceLabel}
+          </p>
+        )}
+        <div class="grid-2">
+          {(site.reviews.quotes ?? []).map((item) => (
+            <blockquote class="card">
+              <p>{item.quote}</p>
+              <footer>{item.attribution}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.team.length > 0 && (
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">{medspa ? "Providers" : "Therapists"}</span>
+          <h2>{medspa ? "Clinical team" : "Meet the team"}</h2>
+        </div>
+        <div class="grid-2">
+          {site.team.map((member) => (
+            <article class="card">
+              <div class="team-avatar" aria-hidden="true">{member.imageInitials}</div>
+              <h3>
+                {medspa ? (
+                  `${member.name}, ${member.credentials}`
+                ) : (
+                  <a href={`/team/${member.slug}/`}>
+                    {member.name}, {member.credentials}
+                  </a>
+                )}
+              </h3>
+              <p>{member.jobTitle}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    site.membership && (
+      <section class="section wrap">
+        <div class="section-head">
+          <span class="label">Membership</span>
+          <h2>{site.membership.title}</h2>
+        </div>
+        <p>{site.membership.summary}</p>
+      </section>
+    )
+  }
+
+  {
+    hasPublishedVisit(site) && (
+      <section class="section wrap" id="visit">
+        <div class="section-head">
+          <span class="label">Visit</span>
+          <h2>Location and hours</h2>
+        </div>
+        <div class="card">
+          {hasPublishedNap(site) && <p>{nap}</p>}
+          {site.business.phoneDisplay && (
+            <p>
+              <a href={`tel:${site.business.phoneTel}`}>{site.business.phoneDisplay}</a>
+            </p>
+          )}
+          {site.business.email && (
+            <p>
+              <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
+            </p>
+          )}
+          {site.business.hours.map((slot) => <p>{slot.label}</p>)}
+          {site.business.hoursNote && <p>{site.business.hoursNote}</p>}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section wrap faq-section faq-grid" id="faq">
+    <div class="section-head">
+      <span class="label">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    {site.homepageCapsule && <p class="capsule">{site.homepageCapsule}</p>}
+    <FaqList faqs={site.homepageFaqs} hideHeading={true} openFirst={true} />
+  </section>
+
+  <section class="closing" id={medspa ? "consult" : "book"}>
+    <div class="closing-panel">
+      <div>
+        <span class="label">{medspa ? "Consult" : "Book"}</span>
+        <h2>{site.closing?.title ?? (medspa ? "Start with a conversation" : "Ready when you are")}</h2>
+        <p>{site.closing?.body ?? `Choose a ${medspa ? "treatment" : "massage"} and a time that works for you.`}</p>
+      </div>
+      <button class="btn btn-light" type="button" data-book>{site.ctaLabel}</button>
+    </div>
+  </section>
+</BaseLayout>

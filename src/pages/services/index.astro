@@ -1,19 +1,25 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { config, formatDurationPrice } from "../../lib/config";
+const medspa = config.vertical === "medspa";
+const heading = medspa ? "Treatments" : "Massage services";
+const hasDurations = config.services.some((service) => service.prices.length > 0);
+const intro = medspa
+  ? "Each treatment page covers what it is, who it is for, risks and common questions."
+  : `Each service page ${hasDurations ? "lists session lengths and " : ""}answers common questions.`;
 ---
 
 <BaseLayout
-  title={`Massage services | ${config.business.name}`}
-  description="Massage services with session durations listed for each treatment."
+  title={`${heading} | ${config.business.name}`}
+  description={`${heading} at ${config.business.name}. ${intro}`}
   path="/services/"
   schema={{
     path: "/services/",
-    title: `Massage services | ${config.business.name}`,
-    description: "Massage services and durations.",
+    title: `${heading} | ${config.business.name}`,
+    description: intro,
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Services", path: "/services/" },
+      { name: medspa ? "Treatments" : "Services", path: "/services/" },
     ],
     includeAllServices: true,
   }}
@@ -23,12 +29,12 @@ import { config, formatDurationPrice } from "../../lib/config";
       <nav aria-label="Breadcrumb">
         <ol class="breadcrumbs">
           <li><a href="/">Home</a></li>
-          <li aria-current="page">Services</li>
+          <li aria-current="page">{medspa ? "Treatments" : "Services"}</li>
         </ol>
       </nav>
-      <h1>Massage services</h1>
+      <h1>{heading}</h1>
       <p class="lede">
-        Each service page lists session lengths and answers common questions.
+        {intro}
       </p>
       <div class="menu-list">
         {
@@ -41,11 +47,13 @@ import { config, formatDurationPrice } from "../../lib/config";
                 </h2>
                 <p>{service.summary}</p>
               </div>
-              <ul class="menu-meta">
-                {service.prices.map((row) => (
-                  <li>{formatDurationPrice(row)}</li>
-                ))}
-              </ul>
+              {service.prices.length > 0 && (
+                <ul class="menu-meta">
+                  {service.prices.map((row) => (
+                    <li>{formatDurationPrice(row)}</li>
+                  ))}
+                </ul>
+              )}
               <a class="btn btn-secondary" href={service.path}>View details</a>
             </article>
           ))

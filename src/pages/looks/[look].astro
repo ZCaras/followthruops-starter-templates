@@ -1,0 +1,36 @@
+---
+/**
+ * The same page in every look, for comparing before a mockup goes out.
+ * Builds only while `previewLooks` is on; always noindex, never in the sitemap.
+ */
+import Home from "../../components/Home.astro";
+import { config } from "../../lib/config";
+import { comparableLooks } from "../../lib/looks";
+import type { ClientConfig } from "../../lib/types";
+import { medspaExampleConfig } from "../../../medspa.example.config";
+
+export function getStaticPaths() {
+  const sites: [string, ClientConfig][] = [
+    ["", config],
+    // The med spa demo belongs to the starter only, never to a client build.
+    ...(config.business.name === "Atelier Massage Studio"
+      ? ([["medspa-", medspaExampleConfig]] as [string, ClientConfig][])
+      : []),
+  ];
+  return sites.flatMap(([prefix, site]) =>
+    site.previewLooks
+      ? comparableLooks.map((look) => ({
+          params: { look: `${prefix}${look}` },
+          props: { site: { ...site, look } },
+        }))
+      : [],
+  );
+}
+
+const { site } = Astro.props;
+const path = `/looks/${Astro.params.look}/`;
+// Keep in-page menu links on this preview instead of jumping to the live look.
+const nav = site.nav.map((item) => ({ ...item, href: item.href.replace(/^.*#/, `${path}#`) }));
+---
+
+<Home site={{ ...site, nav }} path={path} noindex={true} />
